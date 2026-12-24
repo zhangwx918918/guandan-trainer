@@ -2,16 +2,18 @@
 
 一个可在本机运行的掼蛋训练器：前端 React + Vite，后端 Python FastAPI。默认使用本地策略 `local-script`，**不配置大模型 API key 也能直接开局**；也可以接入 OpenAI 兼容模型作为陪练或教练。
 
-![掼蛋牌桌](docs/screenshots/screenshot-table.gif)
+![掼蛋牌桌](docs/screenshots/screenshot-table-latest.png)
 
 ## ✨ 功能
 
-- **本地策略**：默认 `local-script` 以 CodexBot（`backend/codex_bot.py` + `backend/search.dll`）为底座（v4，`strong` 档）；旧 v3 Master / v1.5 保留为回退与基准对照（`GUANDAN_LOCAL_ENGINE=v3|v15`）。v4 `fast` 400 局：对 `legacy_no_hand_opt` 100%、对 `random` 100%，约 0.31 ms/步；v4 `strong` 对 Master `strong` 约 60.6%。
+- **本地策略**：默认 `local-script` 以 CodexBot（`backend/codex_bot.py` + `backend/search.dll`）为底座（v4，`strong` 档）；旧 v3 Master / v1.5 保留为回退与基准对照（`GUANDAN_LOCAL_ENGINE=v3|v15`）。v4 `fast` 400 局：对 `legacy_no_hand_opt` 100%、对 `random` 100%，约 0.31 ms/步；v4 `strong` 对 Master `strong` 200 副（400 局）胜率 **57.5%**（95% 区间 53.46–61.54%）。
 - **记牌/算牌**：`backend/local_memory.py` 从历史出牌和自己手牌推算对手未见牌；默认策略会接收历史。
 - **自对弈调参**：`benchmarks/selfplay_learn.py` 用固定牌局比较候选配置并记录经验；默认只输出，不自动覆盖 `tactics_data.json`。
 - **CodexBot 自对弈进化**：`backend/evolve.py`（配套 `backend/selfplay.py`、`backend/arena.py`）对 50 个 CodexBot 权重做自对弈训练、联赛筛选和独立种子验证；只有验证胜率 95% 区间下限 > 50% 且场均净分为正，才写 `backend/codex_runs/champion.json`；`backend/local_strategy_v4.py` 自动加载该 champion，未通过则保留内置 `TRAINED`。运行：`python backend/evolve.py --repo .`。
 - **自对弈进化闭环**：`benchmarks/selfplay_evolve.py` 读取 `backend/local_policy_params.json`，生成战术/搜索参数变异，候选与当前冠军对弈，独立种子验证通过才写回；失败自动保留原参数。参数最终由 `backend/local_strategy_v3.py` 应用到 `strong` 档。
-- **教学面板**：右侧实时教学区，支持独立收起/展开、独立缩放，拖动中间分隔条调整宽度。
+- **教学面板**：右侧实时教学区，支持独立收起/展开、独立缩放，拖动中间分隔条调整宽度；默认在 ≥600px 宽度展开，记牌推算把“红配”和“级牌 X”分开统计，并实时显示三家剩牌、牌力评分、教练推荐与教学日志。
+- **对家/左右家牌背**：三家的真实剩余张数用牌背显示，可点牌背标记“确定/可能有”的牌，方便记牌；对家牌背在窄窗口下仍保持在可视区。
+- **手牌滑条**：手牌过宽时显示固定在底部的自定义横向滑条，支持拖动和 `◀ / ▶`，不依赖系统原生 overlay 滚动条。
 - **理牌**：点选多张牌后，可「◀ 理到左边」或「理到右边 ▶」，把同花顺、炸弹等牌组整体放到手牌边上；原来的单张拖拽排序仍可用。
 - **进贡体系（按当前级牌）**：下一局开局自动按上一局名次执行进贡/还贡/抗贡；单下末游进贡，双下三游+末游各进贡，大牌给头游、小牌给二游，还贡 ≤10，进贡方两张大王可抗贡；进贡信息在状态栏提示。
 - **晋级与动态级牌（2 → A）**：跨局保存双方等级；双上 +3、头游+三游 +2、头游+末游 +1；打 A 时头游且队友不是末游即过 A 结束整场。级牌随晋级动态变化：级牌点数高于 A、非级牌 2 最小，红桃级牌为逢人配，进贡/还贡也按当前级牌判定。
@@ -77,7 +79,7 @@ npm run dev -- --port 3012
 ## 🧪 测试
 
 ```bash
-# 后端（199 个用例）
+# 后端（247 个用例）
 pytest --disable-warnings -q
 
 # 前端（152 个用例）
@@ -101,7 +103,15 @@ python benchmarks/phase1_local_baseline.py \
 | `legacy_no_hand_opt` | 81.75% |
 | `random` | 91.25% |
 
-详细报告见 `benchmarks/results/phase1_report.md` 与 `phase2_v2_report.md`。
+默认 v4 CodexBot 结果：
+
+| 对手 / 档位 | 局数 | 胜率 | 备注 |
+|---|---:|---:|---|
+| `legacy_no_hand_opt`（fast） | 400 | 100% | 约 0.31 ms/步 |
+| `random`（fast） | 400 | 100% | 约 0.31 ms/步 |
+| Master `strong`（strong） | 400 | 57.50% | 95% 区间 53.46–61.54%，场均净分 +56.75 |
+
+详细报告见 `benchmarks/results/phase1_report.md`、`phase2_v2_report.md`、`master_bot_report.md`、`codexbot_report.md`。
 
 ## 🏗️ 项目结构
 
@@ -111,8 +121,15 @@ guandan-trainer/
 ├─ backend/
 │  ├─ ai_client.py          # AI 调用与 local-script 本地兜底策略
 │  ├─ local_strategy_v2.py  # 末局抽样搜索实验策略
-│  ├─ game_engine.py        # 对局引擎
-│  ├─ rules.py              # 掼蛋规则与牌型识别
+│  ├─ game_engine.py        # 对局引擎（动态级牌、进贡、先手）
+│  ├─ rules.py              # 掼蛋规则、动态级牌与牌型识别
+│  ├─ tribute.py            # 进贡/还贡/抗贡
+│  ├─ upgrade.py            # 2→A 晋级与当前级牌
+│  ├─ card_counter.py       # 记牌推算（红配/级牌分开）
+│  ├─ codex_bot.py          # CodexBot v4
+│  ├─ local_strategy_v3.py  # Master v3 回退
+│  ├─ local_strategy_v4.py  # CodexBot 默认策略
+│  ├─ local_memory.py       # 记牌/未见牌
 │  ├─ tactics.py            # 战术/手牌优化
 │  ├─ coach.py              # 教练
 │  └─ tactics_data.json     # 本地策略参数
