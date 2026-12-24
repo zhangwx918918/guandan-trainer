@@ -38,10 +38,19 @@ class TestLeaderFallback:
             "CQ-1": 12, "SA-0": 14, "HA-1": 14,
         })
         moves = legal(hand)
-        sel = local_fallback_move("PartnerBot", moves, None, {"User": 15, "RightBot": 11, "LeftBot": 9})
+        sel = local_fallback_move("PartnerBot", moves, None, {"User": 15, "RightBot": 11, "LeftBot": 10})
         m = picked(moves, sel)
         assert m["rank"] == 4, f"应出孤张4, 实际选了 {m['desc']}"
         assert m["type"] == 1
+
+    def test_leader_control_single_when_opp_low_and_hand_has_pair(self):
+        """对手≤阈值时，即使手里有对子，也优先出最大单张控权。"""
+        hand = build_hand({"C4-0": 4, "D5-0": 5, "H5-1": 5, "S6-0": 6})
+        moves = legal(hand)
+        sel = local_fallback_move("PartnerBot", moves, None, {"User": 20, "RightBot": 5, "LeftBot": 20})
+        m = picked(moves, sel)
+        assert m["type"] == 1
+        assert m["rank"] == 6
 
     def test_leader_all_singletons_picks_min(self):
         """首发全是孤张：按 rank 升序出最小（3）。"""
@@ -172,7 +181,7 @@ class TestFollowingFallback:
         ]
         # PartnerBot 的队友是 User（下方）
         last = {"type": 1, "rank": 5, "desc": "一张5", "player": "User"}
-        sel = local_fallback_move("PartnerBot", moves, last, {"User": 8, "RightBot": 11, "LeftBot": 9})
+        sel = local_fallback_move("PartnerBot", moves, last, {"User": 8, "RightBot": 11, "LeftBot": 11})
         assert sel == 0
 
     def test_follow_single_prefers_singleton(self):

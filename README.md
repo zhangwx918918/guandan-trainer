@@ -6,9 +6,15 @@
 
 ## ✨ 功能
 
-- **本地策略**：默认 `local-script`，不依赖外部模型；当前版本对 `legacy_no_hand_opt` 基准胜率约 67.5%（400 局，见 `benchmarks/results/`）。
+- **本地策略**：默认 `local-script` 以 CodexBot（`backend/codex_bot.py` + `backend/search.dll`）为底座（v4，`strong` 档）；旧 v3 Master / v1.5 保留为回退与基准对照（`GUANDAN_LOCAL_ENGINE=v3|v15`）。v4 `fast` 400 局：对 `legacy_no_hand_opt` 100%、对 `random` 100%，约 0.31 ms/步；v4 `strong` 对 Master `strong` 约 60.6%。
+- **记牌/算牌**：`backend/local_memory.py` 从历史出牌和自己手牌推算对手未见牌；默认策略会接收历史。
+- **自对弈调参**：`benchmarks/selfplay_learn.py` 用固定牌局比较候选配置并记录经验；默认只输出，不自动覆盖 `tactics_data.json`。
+- **CodexBot 自对弈进化**：`backend/evolve.py`（配套 `backend/selfplay.py`、`backend/arena.py`）对 50 个 CodexBot 权重做自对弈训练、联赛筛选和独立种子验证；只有验证胜率 95% 区间下限 > 50% 且场均净分为正，才写 `backend/codex_runs/champion.json`；`backend/local_strategy_v4.py` 自动加载该 champion，未通过则保留内置 `TRAINED`。运行：`python backend/evolve.py --repo .`。
+- **自对弈进化闭环**：`benchmarks/selfplay_evolve.py` 读取 `backend/local_policy_params.json`，生成战术/搜索参数变异，候选与当前冠军对弈，独立种子验证通过才写回；失败自动保留原参数。参数最终由 `backend/local_strategy_v3.py` 应用到 `strong` 档。
 - **教学面板**：右侧实时教学区，支持独立收起/展开、独立缩放，拖动中间分隔条调整宽度。
 - **理牌**：点选多张牌后，可「◀ 理到左边」或「理到右边 ▶」，把同花顺、炸弹等牌组整体放到手牌边上；原来的单张拖拽排序仍可用。
+- **进贡体系（按当前级牌）**：下一局开局自动按上一局名次执行进贡/还贡/抗贡；单下末游进贡，双下三游+末游各进贡，大牌给头游、小牌给二游，还贡 ≤10，进贡方两张大王可抗贡；进贡信息在状态栏提示。
+- **晋级与动态级牌（2 → A）**：跨局保存双方等级；双上 +3、头游+三游 +2、头游+末游 +1；打 A 时头游且队友不是末游即过 A 结束整场。级牌随晋级动态变化：级牌点数高于 A、非级牌 2 最小，红桃级牌为逢人配，进贡/还贡也按当前级牌判定。
 - **当前圈显示**：同一圈内每家打过的牌全部保留；某家 PASS 时追加一条「过」，不覆盖之前打出的牌；三家 PASS 后收牌清桌，下一手开始新一圈。
 - **复盘与语音**：支持对局历史复盘、逐手回放、记牌/语音播报与音效。
 - **模型可选**：本地策略、OpenAI 兼容接口（DeepSeek、通义、本地 llama.cpp 等）均可配置。
@@ -85,15 +91,15 @@ npm run build
 ```bash
 python benchmarks/phase1_local_baseline.py \
   --seeds 50 --rotations 4 --orientations 2 \
-  --out benchmarks/results/phase1_tuned_v13.json
+  --out benchmarks/results/phase1_tuned_v15.json
 ```
 
-当前 v1.3 结果（400 局/对手）：
+当前 v1.5 结果（400 局/对手）：
 
 | 对手 | 胜率 |
 |---|---:|
-| `legacy_no_hand_opt` | 67.5% |
-| `random` | 92.0% |
+| `legacy_no_hand_opt` | 81.75% |
+| `random` | 91.25% |
 
 详细报告见 `benchmarks/results/phase1_report.md` 与 `phase2_v2_report.md`。
 

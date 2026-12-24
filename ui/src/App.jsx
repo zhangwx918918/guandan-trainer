@@ -80,9 +80,9 @@ function App() {
   const [liveAdviceLoading, setLiveAdviceLoading] = useState(false);
   const [strengthData, setStrengthData] = useState(null);  // {score, parts, summary}
   const [coachLogEntries, setCoachLogEntries] = useState([]);
-  // 默认展开教学面板（窄于 768px 才默认收起，避免把桌面窗口的教学区藏掉）。
+  // 默认展开教学面板（窄于 600px 才默认收起，避免把桌面窗口/预览窗格的教学区藏掉）。
   const [panelOpen, setPanelOpen] = useState(() =>
-    typeof window === 'undefined' ? true : window.innerWidth >= 768
+    typeof window === 'undefined' ? true : window.innerWidth >= 600
   );
   // 打牌主区可与教学面板分别收起/展开。
   const [playPanelOpen, setPlayPanelOpen] = useState(true);
@@ -1456,6 +1456,10 @@ function App() {
         currentAudioRef.current = null;
       }
 
+      // 记录上一局 id/token，供下一局触发进贡/还贡；必须在清空 ref 前读取。
+      const prevGameId = validGameIdRef.current || gameId;
+      const prevToken = gameTokenRef.current || sessionStorage.getItem('restoreGameToken') || '';
+
       // 立即断开旧局的 SSE 连接：startGame 的 await 窗口内 validGameIdRef 仍是旧局 id，
       // 若旧连接仍订阅 wait_for_update，会在这段时间把旧局 finished 状态重放回前端。
       disconnectGameStream();
@@ -1468,10 +1472,15 @@ function App() {
       // useEffect 就会再次误判为“刚赢了”，从而导致开始游戏瞬间再次播放庆祝音效。
       // 所以状态重置必须放到 setGameId 更新数据的那一刻。
 
+      const startBody = memberLoginEnabled && authToken ? { token: authToken } : {};
+      if (prevGameId && prevToken) {
+        startBody.prev_game_id = prevGameId;
+        startBody.prev_token = prevToken;
+      }
       const res = await fetch(`/api/start`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(memberLoginEnabled && authToken ? { token: authToken } : {}),
+        body: JSON.stringify(startBody),
       });
       if (!res.ok) throw new Error("API连不上");
       
@@ -1511,7 +1520,10 @@ function App() {
       resetMoveTracking();
       closeReplay();
       setLastCompletedGameId(null);
-      setStatusMsg("游戏开始！请出牌。");
+      const startMessages = [];
+      if (data.tribute?.summary) startMessages.push(data.tribute.summary);
+      if (data.level_state?.summary) startMessages.push(data.level_state.summary);
+      setStatusMsg(startMessages.length ? startMessages.join(" ｜ ") : "游戏开始！请出牌。");
     } catch (e) {
       console.error(e);
       setStatusMsg("⚠️ 连接后端失败，请确保 python main.py 正在运行");
@@ -2722,7 +2734,7 @@ function App() {
       )}
 
       {/* ================= 上方：对家 (Partner) ================= */}
-      <div className="flex-none h-[20vh] sm:h-[22vh] flex flex-col items-center justify-center gap-1 sm:gap-2 pb-2 sm:pb-3 relative px-1 sm:px-2" style={{ zoom: playZoom }}>
+      <div className="flex-none min-h-[20vh] sm:min-h-[22vh] top-seat-bar flex flex-col items-center justify-center gap-1 sm:gap-2 pb-2 sm:pb-3 relative px-1 sm:px-2" style={{ zoom: playZoom }}>
         {/* 复盘模式：四家明牌——对家整手两排，居中在头像上方 */}
         {isReplayOpen && displayHands?.PartnerBot && (
           <div className="hidden sm:block w-full max-w-[480px]">
@@ -2734,7 +2746,7 @@ function App() {
         <div className="flex flex-col items-center z-10 flex-shrink-0 relative mb-0 sm:mb-1">
           {/* 对家手牌牌背 + 标记（本地陪练版） */}
           {!isReplayOpen && (
-            <div className="absolute -top-[82px] left-1/2 -translate-x-1/2 z-30">
+            <div className="relative z-30 flex items-center justify-center">
               <OpponentCards
                 player="PartnerBot"
                 playerLabel={PLAYER_DISPLAY_NAMES?.PartnerBot || '对家'}

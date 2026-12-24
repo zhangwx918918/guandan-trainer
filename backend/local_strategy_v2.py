@@ -323,7 +323,10 @@ def choose_local_move_v2(
         if planned is not None:
             return planned
     total_remaining = sum(int(v) for v in (remaining_counts or {}).values())
-    if total_remaining > 20 or not history or os.environ.get("LOCAL_V2_SEARCH", "1") == "0":
+    max_remaining = int(os.environ.get("LOCAL_V2_MAX_REMAINING", "20") or 20)
+    if total_remaining > max_remaining or not history or os.environ.get("LOCAL_V2_SEARCH", "1") == "0":
+        return v1_id
+    if os.environ.get("LOCAL_V2_SEARCH_ONLY_LEAD", "0") == "1" and last_move:
         return v1_id
 
     teammate = teammate_of(role)
@@ -433,7 +436,7 @@ def choose_local_move_v2(
             roots,
             samples=4,
             max_depth=100,
-            max_remaining=20,
+            max_remaining=max_remaining,
             baseline_id=v1_id,
             margin=float(os.environ.get("LOCAL_V2_MARGIN", "5.0") or 5.0),
         )

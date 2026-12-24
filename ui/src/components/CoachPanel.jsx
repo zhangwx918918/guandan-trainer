@@ -157,14 +157,15 @@ export default function CoachPanel({
             <>
               <div className="grid grid-cols-4 gap-1">
                 {(cardCount.rows || []).map(r => (
-                  <div key={r.rank} title={`${r.label}：全场 ${r.total} 张，我手上 ${r.mine} 张，已出 ${r.played} 张，外面三家共 ${r.outside} 张`}
+                  <div key={r.is_wild ? 'wild' : r.rank} title={`${r.label}：全场 ${r.total} 张，我手上 ${r.mine} 张，已出 ${r.played} 张，外面三家共 ${r.outside} 张`}
                     className={`rounded-md px-1 py-1 text-center border ${
                       r.outside === 0 ? 'bg-slate-800/40 border-slate-800 text-slate-600'
+                        : r.is_wild ? 'bg-fuchsia-950/60 border-fuchsia-700/70'
                         : r.outside >= 4 && r.rank >= 13 ? 'bg-rose-950/60 border-rose-800/70'
                         : 'bg-slate-800/80 border-slate-700'
                     }`}>
-                    <div className={`text-[11px] font-bold ${r.rank >= 15 || r.rank === 14 ? 'text-amber-300' : 'text-slate-300'}`}>{r.label}</div>
-                    <div className={`text-base font-extrabold ${r.outside === 0 ? 'text-slate-600' : 'text-slate-100'}`}>{r.outside}</div>
+                    <div className={`text-[11px] font-bold ${r.is_wild ? 'text-fuchsia-300' : r.rank >= 15 || r.rank === 14 ? 'text-amber-300' : 'text-slate-300'}`}>{r.label}</div>
+                    <div className={`text-base font-extrabold ${r.outside === 0 ? 'text-slate-600' : r.is_wild ? 'text-fuchsia-200' : 'text-slate-100'}`}>{r.outside}</div>
                   </div>
                 ))}
               </div>

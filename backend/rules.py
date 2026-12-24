@@ -5,6 +5,21 @@ from collections import defaultdict
 from typing import List, Dict
 from .models import Card, Rank, Suit
 
+
+def is_wild_card(card: Card, level_rank: Rank = Rank.R2) -> bool:
+    """当前级牌的红桃牌是逢人配。level_rank 是级牌的真实 Rank（如 R5）。"""
+    return card.suit == Suit.HEARTS and card.rank == level_rank and card.rank not in (Rank.R_SMALL, Rank.R_BIG)
+
+
+def rank_power(rank: Rank, level_rank: Rank = Rank.R2) -> int:
+    """比较用点数：级牌高于 A，非级牌 2 为最小（低于 3）。"""
+    if rank == level_rank and rank not in (Rank.R_SMALL, Rank.R_BIG):
+        return 15
+    if rank == Rank.R2:
+        return 2
+    return int(rank)
+
+
 # 定义牌型层级，值越大越厉害
 class CardType(IntEnum):
     INVALID = 0
@@ -29,15 +44,15 @@ class CardType(IntEnum):
 
 class PatternRecognizer:
     @staticmethod
-    def get_legal_moves(hand: List[Card]) -> List[Dict]:
+    def get_legal_moves(hand: List[Card], level_rank: Rank = Rank.R2) -> List[Dict]:
         """
-        生成当前手牌所有合法的出牌组合
+        生成当前手牌所有合法的出牌组合；level_rank 为当前级牌（默认 2）。
         """
         moves = []
         
-        # 1. 预处理：分离 红桃2 和 普通牌
-        wild_cards = [c for c in hand if c.is_wild]
-        natural_cards = [c for c in hand if not c.is_wild]
+        # 1. 预处理：分离逢人配（红桃级牌）和普通牌
+        wild_cards = [c for c in hand if is_wild_card(c, level_rank)]
+        natural_cards = [c for c in hand if not is_wild_card(c, level_rank)]
         wild_count = len(wild_cards)
         
         # 统计点数: { Rank.R3: [Card, Card], ... }
@@ -102,7 +117,7 @@ class PatternRecognizer:
                 desc = f"{length}张{label}"
                 if w > 0: desc += " (含赖子)"
                 
-                moves.append(PatternRecognizer._make_move(b_type, r, combo, desc))
+                moves.append(PatternRecognizer._make_move(b_type, rank_power(r, level_rank), combo, desc))
 
         # --- C. 识别顺子/同花顺 (严格5张) ---
         # 说明：旧实现“每个点数取第一张牌”会在同点数多花色时错过同花顺。
@@ -272,9 +287,9 @@ class PatternRecognizer:
             label = format_rank_label(r)
             count = len(rank_map[r])
             if count >= 3:
-                moves.append(PatternRecognizer._make_move(CardType.TRIPLET, r, rank_map[r][:3], f"三张{label}"))
+                moves.append(PatternRecognizer._make_move(CardType.TRIPLET, rank_power(r, level_rank), rank_map[r][:3], f"三张{label}"))
             elif count == 2 and wild_count >= 1:
-                moves.append(PatternRecognizer._make_move(CardType.TRIPLET, r, rank_map[r] + wild_cards[:1], f"三张{label} (赖子)"))
+                moves.append(PatternRecognizer._make_move(CardType.TRIPLET, rank_power(r, level_rank), rank_map[r] + wild_cards[:1], f"三张{label} (赖子)"))
 
         # --- D. 识别三带二 ---
         # 简化版：只找自然三张或自然对子，不让赖子太累
@@ -311,7 +326,7 @@ class PatternRecognizer:
                 all_ids = set(c.id for c in t_c + p_c)
                 if len(all_ids) == 5:
                     moves.append(PatternRecognizer._make_move(
-                        CardType.TRIPLET_PAIR, t_r, t_c + p_c, f"三{t_label}带对{p_label}"
+                        CardType.TRIPLET_PAIR, rank_power(t_r, level_rank), t_c + p_c, f"三{t_label}带对{p_label}"
                     ))
 
         # --- E. 识别对子 (含赖子) ---
@@ -319,10 +334,10 @@ class PatternRecognizer:
             label = format_rank_label(r)
             # 纯对
             if len(rank_map[r]) >= 2:
-                moves.append(PatternRecognizer._make_move(CardType.PAIR, r, rank_map[r][:2], f"对{label}"))
-            # 赖子凑对：红桃2(逢人配)严禁与王牌(大王/小王)配对
+                moves.append(PatternRecognizer._make_move(CardType.PAIR, rank_power(r, level_rank), rank_map[r][:2], f"对{label}"))
+            # 赖子凑对：逢人配严禁与王牌(大王/小王)配对
             elif len(rank_map[r]) == 1 and wild_count >= 1 and r < Rank.R_SMALL:
-                moves.append(PatternRecognizer._make_move(CardType.PAIR, r, [rank_map[r][0], wild_cards[0]], f"对{label} (赖子)"))
+                moves.append(PatternRecognizer._make_move(CardType.PAIR, rank_power(r, level_rank), [rank_map[r][0], wild_cards[0]], f"对{label} (赖子)"))
         
         # --- F. 单张 ---
         def format_card_label(card: Card) -> str:
@@ -334,16 +349,16 @@ class PatternRecognizer:
             for card in rank_map[r]:
                 moves.append(PatternRecognizer._make_move(
                     CardType.SINGLE,
-                    r,
+                    rank_power(r, level_rank),
                     [card],
                     f"一张{format_card_label(card)}"
                 ))
         
-        # 单独出红桃2（逢人配）
+        # 单独出逢人配（红桃级牌）
         for wild in wild_cards:
             moves.append(PatternRecognizer._make_move(
                 CardType.SINGLE,
-                Rank.R2,
+                rank_power(level_rank, level_rank),
                 [wild],
                 f"一张{format_card_label(wild)}"
             ))

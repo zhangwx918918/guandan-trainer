@@ -339,3 +339,25 @@ body {
   scrollbar-width: auto;
   scrollbar-color: #64748b rgba(15, 23, 42, 0.55);
 }
+
+/* 手牌自定义横向滑条：不依赖 Windows 11 原生 overlay 滚动条 */
+.hand-scroll-wrap {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hand-scroll-wrap::-webkit-scrollbar {
+  display: none;
+}
+.hand-scroll-slider {
+  height: 22px;
+  position: fixed;
+  bottom: 0;
+  z-index: 9998;
+  background: rgba(2, 6, 23, 0.92);
+  border-top: 1px solid rgba(100, 116, 139, 0.35);
+}
+.hand-scroll-range {
+  height: 14px;
+  accent-color: #fbbf24;
+  cursor: pointer;
+}

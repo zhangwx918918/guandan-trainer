@@ -1,6 +1,6 @@
 // 3.1 拆分：从 App.jsx 抽出的玩家手牌区（HandCards）
 // 纯展示 + 本地命中检测 + 拖拽组排；所有数据/回调由父级以 props 传入，不持有 App 状态。
-import React, { useLayoutEffect, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Card from './Card'
 import { cardsWithKeys, computeRowSplit } from '../lib/handOrder'
 import { useHandDrag } from '../hooks/useHandDrag'
@@ -35,6 +35,37 @@ const HandCards = ({
   fitRatioRef.current = fitRatio
   const naturalHRef = useRef(0)  // fitRatio=1 时盒子自然高度（含旋转/弧形包围盒），首帧后固定
   const lastScaleRef = useRef(null) // 记录量到自然高度时的基础缩放，断点变化时重置
+  const handScrollRef = useRef(null)
+  const [handScroll, setHandScroll] = useState({ max: 0, left: 0, leftPx: 16, widthPx: 0 })
+
+  // 手牌横向滚动条（自定义固定底栏，避免原生 overlay 滚动条自动隐藏/被滚出视口）
+  useEffect(() => {
+    const el = handScrollRef.current
+    if (!el) return
+    const sync = () => {
+      const max = Math.max(0, el.scrollWidth - el.clientWidth)
+      const left = Math.min(max, Math.max(0, el.scrollLeft))
+      const rect = el.getBoundingClientRect()
+      setHandScroll(prev => (
+        prev.max === max && Math.abs(prev.left - left) < 1 &&
+        Math.abs(prev.leftPx - rect.left) < 1 && Math.abs(prev.widthPx - rect.width) < 1
+          ? prev
+          : { max, left, leftPx: rect.left, widthPx: rect.width }
+      ))
+    }
+    sync()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(sync) : null
+    if (ro) ro.observe(el)
+    el.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    const t = window.setTimeout(sync, 120)
+    return () => {
+      if (ro) ro.disconnect()
+      el.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+      window.clearTimeout(t)
+    }
+  }, [cards.length, handDisplayParams.scale])
 
   // 用 useLayoutEffect：在浏览器绘制前量测并设置 fitRatio，避免首帧满尺寸闪烁。
   useLayoutEffect(() => {
@@ -127,7 +158,7 @@ const HandCards = ({
   };
 
   return (
-    <div className="w-full flex justify-center px-2 sm:px-4">
+    <div className="w-full flex flex-col justify-center px-2 sm:px-4">
       {/* 小屏：两行叠牌（弧形排列，精确触摸热区）
           mobileBoxRef：以手牌区顶部为锚，量测可用高度 → 收紧 fitRatio，
           卡片缩放/行叠放/弧形/内边距等比缩小，保证不溢出屏幕底边。 */}
@@ -209,9 +240,9 @@ const HandCards = ({
       </div>
 
       {/* 中大屏：堆叠 + hover 展开；手牌过宽时只在手牌区内部横向滚动，不把整页/牌桌撑出右边界 */}
-      <div className="w-full max-w-full overflow-x-auto">
+      <div ref={handScrollRef} className="hand-scroll-wrap w-full max-w-full overflow-x-auto">
       <div
-        className={`hidden sm:flex items-end justify-center h-28 pl-8 min-w-max mx-auto ${desktopDrag.dragState ? 'dragging' : ''}`}
+        className={`hidden sm:flex items-end justify-center h-28 hand-desktop-row pl-8 min-w-max mx-auto ${desktopDrag.dragState ? 'dragging' : ''}`}
         data-layout="desktop"
         {...desktopDrag.handlers}
       >
@@ -251,6 +282,47 @@ const HandCards = ({
         )}
       </div>
       </div>
+      {cards.length > 0 && (
+        <div className={`hand-scroll-slider flex items-center gap-1.5 px-3 py-0.5 ${handScroll.max > 0 ? '' : 'opacity-40'}`}
+          style={handScroll.widthPx > 50
+            ? { left: `${handScroll.leftPx}px`, width: `${handScroll.widthPx}px` }
+            : { left: '8px', width: 'calc(100vw - 16px)' }}
+          aria-label="手牌横向滚动条">
+          <button
+            type="button"
+            disabled={handScroll.max === 0}
+            className="text-[11px] leading-none px-1 py-0.5 rounded bg-slate-800/80 text-slate-300 hover:text-amber-300 disabled:cursor-default"
+            onClick={() => {
+              const el = handScrollRef.current
+              if (el) el.scrollBy({ left: -160, behavior: 'smooth' })
+            }}
+            aria-label="手牌向左滚动"
+          >◀</button>
+          <input
+            type="range"
+            min={0}
+            max={Math.max(1, handScroll.max)}
+            value={Math.min(handScroll.left, Math.max(1, handScroll.max))}
+            disabled={handScroll.max === 0}
+            onChange={(e) => {
+              const el = handScrollRef.current
+              if (el) el.scrollLeft = Number(e.target.value)
+            }}
+            className="hand-scroll-range flex-1"
+            aria-label="手牌横向滚动"
+          />
+          <button
+            type="button"
+            disabled={handScroll.max === 0}
+            className="text-[11px] leading-none px-1 py-0.5 rounded bg-slate-800/80 text-slate-300 hover:text-amber-300 disabled:cursor-default"
+            onClick={() => {
+              const el = handScrollRef.current
+              if (el) el.scrollBy({ left: 160, behavior: 'smooth' })
+            }}
+            aria-label="手牌向右滚动"
+          >▶</button>
+        </div>
+      )}
     </div>
   );
 };

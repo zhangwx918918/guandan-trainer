@@ -104,3 +104,21 @@ python benchmarks/phase1_local_baseline.py \
 对 `legacy_no_hand_opt`：Team A 67.5%、Team B 67.5%；旋转 0–3 为 69%、69%、66%、66%。对 `random`：Team A 90.5%、Team B 93.5%。当前默认配置为 v1.3。
 
 相对原始 v1：`legacy_no_hand_opt` **58.0% → 67.5%（+9.5）**；`random` 96.0% → 92.0%（-4.0）。
+
+## 残局控权扩展（v1.4 / v1.5，当前默认）
+
+新增 `leader.control_single_any = true`：当任意对手剩余 ≤ `opp_low_threshold` 时，只要手里有单张可首发，就出最大单张控权；不再要求「手里全是单张」。
+
+- v1.4：阈值 5，`legacy_no_hand_opt` 77.25%、`random` 92.75%（400 局/对手，`phase1_tuned_v14.json`）。
+- v1.5：阈值 9，`legacy_no_hand_opt` **81.75%**、`random` **91.25%**（400 局/对手，`phase1_tuned_v15.json`）。
+
+结果文件：`benchmarks/results/phase1_tuned_v15.json`（400 局/对手）
+
+| 对手 | 局数 | v1（原始） | v1.3 | v1.4 | v1.5 | 基础分均值 | 剩余手数均值 | 非法 | 异常 | 未完成 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `random` | 400 | 96.00% | 92.00% | 92.75% | 91.25% | 228.00 | 0.422 | 0 | 0 | 0 |
+| `legacy_no_hand_opt` | 400 | 58.00% | 67.50% | 77.25% | **81.75%** | 198.50 | 0.357 | 0 | 0 | 0 |
+
+对 `legacy_no_hand_opt`：Team A 82.0%、Team B 81.5%；旋转 0–3 为 83%、84%、82%、78%。对 `random`：Team A 91.0%、Team B 91.5%。当前默认配置为 v1.5。
+
+相对原始 v1：`legacy_no_hand_opt` **58.0% → 81.75%（+23.75）**；`random` 96.0% → 91.25%（-4.75）。

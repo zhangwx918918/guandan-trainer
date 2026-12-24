@@ -1,0 +1,4401 @@
+{
+  "phase": 1,
+  "description": "local_script vs random / legacy_no_hand_opt; fixed deals, hand rotations, team swaps",
+  "config": {
+    "seeds": 10,
+    "seed_start": 0,
+    "seed_end": 9,
+    "rotations": 4,
+    "orientations": 2,
+    "matchups": [
+      "local_script"
+    ],
+    "max_steps": 2000,
+    "policy": "local_script_v3",
+    "candidate": "local_script_v3"
+  },
+  "elapsed_seconds": 35.3,
+  "summaries": {
+    "local_script": {
+      "games": 80,
+      "candidate_wins": 77,
+      "candidate_win_rate": 0.9625,
+      "candidate_score_mean": 336.25,
+      "candidate_signed_base_mean": 250.0,
+      "candidate_signed_upgrade_mean": 2.5,
+      "candidate_remaining_cards_mean": 0.662,
+      "candidate_decision_ms_mean": 9.15,
+      "candidate_plays_mean": 19.475,
+      "candidate_passes_mean": 20.875,
+      "candidate_bombs_mean": 2.0,
+      "candidate_invalid_total": 0,
+      "candidate_exceptions_total": 0,
+      "unfinished_total": 0,
+      "opponent_decision_ms_mean": {
+        "local_script": 1.01
+      },
+      "opponent_invalid_total": {
+        "local_script": 0
+      },
+      "opponent_exceptions_total": {
+        "local_script": 0
+      },
+      "by_rotation": {
+        "0": {
+          "games": 20,
+          "candidate_win_rate": 0.9,
+          "candidate_score_mean": 295.0
+        },
+        "1": {
+          "games": 20,
+          "candidate_win_rate": 0.95,
+          "candidate_score_mean": 300.0
+        },
+        "2": {
+          "games": 20,
+          "candidate_win_rate": 1.0,
+          "candidate_score_mean": 370.0
+        },
+        "3": {
+          "games": 20,
+          "candidate_win_rate": 1.0,
+          "candidate_score_mean": 380.0
+        }
+      },
+      "by_orientation": {
+        "0": {
+          "games": 40,
+          "candidate_win_rate": 0.975,
+          "candidate_score_mean": 350.0
+        },
+        "1": {
+          "games": 40,
+          "candidate_win_rate": 0.95,
+          "candidate_score_mean": 322.5
+        }
+      }
+    }
+  },
+  "games": [
+    {
+      "seed": 0,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "PartnerBot",
+        "LeftBot",
+        "RightBot",
+        "User"
+      ],
+      "candidate_remaining_cards": 3,
+      "steps": 67,
+      "game_time_ms": 345.94669996295124,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 31,
+          "time_ms": 301.9432000583038,
+          "plays": 14,
+          "passes": 17,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 36,
+          "time_ms": 29.01790023315698,
+          "plays": 21,
+          "passes": 15,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 0,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 99,
+      "game_time_ms": 622.5615000585094,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 47,
+          "time_ms": 559.8363000899553,
+          "plays": 19,
+          "passes": 28,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 52,
+          "time_ms": 33.29520043917,
+          "plays": 23,
+          "passes": 29,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 0,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 99,
+      "game_time_ms": 184.37150004319847,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 47,
+          "time_ms": 120.6482999259606,
+          "plays": 19,
+          "passes": 28,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 52,
+          "time_ms": 32.66560076735914,
+          "plays": 23,
+          "passes": 29,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 0,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "LeftBot",
+        "User",
+        "PartnerBot",
+        "RightBot"
+      ],
+      "candidate_remaining_cards": 3,
+      "steps": 67,
+      "game_time_ms": 104.59020000416785,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 31,
+          "time_ms": 44.04369997791946,
+          "plays": 14,
+          "passes": 17,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 36,
+          "time_ms": 44.96960015967488,
+          "plays": 21,
+          "passes": 15,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 0,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "User",
+        "RightBot",
+        "LeftBot",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 3,
+      "steps": 67,
+      "game_time_ms": 87.24349993281066,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 31,
+          "time_ms": 44.21019984874874,
+          "plays": 14,
+          "passes": 17,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 36,
+          "time_ms": 27.73069974500686,
+          "plays": 21,
+          "passes": 15,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 0,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 99,
+      "game_time_ms": 171.7469000723213,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 47,
+          "time_ms": 106.42529965844005,
+          "plays": 19,
+          "passes": 28,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 52,
+          "time_ms": 34.0021001175046,
+          "plays": 23,
+          "passes": 29,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 0,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 58,
+      "game_time_ms": 328.51560006383806,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 27,
+          "time_ms": 290.62389966566116,
+          "plays": 15,
+          "passes": 12,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 31,
+          "time_ms": 18.72089982498437,
+          "plays": 14,
+          "passes": 17,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 0,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 99,
+      "game_time_ms": 1452.3564000846818,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 48,
+          "time_ms": 1368.3153002057225,
+          "plays": 22,
+          "passes": 26,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 51,
+          "time_ms": 51.30370066035539,
+          "plays": 25,
+          "passes": 26,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 1,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 1200.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 4,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 82,
+      "game_time_ms": 179.13019994739443,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 37,
+          "time_ms": 119.89580024965107,
+          "plays": 21,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 45,
+          "time_ms": 40.51430011168122,
+          "plays": 17,
+          "passes": 28,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 1,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 1200.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 4,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 109,
+      "game_time_ms": 401.7734000226483,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 53,
+          "time_ms": 305.7534003164619,
+          "plays": 18,
+          "passes": 35,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 56,
+          "time_ms": 45.23449996486306,
+          "plays": 30,
+          "passes": 26,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 1,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 1200.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 4,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 62,
+      "game_time_ms": 342.64689998235554,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 28,
+          "time_ms": 299.8605001484975,
+          "plays": 16,
+          "passes": 12,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 34,
+          "time_ms": 24.01539997663349,
+          "plays": 16,
+          "passes": 18,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 1,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 600.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 2,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 77,
+      "game_time_ms": 148.22840003762394,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 36,
+          "time_ms": 96.30580013617873,
+          "plays": 20,
+          "passes": 16,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 41,
+          "time_ms": 32.541899709030986,
+          "plays": 16,
+          "passes": 25,
+          "bombs": 6,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 1,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 1200.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 4,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 82,
+      "game_time_ms": 139.7444000467658,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 37,
+          "time_ms": 79.71069996710867,
+          "plays": 21,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 45,
+          "time_ms": 38.79669983871281,
+          "plays": 17,
+          "passes": 28,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 1,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 1200.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 4,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 109,
+      "game_time_ms": 195.00380009412766,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 53,
+          "time_ms": 112.61169984936714,
+          "plays": 18,
+          "passes": 35,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 56,
+          "time_ms": 48.62579994369298,
+          "plays": 30,
+          "passes": 26,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 1,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 1200.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 4,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 109,
+      "game_time_ms": 284.2006999999285,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 53,
+          "time_ms": 150.48980026040226,
+          "plays": 18,
+          "passes": 35,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 56,
+          "time_ms": 77.39130000118166,
+          "plays": 30,
+          "passes": 26,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 1,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 1200.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 4,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 82,
+      "game_time_ms": 134.98660002369434,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 37,
+          "time_ms": 77.00149994343519,
+          "plays": 21,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 45,
+          "time_ms": 37.10570035036653,
+          "plays": 17,
+          "passes": 28,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 2,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 68,
+      "game_time_ms": 605.9151999652386,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 30,
+          "time_ms": 583.6745002306998,
+          "plays": 18,
+          "passes": 12,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 38,
+          "time_ms": 5.682000191882253,
+          "plays": 14,
+          "passes": 24,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 2,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 91,
+      "game_time_ms": 723.327099927701,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 42,
+          "time_ms": 609.3823999399319,
+          "plays": 19,
+          "passes": 23,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 49,
+          "time_ms": 88.82500056643039,
+          "plays": 18,
+          "passes": 31,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 2,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 91,
+      "game_time_ms": 176.24069994781166,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 42,
+          "time_ms": 77.12419994641095,
+          "plays": 19,
+          "passes": 23,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 49,
+          "time_ms": 72.9377003153786,
+          "plays": 18,
+          "passes": 31,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 2,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 68,
+      "game_time_ms": 94.02580000460148,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 30,
+          "time_ms": 70.54010010324419,
+          "plays": 18,
+          "passes": 12,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 38,
+          "time_ms": 6.779000395908952,
+          "plays": 14,
+          "passes": 24,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 2,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 57,
+      "game_time_ms": 548.5008999239653,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 27,
+          "time_ms": 520.4644999466836,
+          "plays": 16,
+          "passes": 11,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 30,
+          "time_ms": 9.138300432823598,
+          "plays": 12,
+          "passes": 18,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 2,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 100,
+      "game_time_ms": 625.5463000852615,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 46,
+          "time_ms": 530.6085994234309,
+          "plays": 23,
+          "passes": 23,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 54,
+          "time_ms": 59.65479998849332,
+          "plays": 22,
+          "passes": 32,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 2,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 100,
+      "game_time_ms": 236.84699996374547,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 46,
+          "time_ms": 112.16850043274462,
+          "plays": 23,
+          "passes": 23,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 54,
+          "time_ms": 87.94339990708977,
+          "plays": 22,
+          "passes": 32,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 2,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 57,
+      "game_time_ms": 86.94639999885112,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 27,
+          "time_ms": 59.76110021583736,
+          "plays": 16,
+          "passes": 11,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 30,
+          "time_ms": 9.508700110018253,
+          "plays": 12,
+          "passes": 18,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 3,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "PartnerBot",
+        "LeftBot",
+        "RightBot",
+        "User"
+      ],
+      "candidate_remaining_cards": 1,
+      "steps": 116,
+      "game_time_ms": 2866.628500050865,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 51,
+          "time_ms": 2787.2807001695037,
+          "plays": 25,
+          "passes": 26,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 65,
+          "time_ms": 51.86850030440837,
+          "plays": 29,
+          "passes": 36,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 3,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 75,
+      "game_time_ms": 337.61179994326085,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 34,
+          "time_ms": 228.90730027575046,
+          "plays": 15,
+          "passes": 19,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 41,
+          "time_ms": 86.79599990136921,
+          "plays": 18,
+          "passes": 23,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 3,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 75,
+      "game_time_ms": 184.58000000100583,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 34,
+          "time_ms": 62.79039988294244,
+          "plays": 15,
+          "passes": 19,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 41,
+          "time_ms": 103.68069994729012,
+          "plays": 18,
+          "passes": 23,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 3,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "LeftBot",
+        "User",
+        "PartnerBot",
+        "RightBot"
+      ],
+      "candidate_remaining_cards": 1,
+      "steps": 116,
+      "game_time_ms": 203.2723999582231,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 51,
+          "time_ms": 130.46849961392581,
+          "plays": 25,
+          "passes": 26,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 65,
+          "time_ms": 47.24500025622547,
+          "plays": 29,
+          "passes": 36,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 3,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "User",
+        "LeftBot",
+        "RightBot",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 10,
+      "steps": 93,
+      "game_time_ms": 2192.164500011131,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 43,
+          "time_ms": 2092.329600593075,
+          "plays": 17,
+          "passes": 26,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 50,
+          "time_ms": 75.78070019371808,
+          "plays": 28,
+          "passes": 22,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 3,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 91,
+      "game_time_ms": 311.0011999960989,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 45,
+          "time_ms": 209.44470015820116,
+          "plays": 19,
+          "passes": 26,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 46,
+          "time_ms": 76.78519992623478,
+          "plays": 21,
+          "passes": 25,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 3,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 91,
+      "game_time_ms": 161.05150000657886,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 45,
+          "time_ms": 61.19049957487732,
+          "plays": 19,
+          "passes": 26,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 46,
+          "time_ms": 76.60719926934689,
+          "plays": 21,
+          "passes": 25,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 3,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "RightBot",
+        "User",
+        "PartnerBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 10,
+      "steps": 93,
+      "game_time_ms": 189.36419999226928,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 43,
+          "time_ms": 94.1656002542004,
+          "plays": 17,
+          "passes": 26,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 50,
+          "time_ms": 70.7234995206818,
+          "plays": 28,
+          "passes": 22,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 4,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 72,
+      "game_time_ms": 552.7199000352994,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 35,
+          "time_ms": 493.6195994960144,
+          "plays": 16,
+          "passes": 19,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 37,
+          "time_ms": 36.284199799411,
+          "plays": 18,
+          "passes": 19,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 4,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": false,
+      "candidate_score": -600.0,
+      "base": 300,
+      "signed_base": -300,
+      "signed_upgrade": -3,
+      "mult": 2,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 5,
+      "steps": 75,
+      "game_time_ms": 382.26600002963096,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 37,
+          "time_ms": 235.9684999100864,
+          "plays": 16,
+          "passes": 21,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 38,
+          "time_ms": 123.37149993982166,
+          "plays": 22,
+          "passes": 16,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 4,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "User",
+        "LeftBot",
+        "RightBot",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 5,
+      "steps": 87,
+      "game_time_ms": 419.5853000273928,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 42,
+          "time_ms": 316.0692002857104,
+          "plays": 18,
+          "passes": 24,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 45,
+          "time_ms": 72.97210022807121,
+          "plays": 30,
+          "passes": 15,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 4,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 87,
+      "game_time_ms": 415.5557999620214,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 334.1232998063788,
+          "plays": 21,
+          "passes": 20,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 46,
+          "time_ms": 53.34629968274385,
+          "plays": 22,
+          "passes": 24,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 4,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 87,
+      "game_time_ms": 127.17510003130883,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 63.38039902038872,
+          "plays": 21,
+          "passes": 20,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 46,
+          "time_ms": 41.70540010090917,
+          "plays": 22,
+          "passes": 24,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 4,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "RightBot",
+        "User",
+        "PartnerBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 5,
+      "steps": 87,
+      "game_time_ms": 145.09270002599806,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 42,
+          "time_ms": 66.85840035788715,
+          "plays": 18,
+          "passes": 24,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 45,
+          "time_ms": 59.8653998458758,
+          "plays": 30,
+          "passes": 15,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 4,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "PartnerBot",
+        "RightBot",
+        "LeftBot",
+        "User"
+      ],
+      "candidate_remaining_cards": 5,
+      "steps": 87,
+      "game_time_ms": 136.46159996278584,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 42,
+          "time_ms": 69.4968996103853,
+          "plays": 18,
+          "passes": 24,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 45,
+          "time_ms": 48.42580063268542,
+          "plays": 30,
+          "passes": 15,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 4,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 87,
+      "game_time_ms": 132.44529999792576,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 64.63999988045543,
+          "plays": 21,
+          "passes": 20,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 46,
+          "time_ms": 42.95440029818565,
+          "plays": 22,
+          "passes": 24,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 5,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 1418.4684000210837,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 40,
+          "time_ms": 1331.6220998531207,
+          "plays": 17,
+          "passes": 23,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 44,
+          "time_ms": 52.787500084377825,
+          "plays": 21,
+          "passes": 23,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 5,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 434.01720002293587,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 379.7725999029353,
+          "plays": 22,
+          "passes": 19,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 30.001200386323035,
+          "plays": 20,
+          "passes": 23,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 5,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 125.0123999780044,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 77.44289969559759,
+          "plays": 22,
+          "passes": 19,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 27.819800190627575,
+          "plays": 20,
+          "passes": 23,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 5,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 151.5303000342101,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 40,
+          "time_ms": 77.46620022226125,
+          "plays": 17,
+          "passes": 23,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 44,
+          "time_ms": 46.24149983283132,
+          "plays": 21,
+          "passes": 23,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 5,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 154.65310006402433,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 40,
+          "time_ms": 75.70890034548938,
+          "plays": 17,
+          "passes": 23,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 44,
+          "time_ms": 50.217400188557804,
+          "plays": 21,
+          "passes": 23,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 5,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 132.59229995310307,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 84.2088998761028,
+          "plays": 22,
+          "passes": 19,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 26.332399458624423,
+          "plays": 20,
+          "passes": 23,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 5,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 139.1979999607429,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 87.08560012746602,
+          "plays": 22,
+          "passes": 19,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 30.51039983984083,
+          "plays": 20,
+          "passes": 23,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 5,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 150.28530010022223,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 40,
+          "time_ms": 73.82180041167885,
+          "plays": 17,
+          "passes": 23,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 44,
+          "time_ms": 46.806499478407204,
+          "plays": 21,
+          "passes": 23,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 6,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 75,
+      "game_time_ms": 296.60639993380755,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 36,
+          "time_ms": 251.89910002518445,
+          "plays": 19,
+          "passes": 17,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 39,
+          "time_ms": 26.294700102880597,
+          "plays": 17,
+          "passes": 22,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 6,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 2499.961700057611,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 37,
+          "time_ms": 2377.904499764554,
+          "plays": 21,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 47,
+          "time_ms": 67.23769998643547,
+          "plays": 25,
+          "passes": 22,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 6,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 164.98930007219315,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 37,
+          "time_ms": 91.20790008455515,
+          "plays": 21,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 47,
+          "time_ms": 45.510900439694524,
+          "plays": 25,
+          "passes": 22,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 6,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 75,
+      "game_time_ms": 153.67500006686896,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 36,
+          "time_ms": 98.34010002668947,
+          "plays": 19,
+          "passes": 17,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 39,
+          "time_ms": 30.421100091189146,
+          "plays": 17,
+          "passes": 22,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 6,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 78,
+      "game_time_ms": 354.3805000372231,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 38,
+          "time_ms": 297.4488001782447,
+          "plays": 22,
+          "passes": 16,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 40,
+          "time_ms": 30.375300091691315,
+          "plays": 18,
+          "passes": 22,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 6,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 88,
+      "game_time_ms": 1311.7278999416158,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 40,
+          "time_ms": 1236.9133995380253,
+          "plays": 22,
+          "passes": 18,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 48,
+          "time_ms": 41.0215996671468,
+          "plays": 24,
+          "passes": 24,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 6,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 88,
+      "game_time_ms": 170.8878999343142,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 40,
+          "time_ms": 95.75420047622174,
+          "plays": 22,
+          "passes": 18,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 48,
+          "time_ms": 45.10100022889674,
+          "plays": 24,
+          "passes": 24,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 6,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 78,
+      "game_time_ms": 119.39150001853704,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 38,
+          "time_ms": 78.30330019351095,
+          "plays": 22,
+          "passes": 16,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 40,
+          "time_ms": 19.703299505636096,
+          "plays": 18,
+          "passes": 22,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 7,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": false,
+      "candidate_score": -100.0,
+      "base": 100,
+      "signed_base": -100,
+      "signed_upgrade": -1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "RightBot",
+        "User",
+        "PartnerBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 112,
+      "game_time_ms": 255.9966000262648,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 63,
+          "time_ms": 168.28919958788902,
+          "plays": 24,
+          "passes": 39,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 49,
+          "time_ms": 62.594899791292846,
+          "plays": 30,
+          "passes": 19,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 7,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 82,
+      "game_time_ms": 2178.2462999690324,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 39,
+          "time_ms": 2088.9931003330275,
+          "plays": 17,
+          "passes": 22,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 57.85149976145476,
+          "plays": 19,
+          "passes": 24,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 7,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 82,
+      "game_time_ms": 173.0173999676481,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 39,
+          "time_ms": 100.27749999426305,
+          "plays": 17,
+          "passes": 22,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 45.37050053477287,
+          "plays": 19,
+          "passes": 24,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 7,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": false,
+      "candidate_score": -100.0,
+      "base": 100,
+      "signed_base": -100,
+      "signed_upgrade": -1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "PartnerBot",
+        "RightBot",
+        "LeftBot",
+        "User"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 112,
+      "game_time_ms": 178.64109994843602,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 63,
+          "time_ms": 96.10019996762276,
+          "plays": 24,
+          "passes": 39,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 49,
+          "time_ms": 56.45690008532256,
+          "plays": 30,
+          "passes": 19,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 7,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 75,
+      "game_time_ms": 206.32859994657338,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 32,
+          "time_ms": 152.29640051256865,
+          "plays": 15,
+          "passes": 17,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 34.697899827733636,
+          "plays": 19,
+          "passes": 24,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 7,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 96,
+      "game_time_ms": 1540.424000006169,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 46,
+          "time_ms": 1439.3533999100327,
+          "plays": 18,
+          "passes": 28,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 50,
+          "time_ms": 65.15680020675063,
+          "plays": 21,
+          "passes": 29,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 7,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 96,
+      "game_time_ms": 206.84289990458637,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 46,
+          "time_ms": 114.82610052917153,
+          "plays": 18,
+          "passes": 28,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 50,
+          "time_ms": 61.16319971624762,
+          "plays": 21,
+          "passes": 29,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 7,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 75,
+      "game_time_ms": 125.92020002193749,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 32,
+          "time_ms": 68.44040018040687,
+          "plays": 15,
+          "passes": 17,
+          "bombs": 0,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 40.29850009828806,
+          "plays": 19,
+          "passes": 24,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 8,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 88,
+      "game_time_ms": 1175.927700009197,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 1101.8972992897034,
+          "plays": 21,
+          "passes": 20,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 47,
+          "time_ms": 41.74569994211197,
+          "plays": 24,
+          "passes": 23,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 8,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "RightBot",
+        "PartnerBot",
+        "User",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 1,
+      "steps": 86,
+      "game_time_ms": 193.12960002571344,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 42,
+          "time_ms": 113.56289987452328,
+          "plays": 20,
+          "passes": 22,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 44,
+          "time_ms": 61.41519942320883,
+          "plays": 24,
+          "passes": 20,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 8,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 100.0,
+      "base": 100,
+      "signed_base": 100,
+      "signed_upgrade": 1,
+      "mult": 1,
+      "score_type": "单游",
+      "rank_order": [
+        "PartnerBot",
+        "LeftBot",
+        "RightBot",
+        "User"
+      ],
+      "candidate_remaining_cards": 1,
+      "steps": 86,
+      "game_time_ms": 131.67349994182587,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 42,
+          "time_ms": 70.2028003288433,
+          "plays": 20,
+          "passes": 22,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 44,
+          "time_ms": 42.84229956101626,
+          "plays": 24,
+          "passes": 20,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 8,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "LeftBot",
+        "RightBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 88,
+      "game_time_ms": 201.47069997619838,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 41,
+          "time_ms": 136.4706999156624,
+          "plays": 21,
+          "passes": 20,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 47,
+          "time_ms": 35.41090001817793,
+          "plays": 24,
+          "passes": 23,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 8,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 88,
+      "game_time_ms": 973.919800017029,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 44,
+          "time_ms": 918.4681997867301,
+          "plays": 23,
+          "passes": 21,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 44,
+          "time_ms": 21.090899826958776,
+          "plays": 22,
+          "passes": 22,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 8,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 77,
+      "game_time_ms": 164.08909996971488,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 34,
+          "time_ms": 117.99649975728244,
+          "plays": 20,
+          "passes": 14,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 24.113000370562077,
+          "plays": 18,
+          "passes": 25,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 8,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 77,
+      "game_time_ms": 123.26209992170334,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 34,
+          "time_ms": 80.73299971874803,
+          "plays": 20,
+          "passes": 14,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 43,
+          "time_ms": 22.8899996727705,
+          "plays": 18,
+          "passes": 25,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 8,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 88,
+      "game_time_ms": 169.66990008950233,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 44,
+          "time_ms": 119.3882004590705,
+          "plays": 23,
+          "passes": 21,
+          "bombs": 3,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 44,
+          "time_ms": 19.666700274683535,
+          "plays": 22,
+          "passes": 22,
+          "bombs": 4,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 9,
+      "rotation": 0,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "User",
+        "PartnerBot",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 76,
+      "game_time_ms": 305.49259996041656,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 36,
+          "time_ms": 246.3131999829784,
+          "plays": 19,
+          "passes": 17,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 40,
+          "time_ms": 38.2176999701187,
+          "plays": 18,
+          "passes": 22,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 9,
+      "rotation": 0,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 700.6437999662012,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 39,
+          "time_ms": 618.2505000615492,
+          "plays": 23,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 45,
+          "time_ms": 56.31579994224012,
+          "plays": 20,
+          "passes": 25,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 9,
+      "rotation": 1,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 84,
+      "game_time_ms": 181.13499996252358,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 39,
+          "time_ms": 98.84930041152984,
+          "plays": 23,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 45,
+          "time_ms": 57.02089972328395,
+          "plays": 20,
+          "passes": 25,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 9,
+      "rotation": 1,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 300.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 1,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 76,
+      "game_time_ms": 103.12600003089756,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 36,
+          "time_ms": 56.70199997257441,
+          "plays": 19,
+          "passes": 17,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 40,
+          "time_ms": 29.535199864767492,
+          "plays": 18,
+          "passes": 22,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 9,
+      "rotation": 2,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 200.0,
+      "base": 200,
+      "signed_base": 200,
+      "signed_upgrade": 2,
+      "mult": 1,
+      "score_type": "一三游",
+      "rank_order": [
+        "User",
+        "RightBot",
+        "PartnerBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 99,
+      "game_time_ms": 257.6936000259593,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 45,
+          "time_ms": 200.21430007182062,
+          "plays": 22,
+          "passes": 23,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 54,
+          "time_ms": 33.547800267115235,
+          "plays": 26,
+          "passes": 28,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 9,
+      "rotation": 2,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 600.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 2,
+      "score_type": "双游",
+      "rank_order": [
+        "RightBot",
+        "LeftBot",
+        "User",
+        "PartnerBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 88,
+      "game_time_ms": 613.0382999544963,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 40,
+          "time_ms": 554.139000014402,
+          "plays": 24,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 48,
+          "time_ms": 31.443700077943504,
+          "plays": 20,
+          "passes": 28,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 9,
+      "rotation": 3,
+      "orientation": 0,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "opponent_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 600.0,
+      "base": 300,
+      "signed_base": 300,
+      "signed_upgrade": 3,
+      "mult": 2,
+      "score_type": "双游",
+      "rank_order": [
+        "PartnerBot",
+        "User",
+        "RightBot",
+        "LeftBot"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 88,
+      "game_time_ms": 183.1872999900952,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 40,
+          "time_ms": 122.47569998726249,
+          "plays": 24,
+          "passes": 16,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 48,
+          "time_ms": 33.662799280136824,
+          "plays": 20,
+          "passes": 28,
+          "bombs": 2,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "seed": 9,
+      "rotation": 3,
+      "orientation": 1,
+      "opponent": "local_script",
+      "candidate": "local_script_v3",
+      "candidate_team": [
+        "RightBot",
+        "LeftBot"
+      ],
+      "opponent_team": [
+        "User",
+        "PartnerBot"
+      ],
+      "finished": true,
+      "unfinished": false,
+      "candidate_win": true,
+      "candidate_score": 200.0,
+      "base": 200,
+      "signed_base": 200,
+      "signed_upgrade": 2,
+      "mult": 1,
+      "score_type": "一三游",
+      "rank_order": [
+        "RightBot",
+        "PartnerBot",
+        "LeftBot",
+        "User"
+      ],
+      "candidate_remaining_cards": 0,
+      "steps": 99,
+      "game_time_ms": 143.68850004393607,
+      "policy_stats": {
+        "local_script_v3": {
+          "decisions": 45,
+          "time_ms": 83.97260017227381,
+          "plays": 22,
+          "passes": 23,
+          "bombs": 1,
+          "invalid": 0,
+          "exceptions": 0
+        },
+        "local_script": {
+          "decisions": 54,
+          "time_ms": 36.20230022352189,
+          "plays": 26,
+          "passes": 28,
+          "bombs": 5,
+          "invalid": 0,
+          "exceptions": 0
+        }
+      },
+      "errors": []
+    }
+  ]
+}

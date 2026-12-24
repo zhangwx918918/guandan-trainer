@@ -49,7 +49,34 @@ PLAYERS = ["User", "RightBot", "PartnerBot", "LeftBot"]
 TEAM_A = ("User", "PartnerBot")
 TEAM_B = ("RightBot", "LeftBot")
 CANDIDATE = "local_script"
-CANDIDATE_POLICIES = {"local_script", "local_script_v2"}
+CANDIDATE_POLICIES = {"local_script", "local_script_v2", "local_script_v3"}
+_MASTER_BOT_MODULE = None
+
+
+def _load_master_bot():
+    """按需加载外部的 guandan_master_bot.py，作为额外对手。"""
+    global _MASTER_BOT_MODULE
+    if _MASTER_BOT_MODULE is not None:
+        return _MASTER_BOT_MODULE
+    import importlib.util
+
+    candidates = []
+    env_path = os.environ.get("GUANDAN_MASTER_BOT_PATH")
+    if env_path:
+        candidates.append(Path(env_path))
+    candidates.extend([
+        ROOT / "benchmarks" / "opponents" / "guandan_master_bot.py",
+        ROOT.parent / "guandan_master_bot_package" / "guandan_master_bot" / "guandan_master_bot.py",
+    ])
+    path = next((p for p in candidates if p.exists()), None)
+    if path is None:
+        raise FileNotFoundError("guandan_master_bot.py not found; set GUANDAN_MASTER_BOT_PATH")
+    spec = importlib.util.spec_from_file_location("guandan_master_bot_external", str(path))
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["guandan_master_bot_external"] = module
+    spec.loader.exec_module(module)
+    _MASTER_BOT_MODULE = module
+    return module
 
 
 def make_deck() -> list[Card]:
@@ -124,6 +151,8 @@ def choose_move(
             game.last_move,
             remaining,
             [c.id for c in game.hands[role]],
+            game.history,
+            game.finished_players,
         )
     if policy == "legacy_no_hand_opt":
         remaining = {p: len(game.hands[p]) for p in PLAYERS}
@@ -142,6 +171,32 @@ def choose_move(
             [c.id for c in game.hands[role]],
             history=game.history,
             finished_players=game.finished_players,
+        )
+    if policy == "local_script_v3":
+        from backend.local_strategy_v3 import choose_local_move_v3
+
+        remaining = {p: len(game.hands[p]) for p in PLAYERS}
+        return choose_local_move_v3(
+            role,
+            moves,
+            game.last_move,
+            remaining,
+            [c.id for c in game.hands[role]],
+            history=game.history,
+            finished_players=game.finished_players,
+        )
+    if policy == "master_bot":
+        remaining = {p: len(game.hands[p]) for p in PLAYERS}
+        strength = os.environ.get("MASTER_BOT_STRENGTH", "strong")
+        return _load_master_bot().choose_move(
+            role,
+            moves,
+            last_move=game.last_move,
+            remaining_counts=remaining,
+            hand_cards=[c.id for c in game.hands[role]],
+            history=game.history,
+            finished_players=game.finished_players,
+            strength=strength,
         )
     raise ValueError(f"unknown policy: {policy}")
 
@@ -345,7 +400,7 @@ def main() -> int:
     args = parser.parse_args()
 
     matchups = [m.strip() for m in args.matchups.split(",") if m.strip()]
-    allowed = {"random", "legacy_no_hand_opt", "local_script"}
+    allowed = {"random", "legacy_no_hand_opt", "local_script", "master_bot"}
     bad = [m for m in matchups if m not in allowed]
     if bad:
         parser.error(f"unknown matchup(s): {bad}; allowed={sorted(allowed)}")

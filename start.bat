@@ -7,7 +7,7 @@ if exist "ui\package.json" (
     echo npm not found, using existing ui/dist.
   ) else (
     pushd "ui"
-    npm run build
+    call npm run build
     if errorlevel 1 (
       popd
       echo UI build failed.
@@ -17,5 +17,7 @@ if exist "ui\package.json" (
     popd
   )
 )
-start "" http://127.0.0.1:8002
+rem Open the browser after a short delay so the server has time to bind.
+start "" /min cmd /c "timeout /t 2 >nul & start http://127.0.0.1:8002"
 "C:\Users\zhangwx\.workbuddy\binaries\python\envs\default\Scripts\python.exe" -m uvicorn main:app --host 127.0.0.1 --port 8002
+if errorlevel 1 pause

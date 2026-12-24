@@ -43,7 +43,9 @@ def test_yields_when_teammate_is_current_leader(role, teammate):
         "desc": "单张3",
         "card_ids": ["S3-0"],
     }
-    remaining = {"User": 8, "RightBot": 8, "PartnerBot": 8, "LeftBot": 8}
+    remaining = {"User": 11, "RightBot": 11, "PartnerBot": 11, "LeftBot": 11}
+    remaining[role] = 8
+    remaining[teammate] = 8
 
     selected = local_fallback_move(role, moves, last_move, remaining, None)
     assert selected == 0, f"{role} should PASS to teammate {teammate}"

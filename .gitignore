@@ -32,6 +32,8 @@ export_public/
 export_public_bare/
 export_public_removed.log
 export_public_diff.patch
+# CodexBot 训练产物（运行期生成）
+backend/codex_runs/
 # push_to_ai_guandan.sh 的线上领先保护基线（每次推送后更新，本机状态）
 .ai-guandan-online-base.sha
 

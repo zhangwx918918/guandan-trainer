@@ -13,6 +13,7 @@ try:
 except Exception:  # pragma: no cover
     httpx = None
 from .tactics import get_tactical_strategies, calculate_hand_optimization, TACTICS_DB
+from .local_memory import is_top_single, unseen_counts
 from backend.logger import get_logger
 
 log = get_logger(__name__)
@@ -156,15 +157,44 @@ class AIDecisionError(Exception):
     """LLM 调用/校验重试耗尽，无法给出合法决策时抛出，交由上层(game_engine)统一兜底。"""
     pass
 
-def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None, hand_cards=None):
+def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None, hand_cards=None, history=None, finished_players=None):
     """统一的本地兜底出牌策略(ai_client 与 game_engine 共用)。
     规则由 tactics_data.json 的 local_fallback 段配置(启动时加载到 _LOCAL_FALLBACK_CFG)。
-    排序第一策略为「拦截优先」; 同花顺(type=30)是顶级炸弹, 默认保留, 仅控牌/拦截时出。
-    hand_cards: 当前玩家手牌 card id 列表(可选)。提供时, 首发优先从系统推演的最优组合中
-    选最小牌型出牌, 而非本地启发式, 避免把推荐组合(三带/对子/炸弹)拆开。
-    返回 move id (int)。不含 asyncio.sleep，节奏由调用方控制。
+    当 local_fallback.engine == 'v3' 且拿到手牌+历史时，使用 Master 底座策略；
+    否则继续使用 v1.5 规则，保留为回退与对照。
     """
     cfg = _LOCAL_FALLBACK_CFG
+    engine = os.environ.get("GUANDAN_LOCAL_ENGINE") or cfg.get("engine", "v15")
+    if engine in ("v4", "codex") and hand_cards is not None and history is not None:
+        try:
+            from backend.local_strategy_v4 import choose_local_move_v4
+            return choose_local_move_v4(
+                role,
+                valid_moves,
+                last_move,
+                remaining_counts,
+                hand_cards,
+                history=history,
+                finished_players=finished_players,
+                strength=os.environ.get("CODEX_BOT_STRENGTH") or cfg.get("v4_strength", "strong"),
+            )
+        except Exception as exc:
+            logger.warning("local_strategy_v4 失败，回退 v3/v1.5: %s", exc)
+    if engine in ("v3", "master", "v4", "codex") and hand_cards is not None and history is not None:
+        try:
+            from backend.local_strategy_v3 import choose_local_move_v3
+            return choose_local_move_v3(
+                role,
+                valid_moves,
+                last_move,
+                remaining_counts,
+                hand_cards,
+                history=history,
+                finished_players=finished_players,
+                strength=os.environ.get("MASTER_BOT_STRENGTH") or cfg.get("v3_strength", "strong"),
+            )
+        except Exception as exc:  # 任何异常都回退到 v1.5，保证不出非法/卡死
+            logger.warning("local_strategy_v3 失败，回退 v1.5: %s", exc)
     bomb_th = cfg.get("sort", {}).get("bomb_type_threshold", 20)
     opp_low = cfg.get("leader", {}).get("opp_low_threshold", 3)
     icfg = cfg.get("intercept", {})
@@ -175,7 +205,9 @@ def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None
         return 1 if m["type"] >= bomb_th else 0
 
     def is_waste_wild(m):
-        has_wild = "赖子" in m.get("desc", "") or any(c.startswith("H-15") for c in m.get("card_ids", []))
+        cards = m.get("card_ids") or []
+        has_wild = ("赖子" in m.get("desc", "")
+                    or any(c.startswith("H15") or c.startswith("H-15") for c in cards))
         if not has_wild:
             return False
         if m["type"] >= bomb_th:
@@ -262,7 +294,8 @@ def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None
         """从系统推演的最优组合里选「最小牌型」的合法 move。
         返回 move id; 无法解析/无匹配时返回 None(外层回退启发式)。"""
         try:
-            _analysis, _rec, _extra = calculate_hand_optimization(hand_cards, return_all=True)
+            _tw = float(cfg.get("leader", {}).get("two_weight", 1.0) or 1.0)
+            _analysis, _rec, _extra = calculate_hand_optimization(hand_cards, return_all=True, two_weight=_tw)
             _best = (_extra or {}).get("best") or {}
             details = _best.get("details") or ""
         except Exception:
@@ -293,8 +326,14 @@ def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None
     next_opp = None
     try:
         nidx = (order.index(role) + 1) % len(order)
-        nxt = order[nidx]
-        next_opp = nxt if nxt != teammate else order[(nidx + 1) % len(order)]
+        for step in range(4):
+            nxt = order[(nidx + step) % len(order)]
+            if nxt == role or nxt == teammate:
+                continue
+            if remaining_counts and int(remaining_counts.get(nxt, 99)) <= 0:
+                continue
+            next_opp = nxt
+            break
     except Exception:
         next_opp = None
     next_opp_count = int(remaining_counts.get(next_opp, 99)) if (remaining_counts and next_opp) else 99
@@ -304,22 +343,82 @@ def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None
     real_moves = [m for m in valid_moves if m.get("type") != 0]
     if not real_moves:
         return 0
+    memory_ok = bool(history is not None and hand_cards)
 
-    intercept_on = icfg.get("enabled", True) and next_opp_count <= icfg.get("opp_hand_low_threshold", 3)
+    # 收尾优先：能一手出完时直接出完（尤其队友领出时不要为了让牌错过自己走掉）。
+    if cfg.get("finish_priority", False) and hand_cards:
+        finish_moves = [m for m in real_moves if cnt(m) == len(hand_cards)]
+        if finish_moves:
+            finish_moves.sort(key=lambda m: (is_bomb(m), m.get("rank") or 0))
+            return finish_moves[0]["id"]
+
+    intercept_any = bool(icfg.get("intercept_any_opponent", False))
+    if intercept_any and remaining_counts:
+        low_opp_counts = [
+            int(remaining_counts.get(o, 99)) for o in opps
+            if 0 < int(remaining_counts.get(o, 99)) <= icfg.get("opp_hand_low_threshold", 3)
+        ]
+        intercept_on = bool(low_opp_counts)
+        intercept_counts = set(low_opp_counts)
+    else:
+        intercept_on = icfg.get("enabled", True) and next_opp_count <= icfg.get("opp_hand_low_threshold", 3)
+        intercept_counts = {next_opp_count}
+
+    def _leader_control_choice():
+        """首发控权分支；返回 move id 或 None。"""
+        lcfg = cfg.get("leader", {})
+        single_moves = [m for m in real_moves if m.get("type") == 1]
+        if (memory_ok and lcfg.get("memory_avoid_single_if_not_top_opp_one", False)
+                and remaining_counts and any(0 < int(remaining_counts.get(o, 99)) <= 1 for o in opps)):
+            if single_moves:
+                max_single = max(single_moves, key=lambda m: m.get("rank") or 0)
+                if not is_top_single(max_single.get("rank") or 0, hand_cards, history):
+                    non_single = [m for m in real_moves if m.get("type") != 1]
+                    if non_single:
+                        non_single.sort(key=sort_key)
+                        return non_single[0]["id"]
+        if (lcfg.get("single_only_control", True) and lcfg.get("control_when_opp_low", True)
+                and any_opp_low and single_moves and len(real_moves) == len(single_moves)):
+            single_moves.sort(key=lambda m: m.get("rank") or 0, reverse=True)
+            return single_moves[0]["id"]
+        if (lcfg.get("control_single_any", False) and lcfg.get("control_when_opp_low", True)
+                and any_opp_low and single_moves):
+            single_moves.sort(key=lambda m: m.get("rank") or 0, reverse=True)
+            if memory_ok and lcfg.get("control_single_any_only_top", False):
+                if not is_top_single(single_moves[0].get("rank") or 0, hand_cards, history):
+                    single_moves = []
+            if single_moves:
+                if memory_ok and lcfg.get("memory_bomb_if_control_not_top", False):
+                    if not is_top_single(single_moves[0].get("rank") or 0, hand_cards, history):
+                        bombs = [m for m in real_moves if is_bomb(m)]
+                        if bombs:
+                            bombs.sort(key=lambda m: (m.get("type") or 0, m.get("rank") or 0))
+                            return bombs[0]["id"]
+                return single_moves[0]["id"]
+        if lcfg.get("avoid_single_when_opp_one", False) and remaining_counts:
+            opp_one = any(0 < int(remaining_counts.get(o, 99)) <= 1 for o in opps)
+            if opp_one:
+                non_single = [m for m in real_moves if m.get("type") != 1]
+                if non_single:
+                    non_single.sort(key=sort_key)
+                    return non_single[0]["id"]
+        return None
 
     if is_leader:
+        lcfg = cfg.get("leader", {})
+        if lcfg.get("control_before_plan", False):
+            _ctl = _leader_control_choice()
+            if _ctl is not None:
+                return _ctl
         # 优先：从系统推演的最优组合中选最小牌型(散牌→对子→三带→炸弹),
         # 避免本地启发式把推荐组合(对子/三带/炸弹)拆开, 例如把三带里的对J拆出来打。
         if hand_cards:
             _rec_id = _pick_smallest_recommended(real_moves, hand_cards)
             if _rec_id is not None:
                 return _rec_id
-        lcfg = cfg.get("leader", {})
-        single_moves = [m for m in real_moves if m.get("type") == 1]
-        if (lcfg.get("single_only_control", True) and lcfg.get("control_when_opp_low", True)
-                and any_opp_low and single_moves and len(real_moves) == len(single_moves)):
-            single_moves.sort(key=lambda m: m.get("rank") or 0, reverse=True)
-            return single_moves[0]["id"]
+        _ctl = _leader_control_choice()
+        if _ctl is not None:
+            return _ctl
         # 首发张数避同: 下家对手剩 N 张(≤阈值)时, 避免出张数==N 的牌
         if intercept_on and icfg.get("avoid_same_count_when_leading", True):
             filtered = [m for m in real_moves if cnt(m) != next_opp_count]
@@ -333,11 +432,25 @@ def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None
     fcfg = cfg.get("following", {})
     lm_count = cnt(last_move) if last_move else 0
     lm_rank = last_move.get("rank", 0) if last_move else 0
-    if intercept_on and lm_count == next_opp_count and lm_rank <= icfg.get("rank_keep_threshold", 13):
+    if intercept_on and lm_count in intercept_counts and lm_rank <= icfg.get("rank_keep_threshold", 13):
         non_bomb = [m for m in real_moves if m["type"] < bomb_th]
         if non_bomb:
             non_bomb.sort(key=lambda m: m.get("rank") or 0, reverse=True)
+            if (memory_ok and fcfg.get("memory_bomb_if_intercept_not_top", False)
+                    and lm_count == 1
+                    and not is_top_single(non_bomb[0].get("rank") or 0, hand_cards, history)):
+                bombs = [m for m in real_moves if is_bomb(m)]
+                if bombs:
+                    bombs.sort(key=lambda m: (m.get("type") or 0, m.get("rank") or 0))
+                    return bombs[0]["id"]
             return non_bomb[0]["id"]
+        if fcfg.get("prefer_top_single", False) and memory_ok and last_move is not None \
+                and last_move.get("type") == 1:
+            top_singles = [m for m in real_moves if m.get("type") == 1
+                           and is_top_single(m.get("rank") or 0, hand_cards, history)]
+            if top_singles:
+                top_singles.sort(key=lambda m: m.get("rank") or 0, reverse=True)
+                return top_singles[0]["id"]
         real_moves.sort(key=lambda m: (is_bomb(m), -(m.get("rank") or 0)))
         return real_moves[0]["id"]
     # 让牌(队友占优且对手不危险)
@@ -347,9 +460,19 @@ def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None
     yield_max = fcfg.get("yield_teammate_max_count")
     if yield_ok and yield_max and remaining_counts:
         yield_ok = int(remaining_counts.get(teammate, 99)) <= int(yield_max)
+    if yield_ok and fcfg.get("yield_min_move_count"):
+        yield_ok = lm_count >= int(fcfg.get("yield_min_move_count") or 0)
+    if yield_ok and fcfg.get("yield_min_rank"):
+        yield_ok = lm_rank >= int(fcfg.get("yield_min_rank") or 0)
     if (yield_ok and last_player == teammate
             and not (fcfg.get("no_yield_when_opp_low", True) and any_opp_low)):
         return 0
+    # 条件过牌：对手不危险时，不为了管牌浪费炸弹/逢人配。
+    if has_pass and not any_opp_low:
+        if fcfg.get("pass_if_only_bomb", False) and not [m for m in real_moves if not is_bomb(m)]:
+            return 0
+        if fcfg.get("pass_if_only_waste_wildcard", False) and not [m for m in real_moves if not is_waste_wild(m)]:
+            return 0
     # 跟牌有 PASS 则过牌(拦截未触发时)
     if cfg.get("pass_when_following", True) and has_pass:
         return 0

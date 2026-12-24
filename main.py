@@ -11,6 +11,7 @@ from backend.game_engine import GuandanGame
 from backend.ai_client import LAST_AI_CONTEXTS, get_ai_context
 from backend.coach import build_coach_review
 from backend.rules import PatternRecognizer, Comparator
+from backend.models import Rank
 from backend.score_store import score_store, normalize_scores
 from backend.user_store import user_store, UserStoreError
 import backend.config
@@ -318,16 +319,30 @@ async def start_game(request: Request):
 
     # 会员 token 走可选 body {token}；兼容空 body（旧客户端 / 游客开局直接 POST 无 body）
     req_token = None
+    payload = {}
     try:
-        payload = await request.json()
-        if isinstance(payload, dict):
+        body = await request.json()
+        if isinstance(body, dict):
+            payload = body
             req_token = payload.get("token")
     except Exception:
         pass
 
+    previous_result = None
+    previous_level_state = None
+    prev_game_id = payload.get("prev_game_id")
+    prev_token = payload.get("prev_token")
+    if prev_game_id and prev_token:
+        prev_game = await asyncio.to_thread(store.get, str(prev_game_id))
+        prev_meta = await asyncio.to_thread(store.get_meta, str(prev_game_id))
+        if (prev_game is not None and prev_meta.get("owner_token") == prev_token
+                and getattr(prev_game, "final_result", None)):
+            previous_result = prev_game.final_result
+            previous_level_state = getattr(prev_game, "level_state", None)
+
     game_id = _create_game_id()
     game = GuandanGame(game_id)
-    info = game.start_game()
+    info = game.start_game(previous_result=previous_result, previous_level_state=previous_level_state)
     await asyncio.to_thread(store.add, game_id, game)
 
     # v2.5 权限隔离：为对局生成专属访问 token，绑定到 meta；
@@ -354,7 +369,9 @@ async def start_game(request: Request):
     if info['turn'] != "User":
         asyncio.create_task(game.trigger_ai_turn_async())
 
-    return {"game_id": game_id, "my_hand": info['hand'], "current_turn": info['turn'], "token": token}
+    return {"game_id": game_id, "my_hand": info['hand'], "current_turn": info['turn'], "token": token,
+            "tribute": info.get("tribute"), "level_state": info.get("level_state"),
+            "level_rank": info.get("level_rank")}
 
 @app.get("/api/{game_id}/state")
 async def get_state(game_id: str, request: Request):
@@ -455,6 +472,9 @@ async def _build_state(game, request: Request) -> dict:
         "recent_history": recent_history,
         "_ai_processing": getattr(game, "_ai_processing", False),  # 精确卡死判定：AI 循环是否仍在进行（True 且 seq 不涨 = 真卡死）
         "last_ai_fallback": getattr(game, "_last_ai_fallback", None),  # 最近一次 AI 超时本地兜底（前端弹提醒："AI 返回超时，本次出牌采用本地策略"）
+        "tribute": getattr(game, "tribute_info", None),
+        "level_state": getattr(game, "level_state", None),
+        "level_rank": int(getattr(game, "level_rank", Rank.R2)),
     }
 
 

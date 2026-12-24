@@ -61,7 +61,7 @@ export function TableBoard(props) {
   };
 
   return (
-      <div className="flex-none h-[38vh] sm:h-[40vh] w-full max-w-[1000px] min-w-0 mx-auto relative px-2 sm:px-3 md:px-4 sm:flex sm:flex-row sm:justify-between sm:items-stretch sm:gap-2">
+      <div className="flex-none h-[38vh] sm:h-[40vh] table-board-row w-full max-w-[1000px] min-w-0 mx-auto relative px-2 sm:px-3 md:px-4 sm:flex sm:flex-row sm:justify-between sm:items-stretch sm:gap-2">
         
         {/* --- 扑克牌桌背景 --- */}
         <div className="poker-table-container">

@@ -32,7 +32,7 @@ describe('RulesModal', () => {
     // 「炸弹：...」被拆成 key/value 两个 span，用整体文本断言
     expect(container.textContent).toContain('炸弹：4张及以上的炸弹')
     expect(screen.getByText('钢板（两个连续三张）')).toBeTruthy()
-    expect(screen.getByText('红桃2（逢人配）')).toBeTruthy()
+    expect(screen.getByText('红桃级牌（逢人配）')).toBeTruthy()
   })
 
   it('不显示「其他」小标题、出牌顺序与“/组炸弹”', () => {

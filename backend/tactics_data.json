@@ -491,12 +491,16 @@
   },
   "local_fallback": {
     "description": "AI 调用失败（连续 60s 重试耗尽）时的本地兜底出牌规则。由 ai_client.local_fallback_move 与 game_engine 共用，确保兜底行为一致。修改本段后重启后端即可生效。",
+    "engine": "v4",
+    "v4_strength": "strong",
+    "v3_strength": "strong",
     "pass_when_following": false,
     "leader": {
       "keep_bomb": true,
       "control_when_opp_low": true,
       "single_only_control": true,
-      "opp_low_threshold": 5
+      "control_single_any": true,
+      "opp_low_threshold": 9
     },
     "following": {
       "yield_to_teammate": true,
@@ -508,20 +512,20 @@
       "bomb_type_threshold": 20
     },
     "rules_text": [
-      "1. 拦截优先(intercept, 排序第一): 当下家对手剩余手牌≤intercept.opp_hand_low_threshold(5) 时启用。",
+      "1. 拦截优先(intercept, 排序第一): 当下家对手剩余手牌≤intercept.opp_hand_low_threshold(9) 时启用。",
       "2. 首发(无上家有效牌): 避免出与下家对手剩余张数相同的牌(张数避同); 其余出最小非炸弹牌。",
       "2b. 首发排序「孤张优先」: 同 rank 存在对子/三张/炸弹等聚合选项时, 打出其中单张视为拆结构, 排到拆牌候选之后; 无拆牌候选时才考虑对子/三张等组合。避免开局拆对增加完牌轮次。",
       "3. 跟牌: 若当前出牌张数==下家对手剩余手牌数 且 rank≤intercept.rank_keep_threshold(K), 则出最大非炸弹牌拦截。",
       "4. 跟牌且有 PASS 选项时(pass_when_following=false, 本地陪练版): 不无脑过牌, 用最小可压的非炸弹牌接牌, 保留炸弹和逢人配; 仅当上家是队友且队友剩余≤9张、对手不危险时让牌。",
-      "5. 首发残局控权: 对手≤leader.opp_low_threshold(5) 且我方只剩单张可首发时, 出最大单张夺回牌权。",
+      "5. 首发残局控权: 对手≤leader.opp_low_threshold(9) 且我方有单张可首发时, 出最大单张夺回牌权(control_single_any=true; 不再要求手里全是单张)。",
       "6. 跟牌让牌: 队友领出且队友剩余≤yield_teammate_max_count(9)时让牌, 其他情况正常接牌; 对手≤opp_low_threshold 则继续管牌。",
       "7. 不浪费逢人配: following.avoid_waste_wildcard=true 时优先不浪费红桃2(逢人配)去管小牌。",
       "8. 排序: type≥sort.bomb_type_threshold 视为炸弹, 排序时排到最后(尽量后出)。",
-      "9. 阈值: intercept.opp_hand_low_threshold(5), intercept.rank_keep_threshold(13=K), leader.opp_low_threshold(5)。"
+      "9. 阈值: intercept.opp_hand_low_threshold(9), intercept.rank_keep_threshold(13=K), leader.opp_low_threshold(9)。"
     ],
     "intercept": {
       "enabled": true,
-      "opp_hand_low_threshold": 5,
+      "opp_hand_low_threshold": 9,
       "rank_keep_threshold": 13,
       "avoid_same_count_when_leading": false,
       "lead_intercept_when_low": true

@@ -9,8 +9,11 @@ import threading
 from pathlib import Path
 from typing import List, Dict, Optional, Any
 from .models import Card, Suit, Rank
-from .rules import PatternRecognizer, Comparator, CardType
+from .rules import PatternRecognizer, Comparator, CardType, is_wild_card
+from .upgrade import level_rank_for_index
 from .scoring import ScoreManager
+from .tribute import resolve_tribute
+from .upgrade import compute_upgrade
 from .ai_client import clear_ai_contexts, get_ai_decision_async, set_ai_context, get_ai_context, LAST_PROMPTS_BY_GAME
 from backend.logger import get_logger
 from backend.game_events import game_event_bus  # v2.4 SSE 推送
@@ -77,6 +80,9 @@ class GuandanGame:
         self.initial_hands: Dict[str, List[str]] = {} # 记录初始手牌
         self.analysis_snapshot: Dict[str, str] = {} # 玩家出牌分析快照
         self.played_big_cards: Dict[str, Dict[str, Any]] = {}
+        self.tribute_info: Optional[Dict[str, Any]] = None
+        self.level_state: Dict[str, Any] = {}
+        self.level_rank: Rank = Rank.R2
         self._ai_processing = False # 防止并发执行 AI 逻辑
         self.seq = 0                     # 状态序列号，每次状态变更递增
         # v2.1 并发改造：每个 game 一个异步锁，保证 AI 回合中 await 让出控制权时
@@ -114,7 +120,7 @@ class GuandanGame:
             if hasattr(self, key):
                 delattr(self, key)
 
-    def start_game(self):
+    def start_game(self, previous_result: Optional[dict] = None, previous_level_state: Optional[dict] = None):
         # Reset game state
         clear_ai_contexts(self.game_id) # 每局开始清空本局 AI 上下文缓存（按局隔离，不影响其他并发局）
         self.finished_players = []
@@ -127,6 +133,9 @@ class GuandanGame:
         self.initial_hands = {}
         self.analysis_snapshot = {}
         self.played_big_cards = {}
+        self.tribute_info = None
+        self.level_state = compute_upgrade(previous_result, previous_level_state)
+        self.level_rank = level_rank_for_index(self.level_state.get("current_level", 0))
         # self.score_manager = ScoreManager() # Keep score manager if it tracks cumulative? 
         # Assuming ScoreManager is stateless or per-game logic only.
         
@@ -167,6 +176,15 @@ class GuandanGame:
             
         # 4. 确定首发 (找方片3)
         start_player_idx = self._find_starter_idx()
+        # 4b. 进贡/还贡/抗贡（仅当有上一局结果）
+        if previous_result:
+            self.tribute_info = resolve_tribute(self.hands, previous_result, level_rank=self.level_rank)
+            fp = (self.tribute_info or {}).get("first_player")
+            if fp in self.players:
+                start_player_idx = self.players.index(fp)
+            # 进贡后的手牌才是本局真实起手牌
+            for p in self.players:
+                self.initial_hands[p] = [c.id for c in self.hands[p]]
         self.current_turn_index = start_player_idx
         self.state = "playing"
         
@@ -180,7 +198,10 @@ class GuandanGame:
         
         return {
             "hand": [c.id for c in self.hands["User"]],
-            "turn": self.players[start_player_idx]
+            "turn": self.players[start_player_idx],
+            "tribute": self.tribute_info,
+            "level_state": self.level_state,
+            "level_rank": int(self.level_rank),
         }
 
     def _update_analysis_snapshot(self):
@@ -219,7 +240,7 @@ class GuandanGame:
         wild_count = 0
         for c in cards:
             rank_counts[c.rank] = rank_counts.get(c.rank, 0) + 1
-            if c.is_wild:
+            if is_wild_card(c, self.level_rank):
                 wild_count += 1
 
         info["aces"] = int(info.get("aces", 0)) + rank_counts.get(Rank.RA, 0)
@@ -256,8 +277,8 @@ class GuandanGame:
 
             if major_rank is not None and major_count >= 3:
                 base = "".join([rank_label(major_rank)] * major_count)
-                if wild_count and major_rank != Rank.R2:
-                    suffix = "红桃2" if wild_count == 1 else f"红桃2x{wild_count}"
+                if wild_count and major_rank != self.level_rank:
+                    suffix = f"红桃{int(self.level_rank) if self.level_rank != Rank.R2 else 2}{'x'+str(wild_count) if wild_count > 1 else ''}"
                     desc = f"{base}+{suffix}"
                 else:
                     desc = base
@@ -455,7 +476,7 @@ class GuandanGame:
                     except Exception:
                         _is_script_sync = False
                     if _is_script_sync:
-                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids)
+                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players)
                         log.info(f"  [脚本机器人] {current_player} 本地策略出牌(同步): {selected_id}")
                     else:
                         selected_id = get_ai_decision(
@@ -525,7 +546,7 @@ class GuandanGame:
         hand = self.hands[player]
         
         # 1. 生成所有组合
-        all_moves = PatternRecognizer.get_legal_moves(hand)
+        all_moves = PatternRecognizer.get_legal_moves(hand, self.level_rank)
         
         valid_moves = []
         
@@ -989,7 +1010,7 @@ class GuandanGame:
                     except Exception:
                         _is_script = False
                     if _is_script:
-                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids)
+                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players)
                         ctx = None
                         if hasattr(get_ai_decision, '_force_play_warning'):
                             get_ai_decision._force_play_warning = False
@@ -1056,7 +1077,7 @@ class GuandanGame:
                         _fb_reason_local = "大模型调用异常，本地策略兜底"
                         AI_FALLBACK_REASON[current_player] = _fb_reason_local
                         get_ai_decision._force_play_warning = False
-                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids)
+                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players)
                         ctx = None
                     
                     # 检测是否触发了强制出牌警告 (仅在调用了 AI 后检查)
@@ -1174,6 +1195,9 @@ class GuandanGame:
             "initial_hands": dict(self.initial_hands),
             "analysis_snapshot": dict(self.analysis_snapshot),
             "played_big_cards": dict(self.played_big_cards),
+            "tribute_info": self.tribute_info,
+            "level_state": self.level_state,
+            "level_rank": int(self.level_rank),
             "seq": self.seq,
             "processed_request_ids": sorted(self.processed_request_ids),
             "_last_ai_fallback": getattr(self, "_last_ai_fallback", None),
@@ -1198,6 +1222,9 @@ class GuandanGame:
         game.initial_hands = dict(d.get("initial_hands") or {})
         game.analysis_snapshot = dict(d.get("analysis_snapshot") or {})
         game.played_big_cards = dict(d.get("played_big_cards") or {})
+        game.tribute_info = d.get("tribute_info")
+        game.level_state = d.get("level_state") or {}
+        game.level_rank = Rank(int(d.get("level_rank", int(Rank.R2))))
         game.seq = int(d.get("seq", 0))
         game.processed_request_ids = set(d.get("processed_request_ids") or [])
         if d.get("_last_ai_fallback") is not None:
