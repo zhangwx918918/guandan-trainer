@@ -2,7 +2,7 @@
 
 一个可在本机运行的掼蛋训练器：前端 React + Vite，后端 Python FastAPI。默认使用本地策略 `local-script`，**不配置大模型 API key 也能直接开局**；也可以接入 OpenAI 兼容模型作为陪练或教练。
 
-![掼蛋牌桌](docs/screenshots/screenshot-table-latest.png)
+![掼蛋牌桌](docs/screenshots/screenshot-table-20261224.png)
 
 ## ✨ 功能
 
