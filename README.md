@@ -136,6 +136,20 @@ python backend/arena_full.py \
 
 结果文件：`benchmarks/results/codexbot_vs_master_full_10.json`。
 
+30 轮（每轮 10 局，共 300 局）结果：
+
+| 项目 | 结果 |
+|---|---:|
+| 完整对局 | 300 局 |
+| 胜 / 负 | 155 / 145 |
+| 胜率 | 51.67% |
+| 95% 区间（按种子） | 46.07–57.26% |
+| 每轮平均胜局 | 5.17 / 10 |
+| 每轮胜局范围 | 2–9 |
+| 平均每局手数 | 12.76 手 |
+
+结果文件：`benchmarks/results/codexbot_vs_master_full_300.json`。
+
 ## 🏗️ 项目结构
 
 ```text
