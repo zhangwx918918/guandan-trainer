@@ -99,6 +99,7 @@ def train(a, pool):
         sigma = .30 if i < 10 else .23 if i < 22 else .16
         if a.parent != "warm":
             sigma *= .6
+        sigma *= float(getattr(a, "sigma_scale", 1.0))
         seed = rng.getrandbits(64) or 1
         # Two generations against the current parent, one against a frozen anchor.
         anchor = (i % 3 == 0)

@@ -26,6 +26,8 @@ def run():
     ap.add_argument("--selection", type=int, default=500)
     ap.add_argument("--test-deals", type=int, default=120)
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--sigma-scale", type=float, default=1.0,
+                    help="权重变异强度倍率；默认 1.0，调大可跳出局部最优")
     a = ap.parse_args()
     if not codex_bot.LIB:
         ap.error("没有加载搜索模块。")

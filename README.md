@@ -113,6 +113,29 @@ python benchmarks/phase1_local_baseline.py \
 
 详细报告见 `benchmarks/results/phase1_report.md`、`phase2_v2_report.md`、`master_bot_report.md`、`codexbot_report.md`。
 
+## 🀄 完整规则对战（2 → A）
+
+完整规则模式按正式流程打：双方从 2 开始，每手结束升级，下一手携带上一手结果进贡/还贡/抗贡，当前级牌决定逢人配和点数大小；某队过 A 才算赢一局。
+
+```bash
+python backend/arena_full.py \
+  --repo . --vs gemini --gemini backend/guandan_master_bot.py \
+  --strength strong --level strong --matches 10 --workers 5 \
+  --out benchmarks/results/codexbot_vs_master_full_10.json
+```
+
+当前 10 局一轮结果（CodexBot strong vs Master strong）：
+
+| 项目 | 结果 |
+|---|---:|
+| 完整对局 | 10 局 |
+| 胜 / 负 | 5 / 5 |
+| 胜率 | 50.00% |
+| 平均每局手数 | 12.7 手 |
+| 平均每局步数 | 1103.9 步 |
+
+结果文件：`benchmarks/results/codexbot_vs_master_full_10.json`。
+
 ## 🏗️ 项目结构
 
 ```text
@@ -129,6 +152,10 @@ guandan-trainer/
 │  ├─ codex_bot.py          # CodexBot v4
 │  ├─ local_strategy_v3.py  # Master v3 回退
 │  ├─ local_strategy_v4.py  # CodexBot 默认策略
+│  ├─ arena.py              # 单副快测对战
+│  ├─ arena_full.py         # 完整规则 2→A 多手对战
+│  ├─ selfplay.py           # CodexBot 自对弈训练
+│  ├─ evolve.py             # 自对弈进化与验证
 │  ├─ local_memory.py       # 记牌/未见牌
 │  ├─ tactics.py            # 战术/手牌优化
 │  ├─ coach.py              # 教练
