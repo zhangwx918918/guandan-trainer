@@ -6,6 +6,12 @@
 - 下一手携带上一手结果执行进贡/还贡/抗贡；
 - 当前级牌决定逢人配和点数大小；
 - 某队过 A 后该局结束，记 1 局。
+
+--setup 支持：
+  side      一队 CodexBot strong，另一队 Master strong（换边）
+  mixed     每队各一名 CodexBot strong + 一名 Master strong
+  three-c   3 个 CodexBot strong + 1 个 Master strong（换边）
+  one-c     1 个 CodexBot strong + 3 个 Master strong（换边）
 """
 from __future__ import annotations
 
@@ -24,7 +30,29 @@ from time import perf_counter
 
 HERE = Path(__file__).resolve().parent
 PLAYERS = ("User", "RightBot", "PartnerBot", "LeftBot")
+TEAM_A = ("User", "PartnerBot")
+TEAM_B = ("RightBot", "LeftBot")
 TEAM_OF_SIDE = {0: "A", 1: "B"}
+
+# seat -> "C" (CodexBot strong) / "M" (Master strong)
+SEAT_PLANS = {
+    "side": [
+        {"User": "C", "PartnerBot": "C", "RightBot": "M", "LeftBot": "M"},
+        {"User": "M", "PartnerBot": "M", "RightBot": "C", "LeftBot": "C"},
+    ],
+    "mixed": [
+        {"User": "C", "PartnerBot": "M", "RightBot": "M", "LeftBot": "C"},
+        {"User": "M", "PartnerBot": "C", "RightBot": "C", "LeftBot": "M"},
+    ],
+    "three-c": [
+        {"User": "C", "PartnerBot": "C", "RightBot": "M", "LeftBot": "C"},
+        {"User": "M", "PartnerBot": "C", "RightBot": "C", "LeftBot": "C"},
+    ],
+    "one-c": [
+        {"User": "C", "PartnerBot": "M", "RightBot": "M", "LeftBot": "M"},
+        {"User": "M", "PartnerBot": "M", "RightBot": "C", "LeftBot": "M"},
+    ],
+}
 
 
 def repo_path(arg=None):
@@ -69,7 +97,7 @@ def public_input(game, role, moves):
 
 
 def init_worker(repo, rival, strength, level, policy, other):
-    global make_game, bots, mode, levels, GuandanGame
+    global bots, GuandanGame, strength_c, strength_m, mode
     os.environ["GUANDAN_LOG_LEVEL"] = "ERROR"
     sys.path.insert(0, str(repo))
     from backend.game_engine import GuandanGame as GG
@@ -77,18 +105,27 @@ def init_worker(repo, rival, strength, level, policy, other):
     from backend.ai_client import local_fallback_move
     logging.disable(logging.WARNING)
     GuandanGame = GG
+    strength_c, strength_m = strength, level
     mode = "Gemini" if rival else ("self" if other is not None else "local-script")
-    levels = {True: strength, False: level}
-    bots = {True: partial(codex_bot.choose_move, policy=policy),
-            False: load_rival(rival) if rival else local_fallback_move}
+    c_bot = partial(codex_bot.choose_move, policy=policy)
+    m_bot = load_rival(rival) if rival else local_fallback_move
     if other is not None:
-        bots[False] = partial(codex_bot.choose_move, policy=other)
+        m_bot = partial(codex_bot.choose_move, policy=other)
+    bots = {"C": c_bot, "M": m_bot}
+
+
+def c_team_for(plan):
+    ca = sum(1 for p in TEAM_A if plan[p] == "C")
+    cb = sum(1 for p in TEAM_B if plan[p] == "C")
+    if ca == cb:
+        return None
+    return "A" if ca > cb else "B"
 
 
 def one_match(task):
-    seed, side = task
+    seed, plan = task
     random.seed(seed)
-    game = GuandanGame(f"full-{seed}-{side}")
+    game = GuandanGame(f"full-{seed}")
     previous_result = None
     previous_level = None
     hands = 0
@@ -104,13 +141,13 @@ def one_match(task):
             if game.state == "finished":
                 break
             p = PLAYERS[game.current_turn_index]
-            ours = game.current_turn_index % 2 == side
+            kind = plan[p]
             moves = game.get_legal_moves_for_current_player()
             args = public_input(game, p, moves)
-            if not ours and mode == "local-script":
-                move_id = bots[ours](*args[:5])
+            if kind == "C" or mode != "local-script":
+                move_id = bots[kind](*args, strength=(strength_c if kind == "C" else strength_m))
             else:
-                move_id = bots[ours](*args, strength=levels[ours])
+                move_id = bots[kind](*args[:5])
             idx = next((i for i, m in enumerate(moves) if m["id"] == move_id), None)
             if idx is None:
                 raise ValueError(f"{task} hand {hand} step {step} {p} 非法动作 {move_id}")
@@ -129,13 +166,14 @@ def one_match(task):
         raise RuntimeError(f"超过 200 手仍未过 A {task} levels={last_level}")
 
     winner = last_level.get("match_winner")
-    expected = TEAM_OF_SIDE[side]
+    c_team = c_team_for(plan)
     return {
         "seed": seed,
-        "side": side,
-        "win": winner == expected,
+        "plan": plan,
         "winner": winner,
-        "expected": expected,
+        "team_a_win": winner == "A",
+        "c_team": c_team,
+        "c_team_win": (winner == c_team) if c_team else None,
         "hands": hands,
         "steps": steps,
         "levels": last_level.get("labels"),
@@ -145,21 +183,26 @@ def one_match(task):
 
 def summarize(rows):
     n = len(rows)
-    wins = sum(1 for r in rows if r["win"])
+    wins = sum(1 for r in rows if r["team_a_win"])
     by_seed = {}
     for r in rows:
-        by_seed.setdefault(r["seed"], []).append(int(r["win"]))
+        by_seed.setdefault(r["seed"], []).append(int(r["c_team_win"] if r["c_team_win"] is not None else r["team_a_win"]))
     rates = [statistics.mean(v) for v in by_seed.values()]
     margin = 1.96 * statistics.stdev(rates) / math.sqrt(len(rates)) if len(rates) > 1 else None
+    c_rows = [r for r in rows if r["c_team_win"] is not None]
     summary = {
         "matches": n,
-        "wins": wins,
-        "losses": n - wins,
-        "win_pct": round(100 * wins / n, 2),
+        "team_a_wins": wins,
+        "team_a_pct": round(100 * wins / n, 2),
         "mean_hands": round(statistics.mean(r["hands"] for r in rows), 2),
         "mean_steps": round(statistics.mean(r["steps"] for r in rows), 1),
         "seeds": len(by_seed),
     }
+    if c_rows:
+        cw = sum(1 for r in c_rows if r["c_team_win"])
+        summary["c_team_games"] = len(c_rows)
+        summary["c_team_wins"] = cw
+        summary["c_team_pct"] = round(100 * cw / len(c_rows), 2)
     if margin is not None:
         summary["approx_95_pct_by_seed"] = [
             round(100 * max(0, wins / n - margin), 2),
@@ -172,6 +215,7 @@ def run():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repo")
     ap.add_argument("--gemini")
+    ap.add_argument("--setup", choices=list(SEAT_PLANS), default="side")
     ap.add_argument("--vs", choices=["self", "gemini", "local"], default="gemini")
     ap.add_argument("--weights", default="trained")
     ap.add_argument("--other", default="trained")
@@ -181,6 +225,7 @@ def run():
     ap.add_argument("--start", type=int, default=1000)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--resume", action="store_true", help="从 <out>.partial.json 继续未完成的局")
     a = ap.parse_args()
     if a.matches < 1 or a.workers < 1:
         ap.error("--matches 和 --workers 必须是正整数")
@@ -191,22 +236,41 @@ def run():
         ap.error("需要先加载 search 动态库。")
     policy = codex_bot.weights(a.weights)
     other = codex_bot.weights(a.other) if a.vs == "self" else None
-    # 10 局 = 5 个种子 × 双方各坐一次，保证先后手公平。
-    jobs = []
-    for i in range(a.matches):
-        jobs.append((a.start + i // 2, i % 2))
+    plans = SEAT_PLANS[a.setup]
+    jobs = [(a.start + i // 2, plans[i % 2]) for i in range(a.matches)]
     inputs = (src, rival, a.strength, a.level, policy, other)
-    print(f"full-rule {a.strength} vs {a.vs} {a.level}  {len(jobs)} 局", flush=True)
-    start = perf_counter()
+    partial = a.out.with_suffix(".partial.json") if a.out else None
     rows = []
-    with ProcessPoolExecutor(max_workers=a.workers, initializer=init_worker, initargs=inputs) as pool:
-        for i, row in enumerate(pool.map(one_match, jobs), 1):
-            rows.append(row)
-            print(f"{i}/{len(jobs)}  {row['winner']}  {row['hands']}手  {row['steps']}步  "
-                  f"{perf_counter()-start:.1f}s", flush=True)
+    if a.resume and partial and partial.exists():
+        try:
+            rows = json.loads(partial.read_text(encoding="utf-8")).get("matches", [])
+        except (OSError, ValueError, TypeError):
+            rows = []
+        if len(rows) > len(jobs):
+            raise SystemExit(f"partial 记录 {len(rows)} 局，超过本次 --matches {len(jobs)}")
+    pending = jobs[len(rows):]
+    print(f"full-rule setup={a.setup} {a.strength} vs {a.vs} {a.level}  "
+          f"已完成 {len(rows)} / {len(jobs)}，待跑 {len(pending)} 局", flush=True)
+    start = perf_counter()
+
+    def save_partial():
+        if partial:
+            partial.parent.mkdir(exist_ok=True, parents=True)
+            tmp = partial.with_suffix(".writing")
+            tmp.write_text(json.dumps({"matches": rows}, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(partial)
+
+    if pending:
+        with ProcessPoolExecutor(max_workers=a.workers, initializer=init_worker, initargs=inputs) as pool:
+            for i, row in enumerate(pool.map(one_match, pending), len(rows) + 1):
+                rows.append(row)
+                save_partial()
+                print(f"{i}/{len(jobs)}  {row['winner']}  {row['hands']}手  {row['steps']}步  "
+                      f"{perf_counter()-start:.1f}s", flush=True)
     data = {
         "config": {
             "mode": "full-rules-2-to-A",
+            "setup": a.setup,
             "matches": a.matches,
             "strength": a.strength,
             "vs": a.vs,
@@ -224,6 +288,8 @@ def run():
     if a.out:
         a.out.parent.mkdir(exist_ok=True, parents=True)
         a.out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        if partial and partial.exists():
+            partial.unlink()
 
 
 if __name__ == "__main__":

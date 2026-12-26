@@ -1,0 +1,7543 @@
+{
+  "config": {
+    "mode": "full-rules-2-to-A",
+    "setup": "one-c",
+    "matches": 300,
+    "strength": "strong",
+    "vs": "gemini",
+    "opponent_level": "strong",
+    "start": 5000,
+    "workers": 8,
+    "weights": [
+      0.42,
+      0.469,
+      0.184,
+      -0.783,
+      0.251,
+      0.214,
+      0.175,
+      -0.916,
+      -0.642,
+      -0.398,
+      -0.417,
+      0.287,
+      -0.612,
+      0.263,
+      0.644,
+      -0.109,
+      -0.084,
+      0.833,
+      0.417,
+      0.596,
+      -0.47,
+      -0.758,
+      -0.086,
+      0.415,
+      0.151,
+      1.104,
+      -0.173,
+      0.561,
+      0.383,
+      0.231,
+      -0.246,
+      -0.493,
+      -0.044,
+      0.041,
+      -0.375,
+      -0.362,
+      -0.608,
+      -0.297,
+      -0.249,
+      -0.131,
+      0.654,
+      0.168,
+      0.471,
+      -0.457,
+      -0.622,
+      0.509,
+      0.2,
+      0.15,
+      -0.38,
+      0.428
+    ],
+    "other_weights": null,
+    "backend": "CPU search"
+  },
+  "summary": {
+    "matches": 300,
+    "team_a_wins": 137,
+    "team_a_pct": 45.67,
+    "mean_hands": 12.74,
+    "mean_steps": 1080.7,
+    "seeds": 150,
+    "c_team_games": 300,
+    "c_team_wins": 143,
+    "c_team_pct": 47.67,
+    "approx_95_pct_by_seed": [
+      40.08,
+      51.25
+    ]
+  },
+  "matches": [
+    {
+      "seed": 5000,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 967,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5000,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1198,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5001,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 988,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5001,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 920,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5002,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1093,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5002,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 843,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5003,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 773,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5003,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 971,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5004,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 815,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5004,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1037,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5005,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1016,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5005,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1012,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5006,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1052,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5006,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1049,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5007,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1094,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5007,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 17,
+      "steps": 1488,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5008,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1420,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5008,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1138,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5009,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 852,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5009,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 8,
+      "steps": 704,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5010,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1073,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5010,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1134,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5011,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 9,
+      "steps": 727,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5011,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 922,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5012,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 8,
+      "steps": 698,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5012,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1098,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5013,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 872,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5013,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1228,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5014,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 17,
+      "steps": 1498,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5014,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 894,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5015,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 8,
+      "steps": 645,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5015,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 16,
+      "steps": 1380,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5016,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 993,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5016,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 905,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5017,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1307,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5017,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 16,
+      "steps": 1354,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5018,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 9,
+      "steps": 692,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5018,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 17,
+      "steps": 1468,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5019,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 19,
+      "steps": 1683,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5019,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 18,
+      "steps": 1528,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5020,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1175,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5020,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 897,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5021,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1376,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5021,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1072,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5022,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1060,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5022,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 9,
+      "steps": 711,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5023,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 18,
+      "steps": 1614,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5023,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 979,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5024,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1046,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5024,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 868,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5025,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 914,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5025,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 961,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5026,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 982,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5026,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1156,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5027,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1038,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5027,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1168,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5028,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1311,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5028,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1383,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5029,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 973,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5029,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1160,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5030,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1100,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5030,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 932,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5031,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1124,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5031,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 18,
+      "steps": 1486,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5032,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 933,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5032,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1063,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5033,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1150,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5033,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 734,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5034,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1142,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5034,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1223,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5035,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1074,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5035,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 914,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5036,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 798,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5036,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1305,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5037,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1183,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5037,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1261,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5038,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1272,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5038,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1196,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5039,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1192,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5039,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1139,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5040,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1285,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5040,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1142,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5041,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1284,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5041,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1245,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5042,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1048,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5042,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 19,
+      "steps": 1548,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5043,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 8,
+      "steps": 655,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5043,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 1000,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5044,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1087,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5044,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 17,
+      "steps": 1398,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5045,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1424,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5045,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 864,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5046,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1053,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5046,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1042,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5047,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1407,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5047,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 16,
+      "steps": 1494,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5048,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1366,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5048,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1011,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5049,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1043,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5049,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 18,
+      "steps": 1583,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5050,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 16,
+      "steps": 1410,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5050,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1020,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5051,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1014,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5051,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 925,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5052,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1257,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5052,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1081,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5053,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1331,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5053,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1261,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5054,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1140,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5054,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 894,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5055,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 703,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5055,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 811,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5056,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 984,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5056,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 877,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5057,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1425,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5057,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 741,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5058,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1122,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5058,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1064,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5059,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1032,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5059,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 16,
+      "steps": 1297,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5060,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1041,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5060,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 829,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5061,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1212,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5061,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 994,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5062,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1019,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5062,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1396,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5063,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1222,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5063,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1225,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5064,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 17,
+      "steps": 1373,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5064,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 743,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5065,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1045,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5065,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1315,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5066,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1233,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5066,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1006,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5067,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1021,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5067,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 1010,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5068,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1024,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5068,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 941,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5069,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1227,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5069,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 878,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5070,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1234,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5070,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 884,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5071,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 910,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5071,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 17,
+      "steps": 1473,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5072,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 822,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5072,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1449,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5073,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1028,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5073,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 996,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5074,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1255,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5074,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 925,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5075,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 18,
+      "steps": 1583,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5075,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1042,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5076,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 18,
+      "steps": 1547,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5076,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1238,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5077,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 798,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5077,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1057,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5078,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1099,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5078,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 7,
+      "steps": 562,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5079,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1130,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5079,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1087,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5080,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1075,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5080,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1278,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5081,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1310,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5081,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1207,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5082,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1110,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5082,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1246,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5083,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1071,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5083,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1206,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5084,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1002,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5084,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1091,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5085,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1109,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5085,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1146,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5086,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 18,
+      "steps": 1545,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5086,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 17,
+      "steps": 1482,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5087,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1218,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5087,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 915,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5088,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1455,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5088,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1140,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5089,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 18,
+      "steps": 1544,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5089,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1286,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5090,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 784,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5090,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1245,
+      "levels": null,
+      "level_state": null
+    },
+    {
+      "seed": 5091,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1222,
+      "levels": {
+        "A": "K",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 11,
+          "B": 12
+        },
+        "labels": {
+          "A": "K",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5091,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 16,
+      "steps": 1385,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5092,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 7,
+      "steps": 636,
+      "levels": {
+        "A": "5",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 3,
+          "B": 12
+        },
+        "labels": {
+          "A": "5",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5092,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 19,
+      "steps": 1654,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5093,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1143,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5093,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 857,
+      "levels": {
+        "A": "5",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 3,
+          "B": 12
+        },
+        "labels": {
+          "A": "5",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5094,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1102,
+      "levels": {
+        "A": "A",
+        "B": "10"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 8
+        },
+        "labels": {
+          "A": "A",
+          "B": "10"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5094,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1022,
+      "levels": {
+        "A": "A",
+        "B": "J"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 9
+        },
+        "labels": {
+          "A": "A",
+          "B": "J"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5095,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 8,
+      "steps": 579,
+      "levels": {
+        "A": "4",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 2,
+          "B": 12
+        },
+        "labels": {
+          "A": "4",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5095,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 915,
+      "levels": {
+        "A": "A",
+        "B": "4"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 2
+        },
+        "labels": {
+          "A": "A",
+          "B": "4"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5096,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 17,
+      "steps": 1439,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5096,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 965,
+      "levels": {
+        "A": "A",
+        "B": "8"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 6
+        },
+        "labels": {
+          "A": "A",
+          "B": "8"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5097,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 839,
+      "levels": {
+        "A": "6",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 4,
+          "B": 12
+        },
+        "labels": {
+          "A": "6",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5097,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 862,
+      "levels": {
+        "A": "A",
+        "B": "7"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 5
+        },
+        "labels": {
+          "A": "A",
+          "B": "7"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5098,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1097,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5098,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 944,
+      "levels": {
+        "A": "8",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 6,
+          "B": 12
+        },
+        "labels": {
+          "A": "8",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5099,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1023,
+      "levels": {
+        "A": "A",
+        "B": "8"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 6
+        },
+        "labels": {
+          "A": "A",
+          "B": "8"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5099,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 9,
+      "steps": 717,
+      "levels": {
+        "A": "5",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 3,
+          "B": 12
+        },
+        "labels": {
+          "A": "5",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5100,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 8,
+      "steps": 643,
+      "levels": {
+        "A": "3",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 1,
+          "B": 12
+        },
+        "labels": {
+          "A": "3",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5100,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1145,
+      "levels": {
+        "A": "K",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 11,
+          "B": 12
+        },
+        "labels": {
+          "A": "K",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5101,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1080,
+      "levels": {
+        "A": "A",
+        "B": "Q"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 10
+        },
+        "labels": {
+          "A": "A",
+          "B": "Q"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5101,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 8,
+      "steps": 654,
+      "levels": {
+        "A": "5",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 3,
+          "B": 12
+        },
+        "labels": {
+          "A": "5",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5102,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1041,
+      "levels": {
+        "A": "K",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 11,
+          "B": 12
+        },
+        "labels": {
+          "A": "K",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5102,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 922,
+      "levels": {
+        "A": "A",
+        "B": "4"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 2
+        },
+        "labels": {
+          "A": "A",
+          "B": "4"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5103,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 873,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5103,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 963,
+      "levels": {
+        "A": "A",
+        "B": "8"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 6
+        },
+        "labels": {
+          "A": "A",
+          "B": "8"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5104,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1210,
+      "levels": {
+        "A": "A",
+        "B": "J"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 9
+        },
+        "labels": {
+          "A": "A",
+          "B": "J"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5104,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1301,
+      "levels": {
+        "A": "K",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 11,
+          "B": 12
+        },
+        "labels": {
+          "A": "K",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5105,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1180,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5105,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 872,
+      "levels": {
+        "A": "6",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 4,
+          "B": 12
+        },
+        "labels": {
+          "A": "6",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5106,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 17,
+      "steps": 1425,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5106,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 850,
+      "levels": {
+        "A": "3",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 1,
+          "B": 12
+        },
+        "labels": {
+          "A": "3",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5107,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1052,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5107,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 947,
+      "levels": {
+        "A": "A",
+        "B": "8"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 6
+        },
+        "labels": {
+          "A": "A",
+          "B": "8"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5108,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 7,
+      "steps": 543,
+      "levels": {
+        "A": "2",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 0,
+          "B": 12
+        },
+        "labels": {
+          "A": "2",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5108,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1253,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5109,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 833,
+      "levels": {
+        "A": "8",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 6,
+          "B": 12
+        },
+        "labels": {
+          "A": "8",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5109,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 19,
+      "steps": 1642,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5110,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1036,
+      "levels": {
+        "A": "A",
+        "B": "8"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 6
+        },
+        "labels": {
+          "A": "A",
+          "B": "8"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5110,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1165,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5111,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1234,
+      "levels": {
+        "A": "A",
+        "B": "K"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 11
+        },
+        "labels": {
+          "A": "A",
+          "B": "K"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5111,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1200,
+      "levels": {
+        "A": "A",
+        "B": "6"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 4
+        },
+        "labels": {
+          "A": "A",
+          "B": "6"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5112,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1336,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5112,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 20,
+      "steps": 1751,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5113,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 18,
+      "steps": 1546,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5113,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 870,
+      "levels": {
+        "A": "7",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 5,
+          "B": 12
+        },
+        "labels": {
+          "A": "7",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5114,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1146,
+      "levels": {
+        "A": "A",
+        "B": "K"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 11
+        },
+        "labels": {
+          "A": "A",
+          "B": "K"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5114,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1184,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5115,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1035,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5115,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 912,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5116,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1284,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5116,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1130,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5117,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 8,
+      "steps": 762,
+      "levels": {
+        "A": "3",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 1,
+          "B": 12
+        },
+        "labels": {
+          "A": "3",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5117,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 831,
+      "levels": {
+        "A": "A",
+        "B": "3"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 1
+        },
+        "labels": {
+          "A": "A",
+          "B": "3"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5118,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1030,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5118,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 915,
+      "levels": {
+        "A": "4",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 2,
+          "B": 12
+        },
+        "labels": {
+          "A": "4",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5119,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 864,
+      "levels": {
+        "A": "A",
+        "B": "4"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 2
+        },
+        "labels": {
+          "A": "A",
+          "B": "4"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5119,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1242,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5120,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1174,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5120,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 798,
+      "levels": {
+        "A": "A",
+        "B": "5"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 3
+        },
+        "labels": {
+          "A": "A",
+          "B": "5"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5121,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 924,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5121,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 820,
+      "levels": {
+        "A": "A",
+        "B": "3"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 1
+        },
+        "labels": {
+          "A": "A",
+          "B": "3"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5122,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 794,
+      "levels": {
+        "A": "A",
+        "B": "9"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 7
+        },
+        "labels": {
+          "A": "A",
+          "B": "9"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5122,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 15,
+      "steps": 1263,
+      "levels": {
+        "A": "K",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 11,
+          "B": 12
+        },
+        "labels": {
+          "A": "K",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5123,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 891,
+      "levels": {
+        "A": "A",
+        "B": "8"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 6
+        },
+        "labels": {
+          "A": "A",
+          "B": "8"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5123,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 9,
+      "steps": 849,
+      "levels": {
+        "A": "3",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 1,
+          "B": 12
+        },
+        "labels": {
+          "A": "3",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5124,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1132,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5124,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 860,
+      "levels": {
+        "A": "8",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 6,
+          "B": 12
+        },
+        "labels": {
+          "A": "8",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5125,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 9,
+      "steps": 702,
+      "levels": {
+        "A": "A",
+        "B": "3"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 1
+        },
+        "labels": {
+          "A": "A",
+          "B": "3"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5125,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1255,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5126,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1023,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5126,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 16,
+      "steps": 1376,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5127,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1193,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5127,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1164,
+      "levels": {
+        "A": "5",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 3,
+          "B": 12
+        },
+        "labels": {
+          "A": "5",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5128,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 743,
+      "levels": {
+        "A": "A",
+        "B": "10"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 8
+        },
+        "labels": {
+          "A": "A",
+          "B": "10"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5128,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1110,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5129,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 965,
+      "levels": {
+        "A": "10",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 8,
+          "B": 12
+        },
+        "labels": {
+          "A": "10",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5129,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 826,
+      "levels": {
+        "A": "A",
+        "B": "5"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 3
+        },
+        "labels": {
+          "A": "A",
+          "B": "5"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5130,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1210,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5130,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 961,
+      "levels": {
+        "A": "A",
+        "B": "9"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 7
+        },
+        "labels": {
+          "A": "A",
+          "B": "9"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5131,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1152,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5131,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1113,
+      "levels": {
+        "A": "8",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 6,
+          "B": 12
+        },
+        "labels": {
+          "A": "8",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5132,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1167,
+      "levels": {
+        "A": "A",
+        "B": "10"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 8
+        },
+        "labels": {
+          "A": "A",
+          "B": "10"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5132,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 7,
+      "steps": 595,
+      "levels": {
+        "A": "A",
+        "B": "2"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 0
+        },
+        "labels": {
+          "A": "A",
+          "B": "2"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5133,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1055,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5133,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1148,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5134,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 17,
+      "steps": 1458,
+      "levels": {
+        "A": "8",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 6,
+          "B": 12
+        },
+        "labels": {
+          "A": "8",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5134,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 13,
+      "steps": 1051,
+      "levels": {
+        "A": "K",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 11,
+          "B": 12
+        },
+        "labels": {
+          "A": "K",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5135,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1219,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5135,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 9,
+      "steps": 813,
+      "levels": {
+        "A": "A",
+        "B": "4"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 2
+        },
+        "labels": {
+          "A": "A",
+          "B": "4"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5136,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1247,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5136,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 1067,
+      "levels": {
+        "A": "8",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 6,
+          "B": 12
+        },
+        "labels": {
+          "A": "8",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5137,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 900,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5137,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 969,
+      "levels": {
+        "A": "5",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 3,
+          "B": 12
+        },
+        "labels": {
+          "A": "5",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5138,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 945,
+      "levels": {
+        "A": "10",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 8,
+          "B": 12
+        },
+        "labels": {
+          "A": "10",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5138,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 6,
+      "steps": 447,
+      "levels": {
+        "A": "A",
+        "B": "2"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 0
+        },
+        "labels": {
+          "A": "A",
+          "B": "2"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5139,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 18,
+      "steps": 1544,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5139,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 14,
+      "steps": 1203,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5140,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 1048,
+      "levels": {
+        "A": "4",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 2,
+          "B": 12
+        },
+        "labels": {
+          "A": "4",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5140,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 12,
+      "steps": 983,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5141,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1245,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5141,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 9,
+      "steps": 791,
+      "levels": {
+        "A": "3",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 1,
+          "B": 12
+        },
+        "labels": {
+          "A": "3",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5142,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1136,
+      "levels": {
+        "A": "J",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 9,
+          "B": 12
+        },
+        "labels": {
+          "A": "J",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5142,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 835,
+      "levels": {
+        "A": "A",
+        "B": "8"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 6
+        },
+        "labels": {
+          "A": "A",
+          "B": "8"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5143,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 11,
+      "steps": 925,
+      "levels": {
+        "A": "5",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 3,
+          "B": 12
+        },
+        "labels": {
+          "A": "5",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5143,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1193,
+      "levels": {
+        "A": "10",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 8,
+          "B": 12
+        },
+        "labels": {
+          "A": "10",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5144,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 10,
+      "steps": 816,
+      "levels": {
+        "A": "A",
+        "B": "5"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 3
+        },
+        "labels": {
+          "A": "A",
+          "B": "5"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5144,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 8,
+      "steps": 617,
+      "levels": {
+        "A": "2",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 0,
+          "B": 12
+        },
+        "labels": {
+          "A": "2",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5145,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 15,
+      "steps": 1316,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5145,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 9,
+      "steps": 758,
+      "levels": {
+        "A": "6",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 4,
+          "B": 12
+        },
+        "labels": {
+          "A": "6",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5146,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 10,
+      "steps": 833,
+      "levels": {
+        "A": "8",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 6,
+          "B": 12
+        },
+        "labels": {
+          "A": "8",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5146,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 11,
+      "steps": 827,
+      "levels": {
+        "A": "7",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 5,
+          "B": 12
+        },
+        "labels": {
+          "A": "7",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5147,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 18,
+      "steps": 1508,
+      "levels": {
+        "A": "A",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 12
+        },
+        "labels": {
+          "A": "A",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5147,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 1012,
+      "levels": {
+        "A": "A",
+        "B": "Q"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 10
+        },
+        "labels": {
+          "A": "A",
+          "B": "Q"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 2,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5148,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "A",
+      "c_team_win": true,
+      "hands": 6,
+      "steps": 479,
+      "levels": {
+        "A": "A",
+        "B": "2"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 0
+        },
+        "labels": {
+          "A": "A",
+          "B": "2"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5148,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "B",
+      "c_team_win": true,
+      "hands": 14,
+      "steps": 1137,
+      "levels": {
+        "A": "Q",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 10,
+          "B": 12
+        },
+        "labels": {
+          "A": "Q",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5149,
+      "plan": {
+        "User": "C",
+        "PartnerBot": "M",
+        "RightBot": "M",
+        "LeftBot": "M"
+      },
+      "winner": "B",
+      "team_a_win": false,
+      "c_team": "A",
+      "c_team_win": false,
+      "hands": 13,
+      "steps": 1092,
+      "levels": {
+        "A": "K",
+        "B": "A"
+      },
+      "level_state": {
+        "levels": {
+          "A": 11,
+          "B": 12
+        },
+        "labels": {
+          "A": "K",
+          "B": "A"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "B",
+        "match_over": true,
+        "match_winner": "B",
+        "summary": "RightBot/LeftBot 过 A，整场结束！"
+      }
+    },
+    {
+      "seed": 5149,
+      "plan": {
+        "User": "M",
+        "PartnerBot": "M",
+        "RightBot": "C",
+        "LeftBot": "M"
+      },
+      "winner": "A",
+      "team_a_win": true,
+      "c_team": "B",
+      "c_team_win": false,
+      "hands": 12,
+      "steps": 930,
+      "levels": {
+        "A": "A",
+        "B": "7"
+      },
+      "level_state": {
+        "levels": {
+          "A": 12,
+          "B": 5
+        },
+        "labels": {
+          "A": "A",
+          "B": "7"
+        },
+        "current_level": 12,
+        "current_label": "A",
+        "current_rank": 14,
+        "last_promotion": 3,
+        "last_winner": "A",
+        "match_over": true,
+        "match_winner": "A",
+        "summary": "你/PartnerBot 过 A，整场结束！"
+      }
+    }
+  ]
+}

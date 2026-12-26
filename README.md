@@ -150,6 +150,20 @@ python backend/arena_full.py \
 
 结果文件：`benchmarks/results/codexbot_vs_master_full_300.json`。
 
+### 组合队形 30 轮（每项 300 局）
+
+| 队形 | 结果 |
+|---|---|
+| 混合成队：每队 CodexBot strong + Master strong | A 队 142/300（47.33%），B 队 158/300（52.67%） |
+| 3 CodexBot strong + 1 Master strong | 2C 队 143/300（47.67%），C+M 队 157/300（52.33%）；95% 区间 42.31–53.02% |
+| 1 CodexBot strong + 3 Master strong | C+M 队 143/300（47.67%），2M 队 157/300（52.33%）；95% 区间 42.08–53.25% |
+
+结果文件：
+
+- `benchmarks/results/codexbot_master_mixed_full_300.json`
+- `benchmarks/results/codexbot_master_three_c_full_300.json`
+- `benchmarks/results/codexbot_master_one_c_full_300.json`
+
 ## 🏗️ 项目结构
 
 ```text
