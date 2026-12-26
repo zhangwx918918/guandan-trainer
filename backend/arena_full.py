@@ -198,15 +198,18 @@ def summarize(rows):
         "mean_steps": round(statistics.mean(r["steps"] for r in rows), 1),
         "seeds": len(by_seed),
     }
+    primary_wins = wins
+    primary_n = n
     if c_rows:
         cw = sum(1 for r in c_rows if r["c_team_win"])
         summary["c_team_games"] = len(c_rows)
         summary["c_team_wins"] = cw
         summary["c_team_pct"] = round(100 * cw / len(c_rows), 2)
+        primary_wins, primary_n = cw, len(c_rows)
     if margin is not None:
         summary["approx_95_pct_by_seed"] = [
-            round(100 * max(0, wins / n - margin), 2),
-            round(100 * min(1, wins / n + margin), 2),
+            round(100 * max(0, primary_wins / primary_n - margin), 2),
+            round(100 * min(1, primary_wins / primary_n + margin), 2),
         ]
     return summary
 

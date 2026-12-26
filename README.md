@@ -166,6 +166,20 @@ python backend/arena_full.py \
 - `benchmarks/results/codexbot_master_three_c_full_300.json`
 - `benchmarks/results/codexbot_master_one_c_full_300.json`
 
+### 等级强度测试（完整规则，每组 100 局）
+
+| 对阵 | 结果 | 95% 区间（按种子） |
+|---|---:|---:|
+| 初级 `fast` vs 中级 `strong` | 初级 47/100（47.00%），中级 53.00% | 37.14–56.86 |
+| 中级 `strong` vs 高级 `max` | 中级 41/100（41.00%），高级 59.00% | 31.03–50.97 |
+| 初级 `fast` vs 高级 `max` | 初级 36/100（36.00%），高级 64.00% | 28.06–43.94 |
+
+结果文件：
+
+- `benchmarks/results/codexbot_levels_fast_vs_strong_100.json`
+- `benchmarks/results/codexbot_levels_strong_vs_max_100.json`
+- `benchmarks/results/codexbot_levels_fast_vs_max_100.json`
+
 ## 🏗️ 项目结构
 
 ```text
