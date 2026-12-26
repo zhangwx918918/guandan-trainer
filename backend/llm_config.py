@@ -31,6 +31,17 @@ except Exception as _e:  # noqa: BLE001
 # 直接走 backend.ai_client.local_fallback_move（本地贪心策略，秒级出牌）。
 # 仅用于三个陪玩 Bot；教练设为此时无推荐（教学面板会提示切回模型）。
 SCRIPT_MODEL_ID = "local-script"
+SCRIPT_LEVEL_MODELS = {
+    "local-script-beginner": "beginner",
+    "local-script": "intermediate",
+    "local-script-mid": "intermediate",
+    "local-script-advanced": "advanced",
+}
+SCRIPT_LEVEL_LABELS = {
+    "beginner": "初级",
+    "intermediate": "中级",
+    "advanced": "高级",
+}
 
 # 可选模型清单（逐个实测可用；延迟为当时实测值）
 # provider=nim：NVIDIA NIM（.env 里的 nvapi key）
@@ -38,7 +49,9 @@ SCRIPT_MODEL_ID = "local-script"
 _NIM_URL = "https://integrate.api.nvidia.com/v1"
 _QWEN_URL = "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
 AVAILABLE_MODELS = [
-    {"id": SCRIPT_MODEL_ID, "label": "脚本机器人（本地，秒出）", "note": "不接大模型，本地规则策略；三陪玩默认", "provider": "local"},
+    {"id": "local-script-beginner", "label": "脚本·初级", "note": "本地快算，适合入门；偶尔凭直觉", "provider": "local"},
+    {"id": SCRIPT_MODEL_ID, "label": "脚本·中级（默认）", "note": "不接大模型，本地强算策略", "provider": "local"},
+    {"id": "local-script-advanced", "label": "脚本·高级", "note": "本地深算，牌力判断更细，出牌略慢", "provider": "local"},
     {"id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "label": "Nemotron Nano Omni 30B", "note": "约2-3秒，判断稳（默认陪玩）", "provider": "nim"},
     {"id": "minimaxai/minimax-m3.1-flash", "label": "MiniMax M3.1 Flash", "note": "关思考约3-5秒，理由讲得细（默认教练）", "provider": "nim"},
     {"id": "nvidia/nemotron-3.5-bolt-e4b", "label": "Nemotron Bolt e4b", "note": "约1.5秒，最快；牌风偏激进", "provider": "nim"},
@@ -79,7 +92,20 @@ def get_model_selection() -> dict:
 
 def is_script_bot(role: str) -> bool:
     """该角色是否已切成脚本机器人（本地策略，不调大模型）。"""
-    return LLMConfigManager.get_model_name(role) == SCRIPT_MODEL_ID
+    model = LLMConfigManager.get_model_name(role)
+    return model in SCRIPT_LEVEL_MODELS or str(model).startswith("local-script-")
+
+
+def get_script_level(role: str) -> str:
+    """脚本机器人难度：beginner / intermediate / advanced。"""
+    model = LLMConfigManager.get_model_name(role)
+    if model in SCRIPT_LEVEL_MODELS:
+        return SCRIPT_LEVEL_MODELS[model]
+    if str(model).startswith("local-script-"):
+        suffix = str(model)[len("local-script-"):]
+        if suffix in SCRIPT_LEVEL_LABELS:
+            return suffix
+    return "intermediate"
 
 
 def set_model_selection(selection: dict) -> dict:

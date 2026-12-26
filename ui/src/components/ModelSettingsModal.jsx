@@ -76,8 +76,8 @@ export default function ModelSettingsModal({ open, onClose }) {
         </div>
 
         <p className="text-xs text-slate-400 mb-3 leading-relaxed">
-          三个陪玩默认用「脚本机器人」（本地规则、秒出、不耗 API），也可以随时切回大模型。
-          教练仍走大模型——教练若误设为脚本机器人，实时推荐会停用。
+          三个陪玩默认用「脚本·中级」（本地策略、秒出、不耗 API）；脚本角色可选初级 / 中级 / 高级，
+          也可以随时切回大模型。教练仍走大模型——教练若误设为脚本机器人，实时推荐会停用。
           保存后立即生效，选择会记住（重启后端也在）。
         </p>
 
@@ -107,10 +107,22 @@ export default function ModelSettingsModal({ open, onClose }) {
             <div className="flex flex-wrap items-center gap-2 mt-1 mb-3">
               <span className="text-xs text-slate-500">一键全设为：</span>
               <button
+                onClick={() => setAll('local-script-beginner')}
+                className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px]"
+              >
+                脚本·初级
+              </button>
+              <button
                 onClick={() => setAll('local-script')}
                 className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px]"
               >
-                脚本机器人（默认）
+                脚本·中级（默认）
+              </button>
+              <button
+                onClick={() => setAll('local-script-advanced')}
+                className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px]"
+              >
+                脚本·高级
               </button>
               <button
                 onClick={() => setAll('nvidia/nemotron-3-nano-omni-30b-a3b-reasoning')}
@@ -139,7 +151,7 @@ export default function ModelSettingsModal({ open, onClose }) {
 
             <p className="text-[10px] text-slate-500 mt-2 leading-relaxed">
               提示：脚本机器人不联网、不耗 API、出牌秒级，适合日常练习；
-              想看不同牌风再切模型。教练建议用 Xing4.1 / MiniMax Flash（理由讲得细）。
+              初级快算、中级默认强算、高级深算略慢。想看不同牌风再切模型。
             </p>
           </>
         )}

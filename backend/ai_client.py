@@ -157,7 +157,7 @@ class AIDecisionError(Exception):
     """LLM 调用/校验重试耗尽，无法给出合法决策时抛出，交由上层(game_engine)统一兜底。"""
     pass
 
-def _local_fallback_move_core(role, valid_moves, last_move=None, remaining_counts=None, hand_cards=None, history=None, finished_players=None):
+def _local_fallback_move_core(role, valid_moves, last_move=None, remaining_counts=None, hand_cards=None, history=None, finished_players=None, strength=None):
     """统一的本地兜底出牌策略(ai_client 与 game_engine 共用)。
     规则由 tactics_data.json 的 local_fallback 段配置(启动时加载到 _LOCAL_FALLBACK_CFG)。
     当 local_fallback.engine == 'v3' 且拿到手牌+历史时，使用 Master 底座策略；
@@ -176,7 +176,7 @@ def _local_fallback_move_core(role, valid_moves, last_move=None, remaining_count
                 hand_cards,
                 history=history,
                 finished_players=finished_players,
-                strength=os.environ.get("CODEX_BOT_STRENGTH") or cfg.get("v4_strength", "strong"),
+                strength=strength or os.environ.get("CODEX_BOT_STRENGTH") or cfg.get("v4_strength", "strong"),
             )
         except Exception as exc:
             logger.warning("local_strategy_v4 失败，回退 v3/v1.5: %s", exc)
@@ -191,7 +191,7 @@ def _local_fallback_move_core(role, valid_moves, last_move=None, remaining_count
                 hand_cards,
                 history=history,
                 finished_players=finished_players,
-                strength=os.environ.get("MASTER_BOT_STRENGTH") or cfg.get("v3_strength", "strong"),
+                strength=strength or os.environ.get("MASTER_BOT_STRENGTH") or cfg.get("v3_strength", "strong"),
             )
         except Exception as exc:  # 任何异常都回退到 v1.5，保证不出非法/卡死
             logger.warning("local_strategy_v3 失败，回退 v1.5: %s", exc)
@@ -484,8 +484,15 @@ def _local_fallback_move_core(role, valid_moves, last_move=None, remaining_count
 
 def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None, hand_cards=None, history=None, finished_players=None):
     """本地兜底策略入口：先走原策略，再叠加角色个性（只在真实牌局上下文完整时生效）。"""
+    level = "intermediate"
+    try:
+        from backend.llm_config import get_script_level
+        level = get_script_level(role)
+    except Exception:
+        pass
+    strength = {"beginner": "fast", "intermediate": "strong", "advanced": "max"}.get(level, "strong")
     move_id = _local_fallback_move_core(role, valid_moves, last_move, remaining_counts,
-                                        hand_cards, history, finished_players)
+                                        hand_cards, history, finished_players, strength=strength)
     if hand_cards is None or history is None:
         return move_id
     try:
