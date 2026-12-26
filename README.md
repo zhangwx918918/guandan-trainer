@@ -13,7 +13,7 @@
 - **自对弈进化闭环**：`benchmarks/selfplay_evolve.py` 读取 `backend/local_policy_params.json`，生成战术/搜索参数变异，候选与当前冠军对弈，独立种子验证通过才写回；失败自动保留原参数。参数最终由 `backend/local_strategy_v3.py` 应用到 `strong` 档。
 - **教学面板**：右侧实时教学区，支持独立收起/展开、独立缩放，拖动中间分隔条调整宽度；默认在 ≥600px 宽度展开，记牌推算把“红配”和“级牌 X”分开统计，并实时显示三家剩牌、牌力评分、教练推荐与教学日志。
 - **角色个性（可配置档案）**：`backend/personality_profiles.json` 配置主风格与能力维度（control 控场 / calculation 计算 / big_picture 大局观 / cooperation 配合）。右家“冲 + 控场”，左家“稳 + 计算”，对家“配合 + 大局观”；只修正合法出牌，不产生非法动作。
-- **角色等级**：模型设置里脚本机器人可选「初级 / 中级 / 高级」；初级走 `fast`，中级走 `strong`（默认），高级走 `max`，每个角色可分别选择并持久化。
+- **角色等级**：模型设置里脚本机器人可选「初级 / 中级 / 高级」；初级走 `fast` 并叠加 6% 非炸弹随机失误，中级走 `strong`（默认），高级走 `max`，每个角色可分别选择并持久化。
 - **对家/左右家牌背**：三家的真实剩余张数用牌背显示，可点牌背标记“确定/可能有”的牌，方便记牌；对家牌背在窄窗口下仍保持在可视区。
 - **手牌滑条**：手牌过宽时显示固定在底部的自定义横向滑条，支持拖动和 `◀ / ▶`，不依赖系统原生 overlay 滚动条。
 - **理牌**：点选多张牌后，可「◀ 理到左边」或「理到右边 ▶」，把同花顺、炸弹等牌组整体放到手牌边上；原来的单张拖拽排序仍可用。
@@ -166,19 +166,21 @@ python backend/arena_full.py \
 - `benchmarks/results/codexbot_master_three_c_full_300.json`
 - `benchmarks/results/codexbot_master_one_c_full_300.json`
 
-### 等级强度测试（完整规则，每组 100 局）
+### 等级强度测试（完整规则，每组 300 局）
+
+初级 = `fast` + 6% 非炸弹随机失误；中级 = `strong`；高级 = `max`。
 
 | 对阵 | 结果 | 95% 区间（按种子） |
 |---|---:|---:|
-| 初级 `fast` vs 中级 `strong` | 初级 47/100（47.00%），中级 53.00% | 37.14–56.86 |
-| 中级 `strong` vs 高级 `max` | 中级 41/100（41.00%），高级 59.00% | 31.03–50.97 |
-| 初级 `fast` vs 高级 `max` | 初级 36/100（36.00%），高级 64.00% | 28.06–43.94 |
+| 初级 vs 中级 | 初级 112/300（37.33%），中级 62.67% | 31.68–42.99 |
+| 中级 vs 高级 | 中级 133/300（44.33%），高级 55.67% | 38.89–49.78 |
+| 初级 vs 高级 | 初级 81/300（27.00%），高级 73.00% | 21.54–32.46 |
 
 结果文件：
 
-- `benchmarks/results/codexbot_levels_fast_vs_strong_100.json`
-- `benchmarks/results/codexbot_levels_strong_vs_max_100.json`
-- `benchmarks/results/codexbot_levels_fast_vs_max_100.json`
+- `benchmarks/results/codexbot_levels_beginner_vs_strong_300.json`
+- `benchmarks/results/codexbot_levels_strong_vs_max_300.json`
+- `benchmarks/results/codexbot_levels_beginner_vs_max_300.json`
 
 ## 🏗️ 项目结构
 

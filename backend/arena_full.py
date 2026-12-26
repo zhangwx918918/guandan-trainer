@@ -96,8 +96,8 @@ def public_input(game, role, moves):
             history, list(game.finished_players))
 
 
-def init_worker(repo, rival, strength, level, policy, other):
-    global bots, GuandanGame, strength_c, strength_m, mode
+def init_worker(repo, rival, strength, level, policy, other, beginner_c=False):
+    global bots, GuandanGame, strength_c, strength_m, mode, beginner_flag
     os.environ["GUANDAN_LOG_LEVEL"] = "ERROR"
     sys.path.insert(0, str(repo))
     from backend.game_engine import GuandanGame as GG
@@ -106,6 +106,7 @@ def init_worker(repo, rival, strength, level, policy, other):
     logging.disable(logging.WARNING)
     GuandanGame = GG
     strength_c, strength_m = strength, level
+    beginner_flag = beginner_c
     mode = "Gemini" if rival else ("self" if other is not None else "local-script")
     c_bot = partial(codex_bot.choose_move, policy=policy)
     m_bot = load_rival(rival) if rival else local_fallback_move
@@ -148,6 +149,9 @@ def one_match(task):
                 move_id = bots[kind](*args, strength=(strength_c if kind == "C" else strength_m))
             else:
                 move_id = bots[kind](*args[:5])
+            if kind == "C" and beginner_flag:
+                from backend.personality import apply_beginner_mistake
+                move_id = apply_beginner_mistake(p, move_id, moves, hand_cards=args[4])
             idx = next((i for i, m in enumerate(moves) if m["id"] == move_id), None)
             if idx is None:
                 raise ValueError(f"{task} hand {hand} step {step} {p} 非法动作 {move_id}")
@@ -225,6 +229,7 @@ def run():
     ap.add_argument("--level", choices=["fast", "strong", "max"], default="strong")
     ap.add_argument("--strength", choices=["fast", "strong", "max"], default="strong")
     ap.add_argument("--matches", type=int, default=10, help="完整 2→A 的局数；默认 10")
+    ap.add_argument("--beginner", action="store_true", help="C 队（CodexBot）叠加初级随机失误层")
     ap.add_argument("--start", type=int, default=1000)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", type=Path)
@@ -241,7 +246,7 @@ def run():
     other = codex_bot.weights(a.other) if a.vs == "self" else None
     plans = SEAT_PLANS[a.setup]
     jobs = [(a.start + i // 2, plans[i % 2]) for i in range(a.matches)]
-    inputs = (src, rival, a.strength, a.level, policy, other)
+    inputs = (src, rival, a.strength, a.level, policy, other, a.beginner)
     partial = a.out.with_suffix(".partial.json") if a.out else None
     rows = []
     if a.resume and partial and partial.exists():
@@ -278,6 +283,7 @@ def run():
             "strength": a.strength,
             "vs": a.vs,
             "opponent_level": a.level,
+            "beginner": a.beginner,
             "start": a.start,
             "workers": a.workers,
             "weights": policy,

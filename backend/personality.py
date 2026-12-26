@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import json
+import random
 from pathlib import Path
 
 from .local_memory import unseen_counts
@@ -203,14 +204,19 @@ def _apply_calculation(profile, role, selected, moves, last_move, hand_cards, hi
 
 def apply_personality(role, selected_id, valid_moves, last_move=None,
                       remaining_counts=None, history=None, finished_players=None,
-                      hand_cards=None):
+                      hand_cards=None, level=None):
     """对本地策略的选择做角色个性修正；无法判断时返回原选择。"""
     if role not in PERSONALITIES or not valid_moves:
         return selected_id
     selected = next((m for m in valid_moves if m.get("id") == selected_id), None)
     if selected is None:
         return selected_id
-    profile = PERSONALITIES[role]
+    profile = dict(PERSONALITIES[role])
+    if level == "beginner":
+        # 初级只保留基础风格/配合，不启用计算、控场、大局观。
+        profile["calculation"] = 0
+        profile["control"] = 0
+        profile["big_picture"] = 0
     if not any(not _is_pass(m) for m in valid_moves):
         return selected_id
 
@@ -231,3 +237,21 @@ def apply_personality(role, selected_id, valid_moves, last_move=None,
     selected = next((m for m in valid_moves if m.get("id") == move_id), selected)
     move_id = _apply_style(profile, role, selected, valid_moves, last_move, min_opp, mate)
     return move_id
+
+
+def apply_beginner_mistake(role, selected_id, valid_moves, hand_cards=None, rng=None):
+    """初级偶尔凭直觉：从非炸弹、非 PASS 的合法牌里随机选一手；不改变合法性、必胜手。"""
+    if not valid_moves or len(valid_moves) <= 2:
+        return selected_id
+    selected = next((m for m in valid_moves if m.get("id") == selected_id), None)
+    if selected is None:
+        return selected_id
+    if hand_cards and selected.get("card_ids") and len(selected.get("card_ids") or []) >= len(hand_cards):
+        return selected_id  # 能直接走完时不犯低级错误
+    r = rng or random
+    if r.random() >= 0.06:
+        return selected_id
+    candidates = [m for m in valid_moves if not _is_bomb(m) and not _is_pass(m)]
+    if len(candidates) <= 1:
+        return selected_id
+    return candidates[int(r.random() * len(candidates))]["id"]

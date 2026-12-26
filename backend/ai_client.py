@@ -496,9 +496,12 @@ def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None
     if hand_cards is None or history is None:
         return move_id
     try:
-        from backend.personality import apply_personality
-        return apply_personality(role, move_id, valid_moves, last_move, remaining_counts,
-                                 history, finished_players, hand_cards=hand_cards)
+        from backend.personality import apply_personality, apply_beginner_mistake
+        move_id = apply_personality(role, move_id, valid_moves, last_move, remaining_counts,
+                                    history, finished_players, hand_cards=hand_cards, level=level)
+        if level == "beginner":
+            move_id = apply_beginner_mistake(role, move_id, valid_moves, hand_cards=hand_cards)
+        return move_id
     except Exception:
         return move_id
 

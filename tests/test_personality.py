@@ -74,3 +74,18 @@ def test_big_picture_partner_feeds_when_teammate_has_one_card():
     ]
     remaining = {"User": 1, "PartnerBot": 20, "RightBot": 15, "LeftBot": 15}
     assert apply_personality("PartnerBot", 2, moves, None, remaining) == 1
+
+
+def test_beginner_mistake_never_picks_bomb_and_keeps_winning_move():
+    from backend.personality import apply_beginner_mistake
+    class R:
+        def random(self):
+            return 0.0
+    moves = [
+        _m(1, 1, 5),
+        _m(2, 20, 6, ["1", "2", "3", "4"]),
+        _m(3, 1, 8),
+    ]
+    assert apply_beginner_mistake("RightBot", 1, moves, rng=R()) == 1
+    # 能一手走完时不犯低级错误
+    assert apply_beginner_mistake("RightBot", 1, moves, hand_cards=["a", "b"], rng=R()) == 1
