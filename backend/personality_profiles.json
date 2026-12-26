@@ -1,0 +1,29 @@
+{
+  "RightBot": {
+    "label": "冲",
+    "style": "aggressive",
+    "description": "对手危险时更愿意抢牌权、用炸弹，领先时偏高压制",
+    "control": 0.85,
+    "calculation": 0.45,
+    "big_picture": 0.45,
+    "cooperation": 0.30
+  },
+  "LeftBot": {
+    "label": "稳",
+    "style": "conservative",
+    "description": "中前期不轻易交炸弹，能低管不高管，领出偏小；重视记牌与风险",
+    "control": 0.35,
+    "calculation": 0.85,
+    "big_picture": 0.55,
+    "cooperation": 0.35
+  },
+  "PartnerBot": {
+    "label": "配合",
+    "style": "balanced",
+    "description": "优先配合队友，判断主攻助攻，队友剩牌少时优先送牌",
+    "control": 0.35,
+    "calculation": 0.45,
+    "big_picture": 0.90,
+    "cooperation": 0.95
+  }
+}

@@ -44,3 +44,33 @@ def test_conservative_leads_small_instead_of_high():
     ]
     remaining = {"User": 18, "PartnerBot": 18, "RightBot": 18, "LeftBot": 20}
     assert apply_personality("LeftBot", 2, moves, None, remaining) == 1
+
+
+def test_control_rightbot_leads_high_when_next_opponent_low():
+    moves = [
+        _m(1, 1, 5),
+        _m(2, 1, 14),
+    ]
+    remaining = {"User": 18, "PartnerBot": 4, "RightBot": 20, "LeftBot": 20}
+    assert apply_personality("RightBot", 1, moves, None, remaining) == 2
+
+
+def test_calculation_leftbot_avoids_rank_with_more_unseen():
+    moves = [
+        _m(1, 1, 7),
+        _m(2, 1, 9),
+    ]
+    remaining = {"User": 18, "PartnerBot": 18, "RightBot": 18, "LeftBot": 20}
+    history = [{"action": "PLAY", "cards": ["S9-0", "S9-1", "S9-2", "S9-3"]}]
+    hand = ["S7-0", "S9-4"]
+    assert apply_personality("LeftBot", 1, moves, None, remaining,
+                             history=history, hand_cards=hand) == 2
+
+
+def test_big_picture_partner_feeds_when_teammate_has_one_card():
+    moves = [
+        _m(1, 1, 5),
+        _m(2, 1, 14),
+    ]
+    remaining = {"User": 1, "PartnerBot": 20, "RightBot": 15, "LeftBot": 15}
+    assert apply_personality("PartnerBot", 2, moves, None, remaining) == 1

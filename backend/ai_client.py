@@ -491,7 +491,7 @@ def local_fallback_move(role, valid_moves, last_move=None, remaining_counts=None
     try:
         from backend.personality import apply_personality
         return apply_personality(role, move_id, valid_moves, last_move, remaining_counts,
-                                 history, finished_players)
+                                 history, finished_players, hand_cards=hand_cards)
     except Exception:
         return move_id
 
