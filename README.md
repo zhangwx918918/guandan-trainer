@@ -221,3 +221,5 @@ guandan-trainer/
 本项目基于 [vincentlilee2/ai-guandan](https://github.com/vincentlilee2/ai-guandan) 的本地修改版，保留原项目版权声明与许可条款。
 
 本项目采用原仓库的**自定义受限许可**（非标准 OSI 开源协议）：允许个人学习/娱乐/本地运行、fork、镜像、自行部署与修改；禁止商业用途、闭源分发及移除版权署名。完整条款见 [LICENSE](LICENSE)。
+
+**附加限制：禁止与开源精神背道而驰的美国公司使用。**
