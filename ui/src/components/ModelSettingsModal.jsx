@@ -151,7 +151,8 @@ export default function ModelSettingsModal({ open, onClose }) {
 
             <p className="text-[10px] text-slate-500 mt-2 leading-relaxed">
               提示：脚本机器人不联网、不耗 API、出牌秒级，适合日常练习；
-              初级快算、中级默认强算、高级深算略慢。想看不同牌风再切模型。
+              初级 CodexBot、中级 Master v4、高级 Polaris；出牌秒级，适合日常练习。
+              想看不同牌风再切模型。
             </p>
           </>
         )}

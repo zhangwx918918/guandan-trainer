@@ -96,8 +96,8 @@ def public_input(game, role, moves):
             history, list(game.finished_players))
 
 
-def init_worker(repo, rival, strength, level, policy, other, beginner_c=False):
-    global bots, GuandanGame, strength_c, strength_m, mode, beginner_flag
+def init_worker(repo, rival, strength, level, policy, other, beginner_c=False, personality_c=False):
+    global bots, GuandanGame, strength_c, strength_m, mode, beginner_flag, personality_flag
     os.environ["GUANDAN_LOG_LEVEL"] = "ERROR"
     sys.path.insert(0, str(repo))
     from backend.game_engine import GuandanGame as GG
@@ -107,6 +107,7 @@ def init_worker(repo, rival, strength, level, policy, other, beginner_c=False):
     GuandanGame = GG
     strength_c, strength_m = strength, level
     beginner_flag = beginner_c
+    personality_flag = personality_c
     mode = "Gemini" if rival else ("self" if other is not None else "local-script")
     c_bot = partial(codex_bot.choose_move, policy=policy)
     m_bot = load_rival(rival) if rival else local_fallback_move
@@ -149,6 +150,12 @@ def one_match(task):
                 move_id = bots[kind](*args, strength=(strength_c if kind == "C" else strength_m))
             else:
                 move_id = bots[kind](*args[:5])
+            if kind == "C" and personality_flag:
+                from backend.personality import apply_personality
+                move_id = apply_personality(
+                    p, move_id, moves, args[2], args[3], args[5], args[6],
+                    hand_cards=args[4], level=("beginner" if beginner_flag else None),
+                )
             if kind == "C" and beginner_flag:
                 from backend.personality import apply_beginner_mistake
                 move_id = apply_beginner_mistake(p, move_id, moves, hand_cards=args[4])
@@ -230,6 +237,7 @@ def run():
     ap.add_argument("--strength", choices=["fast", "strong", "max"], default="strong")
     ap.add_argument("--matches", type=int, default=10, help="完整 2→A 的局数；默认 10")
     ap.add_argument("--beginner", action="store_true", help="C 队（CodexBot）叠加初级随机失误层")
+    ap.add_argument("--personality", action="store_true", help="C 队按座位叠加角色个性")
     ap.add_argument("--start", type=int, default=1000)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", type=Path)
@@ -246,7 +254,7 @@ def run():
     other = codex_bot.weights(a.other) if a.vs == "self" else None
     plans = SEAT_PLANS[a.setup]
     jobs = [(a.start + i // 2, plans[i % 2]) for i in range(a.matches)]
-    inputs = (src, rival, a.strength, a.level, policy, other, a.beginner)
+    inputs = (src, rival, a.strength, a.level, policy, other, a.beginner, a.personality)
     partial = a.out.with_suffix(".partial.json") if a.out else None
     rows = []
     if a.resume and partial and partial.exists():
@@ -284,6 +292,7 @@ def run():
             "vs": a.vs,
             "opponent_level": a.level,
             "beginner": a.beginner,
+            "personality": a.personality,
             "start": a.start,
             "workers": a.workers,
             "weights": policy,

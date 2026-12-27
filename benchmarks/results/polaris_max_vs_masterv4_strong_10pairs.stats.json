@@ -1,0 +1,22 @@
+{
+  "pairs": 10,
+  "matches": 20,
+  "wins": 14,
+  "match_win_pct": [
+    70,
+    53.99667,
+    86.00333
+  ],
+  "games": 207,
+  "raw_decks": 115,
+  "firsts": 123,
+  "total_net": 8200,
+  "mean_net_per_match": [
+    410.0,
+    -143.56267,
+    963.56267
+  ],
+  "tribute_single": 34,
+  "tribute_double": 92,
+  "anti": 23
+}

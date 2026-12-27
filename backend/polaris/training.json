@@ -1,0 +1,107 @@
+{
+  "runtime": {
+    "style": "policy.bin",
+    "belief": "belief.weights",
+    "adv2": "round2.weights",
+    "adv3": "tactic3.weights",
+    "adv4": "tactic4.weights",
+    "special": "tactic5.weights",
+    "adv1": "value.weights"
+  },
+  "reference": {
+    "style": "e995a4d6160372f578dcad13ebff036a59711015f8d22fdd51f16ff9ec747075",
+    "belief": "6bf160337c1484330b61e9e63d816a43aa353a44f35573a57d07bb0e233caf4a",
+    "adv2": "2dc6dc4d5582b537b67c4aeade6e1db5ab123863b4ea6387a576debc82774edf",
+    "adv3": "c0401b966446ff6b26983a1f4fab03d90baba4154eb4fcf60b8d001f60d5a9a0",
+    "adv4": "919b2507470b4f21038be964b6a1b6d3940b6dae65b2774af931f1a094799170",
+    "special": "9273b6f524992694adeadc142af8de4ba7f8698f2bfd656fb81a6ecd897c3ddf",
+    "adv1": "d2fa0d3927caff622c25ba01ac697bf2c24998cccdb0884d9d65328c216992ad"
+  },
+  "training": [
+    {
+      "name": "adv1",
+      "lib": "contrast",
+      "home": "style.bin",
+      "games": 180000,
+      "seed": 819723242,
+      "temp": 2.5,
+      "epochs": 16,
+      "ratio": 1.25,
+      "lr": 0.006,
+      "fitseed": 3461,
+      "other": [],
+      "fit": "advantage"
+    },
+    {
+      "name": "adv2",
+      "lib": "contrast",
+      "home": "style.bin,adv1.bin:0.08:7",
+      "games": 160000,
+      "seed": 41972114,
+      "temp": 2.5,
+      "epochs": 15,
+      "ratio": 1.2,
+      "lr": 0.006,
+      "fitseed": 71253,
+      "other": [],
+      "fit": "advantage"
+    },
+    {
+      "name": "adv3",
+      "lib": "wide",
+      "home": "style.bin,adv1.bin:0.055:7,adv2.bin:0.08:7",
+      "games": 170000,
+      "seed": 995832,
+      "temp": 2.5,
+      "epochs": 17,
+      "ratio": 1.18,
+      "lr": 0.0046,
+      "fitseed": 153478,
+      "other": []
+    },
+    {
+      "name": "adv4",
+      "lib": "wide",
+      "home": "style.bin,adv1.bin:0.055:7,adv2.bin:0.08:7,adv3.bin:0.075:7",
+      "games": 205000,
+      "seed": 71421595,
+      "temp": 2.05,
+      "epochs": 15,
+      "ratio": 1.18,
+      "lr": 0.004,
+      "fitseed": 179631,
+      "other": [
+        "--mix",
+        "style.bin,adv1.bin:0.055:7,adv2.bin:0.08:7"
+      ]
+    },
+    {
+      "name": "special",
+      "lib": "mixed",
+      "home": "style.bin,adv1.bin:0.055:7,adv2.bin:0.08:7",
+      "games": 260000,
+      "seed": 12531853,
+      "temp": 2.45,
+      "epochs": 16,
+      "ratio": 1.05,
+      "lr": 0.0046,
+      "fitseed": 993741,
+      "other": [
+        "--away",
+        "style.bin",
+        "--mix",
+        "style.bin,adv1.bin:0.055:7"
+      ]
+    }
+  ],
+  "observations": {
+    "observ0.bin": "7f3a9cfde87e78c0a22c3b895450cc050389a72455922b8a498af367109c9f17",
+    "observ1.bin": "4554711906168a4f43135321b0d859e1075865413983945727c89ce47d881e56",
+    "observ2.bin": "6774610f5895bec8cd65280e25dcaa125516d65b3e51e389909c853d0b262458",
+    "observ3.bin": "b907dcf256a891c4a3fd9b5751d71f9ce937eb2c641234af14428acbf03d56c0",
+    "observ4.bin": "56a3be960a84aa50d1e4713e635c0aefa794919bc48addf086bc23aad5a1ee3d",
+    "observ5.bin": "e350be49d04c6b8304ecae94f178104d1d5c39d18235ed452fd302f6e5cb7587",
+    "observ6.bin": "f4db74926d340a26bee0a3067f2ed9fc216a97cc10292b7f5792d659417c5a84"
+  },
+  "note": "Workspace-relative paths only. Use retrain.py --help. Never overwrite the selected weights in place."
+}

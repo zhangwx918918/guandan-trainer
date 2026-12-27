@@ -476,7 +476,7 @@ class GuandanGame:
                     except Exception:
                         _is_script_sync = False
                     if _is_script_sync:
-                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players)
+                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players, level_rank=int(self.level_rank))
                         log.info(f"  [脚本机器人] {current_player} 本地策略出牌(同步): {selected_id}")
                     else:
                         selected_id = get_ai_decision(
@@ -1010,7 +1010,7 @@ class GuandanGame:
                     except Exception:
                         _is_script = False
                     if _is_script:
-                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players)
+                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players, level_rank=int(self.level_rank))
                         ctx = None
                         if hasattr(get_ai_decision, '_force_play_warning'):
                             get_ai_decision._force_play_warning = False
@@ -1077,7 +1077,7 @@ class GuandanGame:
                         _fb_reason_local = "大模型调用异常，本地策略兜底"
                         AI_FALLBACK_REASON[current_player] = _fb_reason_local
                         get_ai_decision._force_play_warning = False
-                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players)
+                        selected_id = local_fallback_move(current_player, moves, self.last_move, remaining_counts, hand_card_ids, self.history, self.finished_players, level_rank=int(self.level_rank))
                         ctx = None
                     
                     # 检测是否触发了强制出牌警告 (仅在调用了 AI 后检查)

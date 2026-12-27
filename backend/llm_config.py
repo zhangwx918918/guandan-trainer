@@ -49,9 +49,9 @@ SCRIPT_LEVEL_LABELS = {
 _NIM_URL = "https://integrate.api.nvidia.com/v1"
 _QWEN_URL = "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
 AVAILABLE_MODELS = [
-    {"id": "local-script-beginner", "label": "脚本·初级", "note": "本地快算，适合入门；偶尔凭直觉", "provider": "local"},
-    {"id": SCRIPT_MODEL_ID, "label": "脚本·中级（默认）", "note": "不接大模型，本地强算策略", "provider": "local"},
-    {"id": "local-script-advanced", "label": "脚本·高级", "note": "本地深算，牌力判断更细，出牌略慢", "provider": "local"},
+    {"id": "local-script-beginner", "label": "脚本·初级", "note": "CodexBot strong；本地快算，适合入门", "provider": "local"},
+    {"id": SCRIPT_MODEL_ID, "label": "脚本·中级（默认）", "note": "Guandan Master v4 strong；本地强算", "provider": "local"},
+    {"id": "local-script-advanced", "label": "脚本·高级", "note": "Polaris max；本地深算，最强但略慢", "provider": "local"},
     {"id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "label": "Nemotron Nano Omni 30B", "note": "约2-3秒，判断稳（默认陪玩）", "provider": "nim"},
     {"id": "minimaxai/minimax-m3.1-flash", "label": "MiniMax M3.1 Flash", "note": "关思考约3-5秒，理由讲得细（默认教练）", "provider": "nim"},
     {"id": "nvidia/nemotron-3.5-bolt-e4b", "label": "Nemotron Bolt e4b", "note": "约1.5秒，最快；牌风偏激进", "provider": "nim"},
