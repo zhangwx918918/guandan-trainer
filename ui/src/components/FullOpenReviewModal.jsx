@@ -16,7 +16,7 @@ export default function FullOpenReviewModal({
     if (!open || !gameId || review || reviewLoading) return
     let cancelled = false
     setLoading(true); setError(''); setFetched(null)
-    fetch(`/api/${encodeURIComponent(gameId)}/full_open_review?token=${encodeURIComponent(token || '')}`)
+    fetch(`/api/replays/${encodeURIComponent(gameId)}/full_open_review`)
       .then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         return r.json()

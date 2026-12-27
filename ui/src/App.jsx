@@ -18,6 +18,7 @@ import RulesModal from './components/RulesModal';
 import ModelSettingsModal from './components/ModelSettingsModal';
 import FullOpenReviewModal from './components/FullOpenReviewModal';
 import ReplayCoachBanner from './components/ReplayCoachBanner';
+import ReplayListModal from './components/ReplayListModal';
 import HandCards from './components/HandCards';
 import CoachPanel from './components/CoachPanel';
 import OpponentCards from './components/OpponentCards';
@@ -72,6 +73,7 @@ function App() {
   const [fullOpenReviewData, setFullOpenReviewData] = useState(null);
   const [fullOpenReviewLoading, setFullOpenReviewLoading] = useState(false);
   const [fullOpenReviewError, setFullOpenReviewError] = useState('');
+  const [replayListOpen, setReplayListOpen] = useState(false);
   const [memberQuotaToast, setMemberQuotaToast] = useState(false); // 会员达 20 局的软提醒
   const [authModalMode, setAuthModalMode] = useState("login"); // 注册/登录 tab 初始模式
   // ---- AI 教练（复盘）----
@@ -1317,8 +1319,9 @@ function App() {
     });
   }, [isReplayOpen, replayLoading, clearReplayTimer]);
 
-  const openReplay = useCallback(async () => {
-    const targetId = lastCompletedGameId || gameId;
+  const openReplay = useCallback(async (targetIdArg) => {
+    const savedTarget = (typeof targetIdArg === "string" && targetIdArg) ? targetIdArg : null;
+    const targetId = savedTarget || lastCompletedGameId || gameId;
     setGameResultVisible(false);
     if (!targetId) {
       setReplayData(null);
@@ -1338,7 +1341,11 @@ function App() {
       // 让 loading 图标在数据到达前就有展示位，避免点击后画面不变显得无响应。
       setIsReplayOpen(true);
       setReplayIndex(-1);
-      const res = await fetch(`/api/${targetId}/replay?token=${encodeURIComponent(gameTokenRef.current)}`);
+      const res = await fetch(
+        savedTarget
+          ? `/api/replays/${encodeURIComponent(targetId)}`
+          : `/api/${targetId}/replay?token=${encodeURIComponent(gameTokenRef.current)}`
+      );
       if (!res.ok) {
         const rawMessage = await res.text();
         let displayMessage = "复盘数据加载失败，请稍后再试";
@@ -2278,7 +2285,7 @@ function App() {
     let cancelled = false;
     setFullOpenReviewLoading(true);
     setFullOpenReviewError('');
-    fetch(`/api/${encodeURIComponent(gid)}/full_open_review?token=${encodeURIComponent(gameTokenRef.current || '')}`)
+    fetch(`/api/replays/${encodeURIComponent(gid)}/full_open_review`)
       .then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
@@ -2924,6 +2931,12 @@ function App() {
                 >
                   🔍 全明手复盘
                 </button>
+                <button
+                  onClick={() => setReplayListOpen(true)}
+                  className="px-4 sm:px-4 py-2 sm:py-1 rounded-lg sm:rounded-full bg-sky-700 hover:bg-sky-600 text-white text-sm sm:text-base font-semibold transition-colors"
+                >
+                  📂 历史复盘
+                </button>
                 {aiCoachEnabled && (
                   <button
                     onClick={_openCoach}
@@ -2952,6 +2965,12 @@ function App() {
                   className="px-5 sm:px-7 py-3 rounded-full text-base sm:text-lg font-semibold btn-ghost border border-emerald-600/50 text-emerald-200 transform transition-all duration-150 active:scale-95 hover:scale-105"
                 >
                   模型设置
+                </button>
+                <button
+                  onClick={() => setReplayListOpen(true)}
+                  className="px-5 sm:px-7 py-3 rounded-full text-base sm:text-lg font-semibold btn-ghost border border-sky-600/50 text-sky-200 transform transition-all duration-150 active:scale-95 hover:scale-105"
+                >
+                  📂 历史复盘
                 </button>
               </div>
             ) : (
@@ -3180,6 +3199,11 @@ function App() {
         review={fullOpenReviewData}
         reviewLoading={fullOpenReviewLoading}
         reviewError={fullOpenReviewError}
+      />
+      <ReplayListModal
+        open={replayListOpen}
+        onClose={() => setReplayListOpen(false)}
+        onSelect={(gid) => { setReplayListOpen(false); openReplay(gid); }}
       />
 
       {/* AI 教练复盘弹窗（放在最末尾，与其它全屏弹窗 z-index 同级最高层） */}

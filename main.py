@@ -749,6 +749,65 @@ async def get_replay(game_id: str, request: Request):
 _FULL_OPEN_REVIEW_CACHE: dict = {}
 
 
+def _replay_list_meta(path, data):
+    result = data.get("result") or {}
+    info = result.get("info") or {}
+    return {
+        "game_id": data.get("game_id") or path.stem,
+        "saved_at": int(path.stat().st_mtime),
+        "moves": len(data.get("history") or []),
+        "players": list(data.get("players") or []),
+        "level_rank": int(data.get("level_rank") or 15),
+        "rank_order": list(data.get("winner_order") or result.get("rank_order") or []),
+        "result_type": info.get("type") or "",
+        "scores": result.get("scores") or {},
+    }
+
+
+@app.get("/api/replays")
+async def list_replays(request: Request):
+    """列出已存盘的牌局（history/*.json + 最新 game_history.json），供复盘选择。"""
+    _enforce_rate_limit(request, "replays", limit=30, window_seconds=60)
+    found = {}
+    paths = []
+    for base in (HISTORY_DIR, LEGACY_HISTORY_DIR):
+        if base and base.is_dir():
+            paths.extend(sorted(base.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True))
+    if LATEST_REPLAY_FILE.exists():
+        paths.append(LATEST_REPLAY_FILE)
+    for path in paths:
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            continue
+        gid = data.get("game_id")
+        if not gid or gid in found:
+            continue
+        found[gid] = _replay_list_meta(path, data)
+    replays = sorted(found.values(), key=lambda x: x["saved_at"], reverse=True)
+    return {"replays": replays[:50], "total": len(replays)}
+
+
+@app.get("/api/replays/{game_id}")
+async def get_saved_replay(game_id: str, request: Request):
+    """读取已存盘的牌局（按 game_id），不依赖当前内存中的对局。"""
+    _enforce_rate_limit(request, "saved_replay", limit=30, window_seconds=60)
+    return _slim_replay(_load_replay_data(game_id))
+
+
+@app.get("/api/replays/{game_id}/full_open_review")
+async def get_saved_full_open_review(game_id: str, request: Request):
+    """已存盘牌局的全明手复盘（不依赖当前内存对局 token）。"""
+    _enforce_rate_limit(request, "full_open_review", limit=3, window_seconds=60)
+    data = _load_replay_data(game_id)
+    key = ("saved", game_id, len(data.get("history") or []), data.get("level_rank"))
+    if key not in _FULL_OPEN_REVIEW_CACHE:
+        from backend.full_open_review import build_full_open_review
+        _FULL_OPEN_REVIEW_CACHE[key] = await asyncio.to_thread(build_full_open_review, data)
+    return _FULL_OPEN_REVIEW_CACHE[key]
+
+
 @app.get("/api/{game_id}/full_open_review")
 async def get_full_open_review(game_id: str, request: Request):
     """全明手复盘：Polaris 对每个决策点给参考牌，并与实际出牌对照。"""
