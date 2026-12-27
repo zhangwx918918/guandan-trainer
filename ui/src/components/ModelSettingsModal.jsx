@@ -9,7 +9,7 @@ const ROLES = [
   { key: 'PartnerBot', label: '对家（队友）', color: 'text-sky-300' },
   { key: 'LeftBot', label: '左家（对手）', color: 'text-rose-300' },
   { key: 'RightBot', label: '右家（对手）', color: 'text-rose-300' },
-  { key: 'COACH', label: '教练（推荐+复盘）', color: 'text-emerald-300' },
+  { key: 'COACH', label: '教练（复盘/回退）', color: 'text-emerald-300' },
 ]
 
 export default function ModelSettingsModal({ open, onClose }) {
@@ -77,7 +77,7 @@ export default function ModelSettingsModal({ open, onClose }) {
 
         <p className="text-xs text-slate-400 mb-3 leading-relaxed">
           三个陪玩默认用「脚本·中级」（本地策略、秒出、不耗 API）；脚本角色可选初级 / 中级 / 高级，
-          也可以随时切回大模型。教练仍走大模型——教练若误设为脚本机器人，实时推荐会停用。
+          也可以随时切回大模型。实时教练推荐优先用 Polaris（本地），COACH 模型负责失败回退和赛后复盘。
           保存后立即生效，选择会记住（重启后端也在）。
         </p>
 
@@ -152,7 +152,7 @@ export default function ModelSettingsModal({ open, onClose }) {
             <p className="text-[10px] text-slate-500 mt-2 leading-relaxed">
               提示：脚本机器人不联网、不耗 API、出牌秒级，适合日常练习；
               初级 CodexBot、中级 Master v4、高级 Polaris；出牌秒级，适合日常练习。
-              想看不同牌风再切模型。
+              实时教练推荐优先用 Polaris，COACH 模型只做回退和复盘。
             </p>
           </>
         )}

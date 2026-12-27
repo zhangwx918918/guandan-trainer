@@ -86,6 +86,54 @@ def _prune_candidates(moves: list) -> list:
     return sorted(keep.values(), key=lambda m: int(m["id"]))
 
 
+def _polaris_reason(mv: dict, game) -> str:
+    """Polaris 选牌后的简短教学理由（不调用大模型）。"""
+    t = int(mv.get("type") or 0)
+    desc = mv.get("desc") or "不出"
+    if t == 0:
+        last_player = (game.last_move or {}).get("player")
+        if last_player == TEAMMATE:
+            return "Polaris 建议让队友继续控场，这一手 PASS，不压自己人。"
+        return "Polaris 建议先忍一手，保留实力，等更好的出牌机会。"
+    hand_len = len(game.hands.get("User", []))
+    if len(mv.get("card_ids") or []) >= hand_len:
+        return f"Polaris 找到一手走完：{desc}。"
+    if t >= 20:
+        return f"Polaris 建议用「{desc}」夺回出牌权。"
+    if (game.last_move or {}).get("player") == TEAMMATE:
+        return f"Polaris 推荐出「{desc}」，在配合队友的同时保持牌型效率。"
+    return f"Polaris 推荐出「{desc}」，结合当前级牌、剩余牌和牌型效率更稳。"
+
+
+def _polaris_advice(game, moves: list):
+    """用 Polaris 为 User 算一手推荐；失败返回 None，交给原 LLM/启发式兜底。"""
+    try:
+        from backend.local_strategy_v5 import _polaris
+        hand_ids = [c.id for c in game.hands["User"]]
+        remaining = {p: len(game.hands[p]) for p in game.players}
+        strength = os.getenv("POLARIS_COACH_STRENGTH", "max")
+        explain = {}
+        move_id = _polaris().choose_move(
+            "User",
+            moves,
+            last_move=game.last_move,
+            remaining_counts=remaining,
+            hand_cards=hand_ids,
+            history=game.history,
+            finished_players=game.finished_players,
+            strength=strength,
+            level_rank=int(game.level_rank),
+            explain=explain,
+        )
+        mv = next((m for m in moves if int(m["id"]) == int(move_id)), None)
+        if mv is None:
+            return None
+        return {"id": int(move_id), "reason": _polaris_reason(mv, game)}
+    except Exception as exc:  # noqa: BLE001
+        log.warning(f"[LiveCoach] Polaris 推荐失败，回退原教练: {exc}")
+        return None
+
+
 def _heuristic_pick(moves: list, last_move: Optional[dict], remaining: dict) -> dict:
     """启发式兜底：返回 {id, reason}。原则与教学原则一致。"""
     hand_len_user = int(remaining.get("User", 27))
@@ -226,42 +274,44 @@ async def build_live_advice(game) -> dict:
     by_id = {int(m["id"]): m for m in moves}
     valid_ids = set(by_id.keys())
 
-    advice = None
-    source = "llm"
-    client = LLMConfigManager.get_async_client("COACH")
-    if client is not None:
-        prompt = _build_prompt(game, candidates)
-        args = {
-            "model": LLMConfigManager.get_model_name("COACH"),
-            "messages": [
-                {"role": "system", "content": "你是掼蛋陪练教练，用大白话教学员出牌。只输出 JSON。"},
-                {"role": "user", "content": prompt},
-            ],
-            "timeout": COACH_TIMEOUT,
-        }
-        temp = LLMConfigManager.get_temperature("COACH")
-        if temp is not None:
-            args["temperature"] = temp
-        # 思考型模型关思考提速（NIM 实测 50s→3s；百炼千问实测 19s→1s，判断不降）；
-        # 其他端点不认识该参数时自动去掉重试。
-        from backend.llm_config import thinking_extra_body
-        _think = thinking_extra_body("COACH")
-        if _think:
-            args["extra_body"] = dict(_think)
-        try:
-            resp = await asyncio.wait_for(client.chat.completions.create(**args), timeout=COACH_TIMEOUT + 5)
-            advice = _parse_advice(resp.choices[0].message.content or "", valid_ids)
-        except Exception as e:  # noqa: BLE001
-            if "extra_body" in args and ("chat_template_kwargs" in str(e) or "extra_body" in str(e) or "400" in str(e)):
-                # 端点不支持关思考参数：去掉后重试一次
-                args.pop("extra_body", None)
-                try:
-                    resp = await asyncio.wait_for(client.chat.completions.create(**args), timeout=COACH_TIMEOUT + 5)
-                    advice = _parse_advice(resp.choices[0].message.content or "", valid_ids)
-                except Exception as e2:  # noqa: BLE001
-                    log.warning(f"[LiveCoach] LLM 重试仍失败，启发式兜底: {e2}")
-            else:
-                log.warning(f"[LiveCoach] LLM 调用失败，启发式兜底: {e}")
+    advice = _polaris_advice(game, moves)
+    source = "polaris"
+    if advice is None:
+        source = "llm"
+        client = LLMConfigManager.get_async_client("COACH")
+        if client is not None:
+            prompt = _build_prompt(game, candidates)
+            args = {
+                "model": LLMConfigManager.get_model_name("COACH"),
+                "messages": [
+                    {"role": "system", "content": "你是掼蛋陪练教练，用大白话教学员出牌。只输出 JSON。"},
+                    {"role": "user", "content": prompt},
+                ],
+                "timeout": COACH_TIMEOUT,
+            }
+            temp = LLMConfigManager.get_temperature("COACH")
+            if temp is not None:
+                args["temperature"] = temp
+            # 思考型模型关思考提速（NIM 实测 50s→3s；百炼千问实测 19s→1s，判断不降）；
+            # 其他端点不认识该参数时自动去掉重试。
+            from backend.llm_config import thinking_extra_body
+            _think = thinking_extra_body("COACH")
+            if _think:
+                args["extra_body"] = dict(_think)
+            try:
+                resp = await asyncio.wait_for(client.chat.completions.create(**args), timeout=COACH_TIMEOUT + 5)
+                advice = _parse_advice(resp.choices[0].message.content or "", valid_ids)
+            except Exception as e:  # noqa: BLE001
+                if "extra_body" in args and ("chat_template_kwargs" in str(e) or "extra_body" in str(e) or "400" in str(e)):
+                    # 端点不支持关思考参数：去掉后重试一次
+                    args.pop("extra_body", None)
+                    try:
+                        resp = await asyncio.wait_for(client.chat.completions.create(**args), timeout=COACH_TIMEOUT + 5)
+                        advice = _parse_advice(resp.choices[0].message.content or "", valid_ids)
+                    except Exception as e2:  # noqa: BLE001
+                        log.warning(f"[LiveCoach] LLM 重试仍失败，启发式兜底: {e2}")
+                else:
+                    log.warning(f"[LiveCoach] LLM 调用失败，启发式兜底: {e}")
     if advice is None:
         advice = _heuristic_pick(moves, game.last_move, remaining)
         source = "heuristic"
