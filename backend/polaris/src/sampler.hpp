@@ -10,6 +10,7 @@ struct Sampler {
     RNG rng;
     Evidence seat[4];
     int off[4],size[4],active[3],count,used,n,chains,burn,thin,level;
+    bool fixed;
     float weight,vec[4][Hidden];
     const Net *model;
     Capacity capacity;
@@ -21,7 +22,7 @@ struct Sampler {
         return model->emit(a,vec[i],h);
     }
     void init(const Position& x,const Net* net,float beta,int groups,int warming,int interval,bool useClues=false){
-        rng.s=x.seed;model=net;n=x.count;level=x.level;
+        rng.s=x.seed;model=net;n=x.count;level=x.level;fixed=false;
         used=count=0;weight=beta;burn=warming;thin=interval;chains=clip(groups,1,4);
         int offset=0;
         for(int j=1;j<4;j++){
@@ -36,6 +37,14 @@ struct Sampler {
         }
         if(count<2||x.hist<6||!model)weight=0;
         restrict=useClues&&capacity.init(x);
+        if(x.full_open){
+            fixed=true;weight=0;restrict=false;chains=1;
+            for(int k=0;k<chains;k++){
+                memcpy(samples[k].pool,x.hidden,n);
+                samples[k].age=0;
+            }
+            return;
+        }
         for(int k=0;k<chains;k++){
             auto& s=samples[k];
             if(restrict)capacity.draw(s.pool,rng);
@@ -68,6 +77,7 @@ struct Sampler {
         }
     }
     const B* draw(){
+        if(fixed)return samples[0].pool;
         Chain& s=samples[used++%chains];
         if(weight==0){
             if(restrict)capacity.draw(s.pool,rng);else rng.shuffle(s.pool,n);

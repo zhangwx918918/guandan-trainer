@@ -13,11 +13,12 @@ struct Position {
     B hidden[82];
     int count,level;
     bool complete;
+    bool full_open;
     int hist;
     Event seq[434];
     I seed;
     void read(const int *in,const int *moves,const int* cards,const int* log){
-        board={};level=in[0];complete=in[13];hist=in[14];count=0;
+        board={};level=in[0];complete=in[13];full_open=in[17]>0;hist=in[14];count=0;
         for(int i=0;i<4;i++){
             board.live[i]=bit(in[1+i])-1;
             if(i)count+=in[1+i];

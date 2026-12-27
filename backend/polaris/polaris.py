@@ -68,7 +68,7 @@ def kind(desc,cards,level):
         return (7 if len(set(nat))==2 else 6),max(nat)
     return (n+16 if n<6 else n+34),power(nat[0])
 
-def encode(role,valid,last,counts,hand,history,finished,level):
+def encode(role,valid,last,counts,hand,history,finished,level,full_open=False,known_hands=None):
     k=ROLES.index(role)
     rel={p:(j-k)%4 for j,p in enumerate(ROLES)}
     sizes=[int(counts.get(ROLES[(k+j)%4],27)) for j in range(4)]
@@ -111,14 +111,31 @@ def encode(role,valid,last,counts,hand,history,finished,level):
     owner=rel.get(top.get('player'),0)
     if t in (1,2,3,4) and p not in (*range(2,16),20,21):
         raise ValueError('invalid trick rank')
-    pool=[i for i,c in enumerate(PACK) if c not in used]
+    if full_open:
+        if known_hands is None:
+            raise ValueError("known_hands required for full_open")
+        pool=[]
+        for j in range(1,4):
+            who=ROLES[(k+j)%4]
+            cards=[str(getattr(c,'id',c)) for c in known_hands.get(who,())]
+            if len(cards)!=sizes[j]:
+                raise ValueError(f"known_hands[{who}] size {len(cards)} != remaining {sizes[j]}")
+            if len(cards)!=len(set(cards)) or any(c not in INDEX for c in cards):
+                raise ValueError(f"invalid known_hands[{who}]")
+            if any(c in used for c in cards):
+                consistent=False
+            pool.extend(INDEX[c] for c in cards)
+        if len(pool)!=sum(sizes[1:]):
+            raise ValueError("known_hands total mismatch")
+    else:
+        pool=[i for i,c in enumerate(PACK) if c not in used]
     complete=(consistent and len(pool)==sum(sizes[1:]) and len(done)==sizes.count(0)
               and all(not sizes[i] for i in done) and len(done)<=2
-              and (len(done)<2 or (done[0]^done[1])&1) and (not t or owner!=0))
+              and (len(done)<2 or (done[0]^done[1])&1) and (full_open or not t or owner!=0))
     if len(hand)>27 or not hand or records>432 or len(valid)>336 or not consistent:
         raise ValueError('invalid cards or history')
     header=[RANKS.index(level),*sizes,t,p,len(ids(top)),owner,passes if t else 0,
-            len(done),*(done+[0,0])[:2],int(complete),records,exponent,len(valid)]
+            len(done),*(done+[0,0])[:2],int(complete),records,exponent,len(valid),int(full_open)]
     pos={x:1<<i for i,x in enumerate(hand)}
     choices=[]
     for m in valid:
@@ -135,7 +152,7 @@ def encode(role,valid,last,counts,hand,history,finished,level):
 
 def choose_move(role, valid_moves, last_move=None, remaining_counts=None, hand_cards=None,
                 history=None, finished_players=None, *, strength="strong", level_rank=None,
-                explain=None, config=None):
+                explain=None, config=None, known_hands=None, full_open=False):
     """Return the exact ID from valid_moves. Supply physical card IDs and the numeric level."""
     if not valid_moves:raise ValueError("empty legal list")
     if len(valid_moves)==1:return int(valid_moves[0]['id'])
@@ -145,7 +162,9 @@ def choose_move(role, valid_moves, last_move=None, remaining_counts=None, hand_c
     history=history or ()
     level=int(level_rank or level_of(valid_moves,last_move,history,hand))
     if level==2:level=15
-    args=encode(role,valid_moves,last_move,remaining_counts or {},hand,history,finished_players or (),level)
+    full_open=bool(full_open or known_hands is not None)
+    args=encode(role,valid_moves,last_move,remaining_counts or {},hand,history,finished_players or (),level,
+                full_open=full_open,known_hands=known_hands)
     out=(ct.c_float*(len(valid_moves)*4+32))()
     cfg=(ct.c_float*32)(*(PRESETS[strength] if config is None else config))
     cfg[30]=len(STACK)
@@ -162,6 +181,7 @@ def choose_move(role, valid_moves, last_move=None, remaining_counts=None, hand_c
     if j<0 or j>=len(valid_moves):raise RuntimeError(f'native index {j}')
     if explain is not None:
         explain.update(level=level,complete=bool(args[0][13]),chosen=j,
+                       full_open=full_open,
                        choices=[list(out[i*4:i*4+4]) for i in range(len(valid_moves))],
                        diagnostics=list(out[4*len(valid_moves):]))
     return int(valid_moves[j]['id'])

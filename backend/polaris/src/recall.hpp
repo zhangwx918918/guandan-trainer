@@ -67,6 +67,7 @@ struct Recall {
         }
     }
     void init(const Position& root,Sampler& sampler,const Net* prior,int trials,float temperature,float older=.0f){
+        if(root.full_open){enabled=false;return;}
         enabled=temperature>0&&root.hist>=6&&sampler.count>=2&&trials>0;
         if(!enabled)return;
         observe(root);
