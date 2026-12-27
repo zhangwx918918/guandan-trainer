@@ -3,29 +3,35 @@ import { PLAYER_DISPLAY_NAMES } from '../lib/playerNames'
 
 const pname = (p) => PLAYER_DISPLAY_NAMES[p] || p
 
-export default function FullOpenReviewModal({ open, onClose, gameId, token }) {
-  const [data, setData] = useState(null)
+export default function FullOpenReviewModal({
+  open, onClose, gameId, token,
+  review = null, reviewLoading = false, reviewError = '',
+}) {
+  const [fetched, setFetched] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [onlyCritical, setOnlyCritical] = useState(false)
 
   useEffect(() => {
-    if (!open || !gameId) return
+    if (!open || !gameId || review || reviewLoading) return
     let cancelled = false
-    setLoading(true); setError(''); setData(null)
+    setLoading(true); setError(''); setFetched(null)
     fetch(`/api/${encodeURIComponent(gameId)}/full_open_review?token=${encodeURIComponent(token || '')}`)
       .then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         return r.json()
       })
-      .then((d) => { if (!cancelled) setData(d) })
+      .then((d) => { if (!cancelled) setFetched(d) })
       .catch((e) => { if (!cancelled) setError(e?.message || '全明手复盘失败') })
       .finally(() => { if (!cancelled) setLoading(false) })
-    return () => { cancelled = true }
-  }, [open, gameId, token])
+    return () => { cancelled = true; }
+  }, [open, gameId, token, review, reviewLoading])
 
   if (!open) return null
 
+  const data = review || fetched
+  const isLoading = reviewLoading || loading
+  const err = reviewError || error
   const decisions = (data?.decisions || []).filter(d => !onlyCritical || d.critical)
 
   return (
@@ -40,15 +46,15 @@ export default function FullOpenReviewModal({ open, onClose, gameId, token }) {
           <button onClick={onClose} className="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm">✕</button>
         </div>
 
-        {loading && (
+        {isLoading && (
           <div className="p-8 text-center text-slate-300 text-sm">
             <span className="inline-block w-4 h-4 border-2 border-slate-500 border-t-emerald-400 rounded-full animate-spin mr-2" />
             Polaris 正在全明手推演整副牌，约需十几秒…
           </div>
         )}
-        {error && <div className="p-6 text-center text-red-400 text-sm">全明手复盘失败：{error}</div>}
+        {err && <div className="p-6 text-center text-red-400 text-sm">全明手复盘失败：{err}</div>}
 
-        {!loading && !error && data && (
+        {!isLoading && !err && data && (
           <>
             <div className="px-4 py-3 border-b border-slate-700 overflow-y-auto max-h-[28vh]">
               <div className="text-xs text-slate-400 mb-2">

@@ -17,6 +17,7 @@ import CoachModal from './components/CoachModal';
 import RulesModal from './components/RulesModal';
 import ModelSettingsModal from './components/ModelSettingsModal';
 import FullOpenReviewModal from './components/FullOpenReviewModal';
+import ReplayCoachBanner from './components/ReplayCoachBanner';
 import HandCards from './components/HandCards';
 import CoachPanel from './components/CoachPanel';
 import OpponentCards from './components/OpponentCards';
@@ -68,6 +69,9 @@ function App() {
   const [rulesOpen, setRulesOpen] = useState(false); // 开始页「查看规则」弹窗
   const [modelsOpen, setModelsOpen] = useState(false); // 「模型设置」弹窗（本地陪练版）
   const [fullOpenReviewOpen, setFullOpenReviewOpen] = useState(false); // 全明手复盘弹窗
+  const [fullOpenReviewData, setFullOpenReviewData] = useState(null);
+  const [fullOpenReviewLoading, setFullOpenReviewLoading] = useState(false);
+  const [fullOpenReviewError, setFullOpenReviewError] = useState('');
   const [memberQuotaToast, setMemberQuotaToast] = useState(false); // 会员达 20 局的软提醒
   const [authModalMode, setAuthModalMode] = useState("login"); // 注册/登录 tab 初始模式
   // ---- AI 教练（复盘）----
@@ -2261,6 +2265,35 @@ function App() {
     return history[replayIndex] || null;
   }, [replayData, replayIndex]);
 
+  // 进入复盘后后台预取全明手参考线；逐手复盘时按 replayIndex 对齐决策。
+  useEffect(() => {
+    if (!isReplayOpen || !replayData) {
+      setFullOpenReviewData(null);
+      setFullOpenReviewLoading(false);
+      setFullOpenReviewError('');
+      return;
+    }
+    const gid = replayData.game_id || gameId;
+    if (!gid) return;
+    let cancelled = false;
+    setFullOpenReviewLoading(true);
+    setFullOpenReviewError('');
+    fetch(`/api/${encodeURIComponent(gid)}/full_open_review?token=${encodeURIComponent(gameTokenRef.current || '')}`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((d) => { if (!cancelled) setFullOpenReviewData(d); })
+      .catch((e) => { if (!cancelled) setFullOpenReviewError(e?.message || '全明手复盘失败'); })
+      .finally(() => { if (!cancelled) setFullOpenReviewLoading(false); });
+    return () => { cancelled = true; };
+  }, [isReplayOpen, replayData?.game_id, gameId]);
+
+  const currentFullOpenDecision = useMemo(() => {
+    if (!fullOpenReviewData?.decisions) return null;
+    return fullOpenReviewData.decisions.find(d => d.event_index === replayIndex) || null;
+  }, [fullOpenReviewData, replayIndex]);
+
   // 复盘：只显示「出牌一方」的手牌，其余玩家不显示，避免信息混乱。
   // 未开始（index<0）时默认显示我方手牌，方便先看初始牌。
   const activeReplayPlayer = useMemo(() => {
@@ -2863,6 +2896,7 @@ function App() {
                 </div>
               )}
               {replayProgressElement}
+              <ReplayCoachBanner decision={currentFullOpenDecision} loading={fullOpenReviewLoading} error={fullOpenReviewError} />
               <div className={`grid gap-2 w-full sm:flex sm:flex-row sm:gap-3 sm:w-auto grid-cols-2`}>
                 <button
                   onClick={toggleReplay}
@@ -3143,6 +3177,9 @@ function App() {
         onClose={() => setFullOpenReviewOpen(false)}
         gameId={replayData?.game_id || gameId}
         token={gameTokenRef.current}
+        review={fullOpenReviewData}
+        reviewLoading={fullOpenReviewLoading}
+        reviewError={fullOpenReviewError}
       />
 
       {/* AI 教练复盘弹窗（放在最末尾，与其它全屏弹窗 z-index 同级最高层） */}
