@@ -744,7 +744,9 @@ class GuandanGame:
             "initial_hands": self.initial_hands,
             "winner_order": self.finished_players,
             "history": self.history,
-            "result": self.final_result
+            "result": self.final_result,
+            "level_rank": int(self.level_rank),
+            "level_state": self.level_state,
         }
         # v2.5：并发结束多局时串行化文件写，避免交错写坏 game_history.json
         with _history_lock:

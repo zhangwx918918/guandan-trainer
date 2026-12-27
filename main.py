@@ -745,6 +745,22 @@ async def get_replay(game_id: str, request: Request):
     _enforce_rate_limit(request, "replay", limit=30, window_seconds=60)
     return _slim_replay(_load_replay_data(game_id))
 
+
+_FULL_OPEN_REVIEW_CACHE: dict = {}
+
+
+@app.get("/api/{game_id}/full_open_review")
+async def get_full_open_review(game_id: str, request: Request):
+    """全明手复盘：Polaris 对每个决策点给参考牌，并与实际出牌对照。"""
+    await _require_game_access(game_id, request.query_params.get("token"))
+    _enforce_rate_limit(request, "full_open_review", limit=3, window_seconds=60)
+    data = _load_replay_data(game_id)
+    key = (game_id, len(data.get("history") or []), data.get("level_rank"))
+    if key not in _FULL_OPEN_REVIEW_CACHE:
+        from backend.full_open_review import build_full_open_review
+        _FULL_OPEN_REVIEW_CACHE[key] = await asyncio.to_thread(build_full_open_review, data)
+    return _FULL_OPEN_REVIEW_CACHE[key]
+
 @app.get("/api/{game_id}/coach")
 async def get_coach_advice(game_id: str, request: Request):
     """复盘 AI 教练：只分析 User 出牌（含 PASS），按 tactics_data 策略点评。"""

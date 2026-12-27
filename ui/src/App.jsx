@@ -16,6 +16,7 @@ import AuthModal from './components/AuthModal';
 import CoachModal from './components/CoachModal';
 import RulesModal from './components/RulesModal';
 import ModelSettingsModal from './components/ModelSettingsModal';
+import FullOpenReviewModal from './components/FullOpenReviewModal';
 import HandCards from './components/HandCards';
 import CoachPanel from './components/CoachPanel';
 import OpponentCards from './components/OpponentCards';
@@ -66,6 +67,7 @@ function App() {
   const [authModalOpen, setAuthModalOpen] = useState(null); // null | "login" | "account"
   const [rulesOpen, setRulesOpen] = useState(false); // 开始页「查看规则」弹窗
   const [modelsOpen, setModelsOpen] = useState(false); // 「模型设置」弹窗（本地陪练版）
+  const [fullOpenReviewOpen, setFullOpenReviewOpen] = useState(false); // 全明手复盘弹窗
   const [memberQuotaToast, setMemberQuotaToast] = useState(false); // 会员达 20 局的软提醒
   const [authModalMode, setAuthModalMode] = useState("login"); // 注册/登录 tab 初始模式
   // ---- AI 教练（复盘）----
@@ -2861,7 +2863,7 @@ function App() {
                 </div>
               )}
               {replayProgressElement}
-              <div className={`grid gap-2 w-full sm:flex sm:flex-row sm:gap-3 sm:w-auto ${aiCoachEnabled ? 'grid-cols-2' : 'grid-cols-3'}`}>
+              <div className={`grid gap-2 w-full sm:flex sm:flex-row sm:gap-3 sm:w-auto grid-cols-2`}>
                 <button
                   onClick={toggleReplay}
                   disabled={replayLoading}
@@ -2880,6 +2882,13 @@ function App() {
                   className="px-4 sm:px-4 py-2 sm:py-1 rounded-lg sm:rounded-full bg-amber-500 hover:bg-amber-400 text-black text-sm sm:text-base font-semibold transition-colors"
                 >
                   🔄 重新加载
+                </button>
+                <button
+                  onClick={() => setFullOpenReviewOpen(true)}
+                  disabled={replayLoading || !replayData}
+                  className="px-4 sm:px-4 py-2 sm:py-1 rounded-lg sm:rounded-full bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white text-sm sm:text-base font-semibold transition-colors"
+                >
+                  🔍 全明手复盘
                 </button>
                 {aiCoachEnabled && (
                   <button
@@ -3129,6 +3138,12 @@ function App() {
       {/* 开始页「查看规则」弹窗 */}
       <RulesModal open={rulesOpen} onClose={() => setRulesOpen(false)} />
       <ModelSettingsModal open={modelsOpen} onClose={() => setModelsOpen(false)} />
+      <FullOpenReviewModal
+        open={fullOpenReviewOpen}
+        onClose={() => setFullOpenReviewOpen(false)}
+        gameId={replayData?.game_id || gameId}
+        token={gameTokenRef.current}
+      />
 
       {/* AI 教练复盘弹窗（放在最末尾，与其它全屏弹窗 z-index 同级最高层） */}
       {aiCoachEnabled && (
