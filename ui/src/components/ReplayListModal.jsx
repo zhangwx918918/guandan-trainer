@@ -16,6 +16,30 @@ export default function ReplayListModal({ open, onClose, onSelect }) {
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [importing, setImporting] = useState(false)
+  const [importError, setImportError] = useState('')
+
+  const onImportFile = async (e) => {
+    const file = e.target.files && e.target.files[0]
+    e.target.value = ''
+    if (!file) return
+    setImporting(true); setImportError('')
+    try {
+      const text = await file.text()
+      const res = await fetch('/api/replays/import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pbn: text }),
+      })
+      const d = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(d.detail || `HTTP ${res.status}`)
+      if (onSelect && d.game_id) onSelect(d.game_id)
+    } catch (err) {
+      setImportError(err?.message || 'PBN 导入失败')
+    } finally {
+      setImporting(false)
+    }
+  }
 
   useEffect(() => {
     if (!open) return
@@ -43,8 +67,15 @@ export default function ReplayListModal({ open, onClose, onSelect }) {
             <h2 className="text-lg font-extrabold text-sky-300">📂 历史复盘</h2>
             <div className="text-[11px] text-slate-400 mt-0.5">已存盘的牌局，点击即可调出逐手复盘</div>
           </div>
-          <button onClick={onClose} className="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm">✕</button>
+          <div className="flex items-center gap-2">
+            <label className={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${importing ? 'bg-slate-700 text-slate-400' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}`}>
+              {importing ? '导入中…' : '⬆ 导入 PBN'}
+              <input type="file" accept=".pbn,.txt,text/plain" className="hidden" onChange={onImportFile} disabled={importing} />
+            </label>
+            <button onClick={onClose} className="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm">✕</button>
+          </div>
         </div>
+        {importError && <div className="px-4 py-2 text-xs text-red-400 border-b border-slate-700">导入失败：{importError}</div>}
 
         {loading && <div className="p-8 text-center text-sm text-slate-400">读取历史牌局中…</div>}
         {error && <div className="p-6 text-center text-sm text-red-400">读取失败：{error}</div>}

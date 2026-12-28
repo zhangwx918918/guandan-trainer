@@ -803,6 +803,41 @@ async def get_saved_replay_pbn(game_id: str, request: Request):
     )
 
 
+@app.post("/api/replays/import")
+async def import_replay(request: Request):
+    """导入掼蛋 PBN 风格文本，保存到 history/ 并返回 game_id。"""
+    _enforce_rate_limit(request, "replay_import", limit=10, window_seconds=60)
+    try:
+        payload = await request.json()
+        pbn = str(payload.get("pbn") or "")
+    except Exception:
+        raise HTTPException(400, "请求格式错误")
+    if not pbn.strip():
+        raise HTTPException(400, "PBN 内容为空")
+    try:
+        from backend.pbn_import import import_pbn
+        from backend.pbn_export import to_pbn
+        data = import_pbn(pbn)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(400, f"PBN 导入失败：{exc}")
+    gid = str(data.get("game_id") or "imported")
+    if any(HISTORY_DIR.glob(f"*_{gid}.json")):
+        gid = f"{gid}-import-{int(time.time())}"
+        data["game_id"] = gid
+    now = time.time()
+    ts = time.strftime("%Y%m%d_%H%M%S", time.localtime(now))
+    HISTORY_DIR.mkdir(parents=True, exist_ok=True)
+    path = HISTORY_DIR / f"{ts}_{gid}.json"
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({**data, "saved_at": now}, f, indent=2, ensure_ascii=False)
+    try:
+        with open(path.with_suffix(".pbn"), "w", encoding="utf-8") as f:
+            f.write(to_pbn({**data, "saved_at": now}))
+    except Exception:
+        pass
+    return {"game_id": gid, "moves": len(data.get("history") or []), "result": data.get("result") or {}}
+
+
 @app.get("/api/replays/{game_id}")
 async def get_saved_replay(game_id: str, request: Request):
     """读取已存盘的牌局（按 game_id），不依赖当前内存中的对局。"""
