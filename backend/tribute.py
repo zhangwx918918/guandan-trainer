@@ -2,10 +2,10 @@
 
 规则版本：固定级牌 2（红桃 2 为逢人配），两副牌 108 张。
 - 单下：头游 + 三游同队；末游向头游进贡最大牌（逢人配除外），头游还一张 <=10（逢人配除外），末游先出。
+- 一四游：头游 + 末游同队；按本规则也由末游（下游）向头游（上游）进贡一张最大牌，头游还一张 <=10，末游先出。
 - 双下：头游 + 二游同队；三游、末游各进贡最大牌；大牌给头游、小牌给二游；两人各还一张 <=10；
   给头游进贡者先出。
 - 抗贡：进贡方合计持有两张大王（双下可合计），本局不进贡，由上一局头游先出。
-- 一四游（头游 + 末游同队）：不触发进贡。
 """
 from __future__ import annotations
 
@@ -97,6 +97,7 @@ def resolve_tribute(
         return _empty_info(None, "")
 
     first, second, third, fourth = order[:4]
+    one_four = False
     if team_of(first) == team_of(second):
         mode = "double"
         givers = [third, fourth]
@@ -106,8 +107,11 @@ def resolve_tribute(
         givers = [fourth]
         receivers = [first]
     else:
-        # 一四游：头游与末游同队，不发生进贡
-        return _empty_info(first, "一四游，不进贡")
+        # 一四游：头游与末游同队；按本规则同样由末游进贡给头游
+        mode = "single"
+        one_four = True
+        givers = [fourth]
+        receivers = [first]
 
     if is_anti_tribute([c for p in givers for c in hands.get(p, [])]):
         return {
@@ -187,6 +191,8 @@ def resolve_tribute(
         parts.append(f"{r['from']}→{r['to']} 还贡 {r['label']}")
     if mode == "double":
         parts.append(f"双下进贡；{first_player} 先出")
+    elif one_four:
+        parts.append(f"一四游：下游向头游进贡；{first_player} 先出")
     else:
         parts.append(f"单下进贡；{first_player} 先出")
 
