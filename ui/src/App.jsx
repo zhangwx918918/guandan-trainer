@@ -185,6 +185,13 @@ function App() {
   const memberLoginEnabledRef = useRef(memberLoginEnabled);
   useEffect(() => { memberLoginEnabledRef.current = memberLoginEnabled; }, [memberLoginEnabled]);
 
+  useEffect(() => {
+    // 用户自己打出第一手牌后收起进贡展示；在此之前一直留在桌上可看。
+    if (tributeVisible && (roundMoves?.User?.length || 0) > 0) {
+      setTributeVisible(false);
+    }
+  }, [roundMoves, tributeVisible]);
+
   // 监听窗口尺寸变化，动态调整参数（高度方向由 HandCards 内按可用高度量测缩放）
   useEffect(() => {
     const handleResize = () => {
