@@ -210,6 +210,7 @@ describe('ResultModal', () => {
     gameOverVoiceTimerRef: { current: null },
     resultShownForGameRef: { current: null },
     setSelected: vi.fn(),
+    startNextGame: vi.fn(),
   }
 
   it('不可见时不渲染', () => {
@@ -224,13 +225,15 @@ describe('ResultModal', () => {
     expect(screen.getByText('-100')).toBeTruthy() // 敌方
   })
 
-  it('「再来一局」点击触发重置回调', () => {
+  it('「继续下一局」点击触发直接开局回调', () => {
     render(<ResultModal {...baseProps} />)
-    const btn = screen.getByText('🎮 再来一局')
+    const btn = screen.getByText('▶ 继续下一局')
     btn.click()
     expect(baseProps.setGameResultVisible).toHaveBeenCalledWith(false)
     expect(baseProps.setMyHand).toHaveBeenCalledWith([])
     expect(baseProps.setSelected).toHaveBeenCalledWith([])
+    expect(baseProps.startNextGame).toHaveBeenCalled()
+    expect(baseProps.setGameId).not.toHaveBeenCalledWith(null)
   })
 
   it('「复盘」点击触发 openReplay', () => {

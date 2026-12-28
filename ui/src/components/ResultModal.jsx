@@ -19,7 +19,8 @@ const ResultModal = ({
   setStatusMsg,
   gameOverVoiceTimerRef,
   resultShownForGameRef,
-  setSelected // Pass this to clear selection
+  setSelected, // Pass this to clear selection
+  startNextGame // 直接开始下一局；不再跳回开始页
 }) => {
   useEffect(() => {
     if (gameResultVisible) {
@@ -49,13 +50,19 @@ const ResultModal = ({
 
         setGameResultVisible(false);
         setGameResult(null);
-        setGameId(null);
         setMyHand([]);
         setSelected([]); // Clear selection
         resetMoveTracking();
-        closeReplay();
         setStatusMsg("准备下一局...");
         resultShownForGameRef.current = null;
+        // 不把 gameId 置空：下一局需要上一局的 id/token 来升级、进贡。
+        // 直接继续下一局；复盘由用户自己点「📹 复盘」。
+        if (typeof startNextGame === "function") {
+          startNextGame();
+        } else {
+          setGameId(null);
+          closeReplay();
+        }
         console.log("[ResultModal] Next Round actions completed");
     } catch (err) {
         console.error("[ResultModal] Error in next round click:", err);
@@ -151,7 +158,7 @@ const ResultModal = ({
             onClick={handleNextRound}
             className="flex-1 py-2.5 sm:py-4 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black font-bold rounded-lg sm:rounded-xl text-sm sm:text-xl shadow-lg transition-all active:scale-95 cursor-pointer"
           >
-            🎮 再来一局
+            ▶ 继续下一局
           </button>
         </div>
       </div>

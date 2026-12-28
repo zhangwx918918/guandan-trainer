@@ -3184,6 +3184,7 @@ function App() {
         gameOverVoiceTimerRef={gameOverVoiceTimerRef}
         resultShownForGameRef={resultShownForGameRef}
         setSelected={setSelected}
+        startNextGame={startGame}
       />
 
       {/* v3 会员注册/登录弹窗（毛玻璃，放在 ResultModal 之后确保 z-index 最高） */}
