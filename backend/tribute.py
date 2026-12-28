@@ -120,7 +120,7 @@ def resolve_tribute(
             "tributes": [],
             "returns": [],
             "first_player": first,
-            "summary": f"抗贡：进贡方持有两张大王，本局不进贡；{first} 先出。",
+            "summary": f"抗贡：进贡方合计持有两张大王，本局不进贡；上游（头游）{first} 先出。",
             "level_rank": level_rank,
         }
 

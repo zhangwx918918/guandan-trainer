@@ -60,6 +60,7 @@ def test_anti_tribute_with_two_big_jokers():
     assert info["anti"] is True
     assert info["tributes"] == []
     assert info["first_player"] == "User"
+    assert "上游（头游）" in info["summary"] and "User 先出" in info["summary"]
 
 
 def test_one_four_inner_tribute_last_to_first():
