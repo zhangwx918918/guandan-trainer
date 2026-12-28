@@ -54,7 +54,6 @@ const ResultModal = ({
         setSelected([]); // Clear selection
         resetMoveTracking();
         closeReplay();
-        setLastCompletedGameId(null);
         setStatusMsg("准备下一局...");
         resultShownForGameRef.current = null;
         console.log("[ResultModal] Next Round actions completed");

@@ -1470,8 +1470,9 @@ function App() {
       }
 
       // 记录上一局 id/token，供下一局触发进贡/还贡；必须在清空 ref 前读取。
-      const prevGameId = validGameIdRef.current || gameId;
-      const prevToken = gameTokenRef.current || sessionStorage.getItem('restoreGameToken') || '';
+      // 结算页“再来一局”会先清空 gameId/validGameIdRef，因此还要回退到 lastCompletedGameId。
+      const prevGameId = validGameIdRef.current || gameId || lastCompletedGameId || sessionStorage.getItem('lastCompletedGameId') || null;
+      const prevToken = gameTokenRef.current || sessionStorage.getItem('lastCompletedToken') || sessionStorage.getItem('restoreGameToken') || '';
 
       // 立即断开旧局的 SSE 连接：startGame 的 await 窗口内 validGameIdRef 仍是旧局 id，
       // 若旧连接仍订阅 wait_for_update，会在这段时间把旧局 finished 状态重放回前端。
@@ -1533,6 +1534,8 @@ function App() {
       resetMoveTracking();
       closeReplay();
       setLastCompletedGameId(null);
+      sessionStorage.removeItem('lastCompletedGameId');
+      sessionStorage.removeItem('lastCompletedToken');
       const startMessages = [];
       if (data.tribute?.summary) startMessages.push(data.tribute.summary);
       if (data.level_state?.summary) startMessages.push(data.level_state.summary);
@@ -1844,6 +1847,12 @@ function App() {
             }
           }
           currentGid && setLastCompletedGameId(prev => (prev ?? currentGid));
+          if (currentGid) {
+            try {
+              sessionStorage.setItem('lastCompletedGameId', currentGid);
+              if (gameTokenRef.current) sessionStorage.setItem('lastCompletedToken', gameTokenRef.current);
+            } catch (_) { /* ignore */ }
+          }
 
           // [Opt] 一局已结束且历史已处理：结算数据已完整取得，停止对局轮询。
           // 若用户仍停留在结算页/复盘，也不再有状态变化需要拉取，避免持续打 /state。
