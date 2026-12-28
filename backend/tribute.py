@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 from .models import Card, Rank, Suit
+from .rules import rank_power
 
 PLAYERS = ["User", "RightBot", "PartnerBot", "LeftBot"]
 LEVEL_RANK = int(Rank.R2)  # 当前版本固定级牌 2
@@ -39,13 +40,14 @@ def card_label(card: Card) -> str:
 
 
 def choose_tribute_card(cards: list[Card], level_rank: int = LEVEL_RANK) -> Card | None:
-    """进贡：除逢人配外最大的一张牌；同点数按原手牌顺序取第一张。"""
+    """进贡：除红桃级牌（逢人配）外最大的一张牌；级牌按 15 点算。"""
     eligible = [c for c in cards if not is_wild(c, level_rank)]
     if not eligible:
         eligible = list(cards)
     if not eligible:
         return None
-    return max(eligible, key=lambda c: (int(c.rank), c.id))
+    lvl = Rank(int(level_rank))
+    return max(eligible, key=lambda c: (rank_power(c.rank, lvl), int(c.rank), c.id))
 
 
 def choose_return_card(
@@ -128,7 +130,8 @@ def resolve_tribute(
     if mode == "double":
         # 大牌给头游，小牌给二游；同点数时头游下家优先给头游。
         priority = next_player(first)
-        entries.sort(key=lambda e: (-int(e["card"].rank), 0 if e["from"] == priority else 1, PLAYERS.index(e["from"])))
+        lvl = Rank(int(level_rank))
+        entries.sort(key=lambda e: (-rank_power(e["card"].rank, lvl), 0 if e["from"] == priority else 1, PLAYERS.index(e["from"])))
         pairs = list(zip(receivers, entries))
     else:
         pairs = [(receivers[0], entries[0])] if entries else []

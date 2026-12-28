@@ -27,6 +27,7 @@ export function TableBoard(props) {
     replayStatusText,
     rightHasMoves,
     statusText,
+    tributeSummary,
     totalScores,
     turnStartTime,
     PLAYER_DISPLAY_NAMES,
@@ -158,6 +159,11 @@ export function TableBoard(props) {
              <>
                <div className="text-xs sm:text-sm tracking-widest mb-1 sm:mb-2 text-gray-400">GAME STATUS</div>
                <div className="text-sm sm:text-lg md:text-xl font-semibold text-yellow-400/90">{statusText}</div>
+               {tributeSummary && (
+                 <div className="mt-1 sm:mt-2 text-[10px] sm:text-xs text-sky-300/90 bg-sky-950/40 border border-sky-700/40 rounded px-2 py-1 max-w-[280px] leading-snug">
+                   {tributeSummary}
+                 </div>
+               )}
              </>
            )}
         </div>

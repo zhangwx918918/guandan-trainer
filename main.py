@@ -281,9 +281,14 @@ def _resolve_cards_from_ids(game: GuandanGame, player: str, card_ids: List[str])
     return [by_id[cid] for cid in card_ids]
 
 
-def _derive_exact_move_from_selection(selected_cards):
+def _derive_exact_move_from_selection(selected_cards, level_rank=None):
     target_set = set(c.id for c in selected_cards)
-    candidate_moves = PatternRecognizer.get_legal_moves(selected_cards)
+    # 必须按当前级牌解析：级牌（如本局打 5）在比较时是 15 点，
+    # 否则用户出级牌会被错误记成普通点数，下家普通 10 就能压。
+    if level_rank is None:
+        from backend.models import Rank
+        level_rank = Rank.R2
+    candidate_moves = PatternRecognizer.get_legal_moves(selected_cards, level_rank)
     
     # [Fix] 优先选择 Rank 更大的匹配项
     # 例如：77QQH2，可以是 (Trip 7 + Pair Q, Rank 7) 或者 (Trip Q + Pair 7, Rank 12)
@@ -985,7 +990,7 @@ async def user_play(req: PlayRequest):
             raise HTTPException(400, "Duplicate card_ids in request")
 
         selected_cards = _resolve_cards_from_ids(game, "User", req.card_ids)
-        requested_move = _derive_exact_move_from_selection(selected_cards)
+        requested_move = _derive_exact_move_from_selection(selected_cards, game.level_rank)
         if not requested_move:
             return {"error": "不是合法的牌型组合"}
 

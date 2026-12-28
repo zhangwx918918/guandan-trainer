@@ -1526,7 +1526,10 @@ function App() {
         ...prev, 
         state: "playing", 
         turn: data.current_turn,
-        bot_cards: { RightBot: 27, PartnerBot: 27, LeftBot: 27 } 
+        bot_cards: { RightBot: 27, PartnerBot: 27, LeftBot: 27 },
+        tribute: data.tribute || null,
+        level_state: data.level_state || prev.level_state,
+        level_rank: data.level_rank ?? prev.level_rank
       }));
       setGameResult(null);
   setGameResultVisible(false);
@@ -2481,6 +2484,7 @@ function App() {
   }, [isReplayOpen, statusMsg, gameState.state, gameState.turn, aiProcessing, activeAiPlayer]);
 
   const statusText = turnStatusMessage || statusMsg;
+  const tributeSummary = !isReplayOpen ? (gameState.tribute?.summary || "") : "";
 
   const fingerPlayer = isReplayOpen
     ? (currentReplayMove?.player || null)
@@ -2690,6 +2694,7 @@ function App() {
     replayStatusText,
     rightHasMoves,
     statusText,
+    tributeSummary,
     fingerPlayer,
     totalScores,
     turnStartTime,
