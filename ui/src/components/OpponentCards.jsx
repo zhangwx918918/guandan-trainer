@@ -44,19 +44,23 @@ function CardBack() {
 // 已标记的牌：翻成正面（绿框实线=绝对，黄框虚线=可能）
 function MarkedCard({ mark, onRemove }) {
   const suit = SUITS.find(s => s.key === mark.suit) || SUITS[0]
+  const absent = mark.certainty === 'absent'
   const sure = mark.certainty === 'sure'
   return (
     <button
       type="button"
       onClick={() => onRemove && onRemove(mark.id)}
-      title={`${mark.label} · ${sure ? '绝对有（确定）' : '可能有（推测）'} — 点此删除`}
-      className={`w-7 h-10 sm:w-8 sm:h-11 rounded-[3px] bg-slate-50 flex flex-col items-center justify-center shrink-0 border-2 shadow-lg transition-transform hover:-translate-y-1 ${
-        sure ? 'border-emerald-400 ring-1 ring-emerald-400/60' : 'border-amber-400 border-dashed ring-1 ring-amber-400/50'
+      title={`${mark.label} · ${absent ? '确定没有' : (sure ? '绝对有（确定）' : '可能有（推测）')} — 点此删除`}
+      className={`relative w-7 h-10 sm:w-8 sm:h-11 rounded-[3px] bg-slate-50 flex flex-col items-center justify-center shrink-0 border-2 shadow-lg transition-transform hover:-translate-y-1 ${
+        absent
+          ? 'border-rose-500 ring-1 ring-rose-500/60 opacity-80'
+          : (sure ? 'border-emerald-400 ring-1 ring-emerald-400/60' : 'border-amber-400 border-dashed ring-1 ring-amber-400/50')
       }`}
       style={{ marginLeft: '-6px' }}
     >
-      <span className={`text-[11px] sm:text-xs font-extrabold leading-none ${suit.red ? 'text-red-600' : 'text-slate-900'}`}>{rankLabel(mark.rank)}</span>
-      <span className={`text-sm sm:text-base leading-none ${suit.red ? 'text-red-600' : 'text-slate-900'}`}>{suit.char}</span>
+      <span className={`text-[11px] sm:text-xs font-extrabold leading-none ${absent ? 'text-slate-400 line-through' : (suit.red ? 'text-red-600' : 'text-slate-900')}`}>{rankLabel(mark.rank)}</span>
+      <span className={`text-sm sm:text-base leading-none ${absent ? 'text-slate-400 line-through' : (suit.red ? 'text-red-600' : 'text-slate-900')}`}>{suit.char}</span>
+      {absent && <span className="absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[9px] leading-none px-1 py-0.5 rounded-full font-black">无</span>}
     </button>
   )
 }
@@ -69,7 +73,8 @@ export default function OpponentCards({ player, playerLabel, count = 0, marks = 
 
   // 显示真实剩余张数（本地陪练版）：每行最多 12 张，重叠扇排，超出换行。
   // 这样牌背张数 == 实际剩余数，玩家可直接数牌记牌；不再封顶 10 张导致「张数不对」。
-  const backCount = Math.max(0, (count || 0) - marks.length)
+  const presentMarks = marks.filter(m => m.certainty !== 'absent')
+  const backCount = Math.max(0, (count || 0) - presentMarks.length)
   const PER_ROW = 12
   const backRows = []
   for (let i = 0; i < backCount; i += PER_ROW) {
@@ -116,7 +121,7 @@ export default function OpponentCards({ player, playerLabel, count = 0, marks = 
           type="button"
           onClick={() => setEditorOpen(v => !v)}
           className="mt-0.5 px-1.5 py-[1px] rounded-md bg-slate-800/90 border border-slate-600 text-[9px] sm:text-[10px] text-slate-300 hover:bg-slate-700 hover:text-emerald-300 font-semibold whitespace-nowrap"
-          title="推算这家手上有什么牌，标记下来"
+          title="推算这家手上有什么/没有什么牌，标记下来"
         >
           {editorOpen ? '✕ 收起' : '✎ 标记手牌'}
         </button>
@@ -127,7 +132,7 @@ export default function OpponentCards({ player, playerLabel, count = 0, marks = 
         <div className="absolute top-[105%] left-1/2 -translate-x-1/2 z-[90] w-[228px] bg-slate-900 border border-emerald-600/60 rounded-xl shadow-2xl p-2 text-slate-200"
           onClick={e => e.stopPropagation()}>
           <div className="text-[11px] font-bold text-emerald-300 mb-1.5 text-center">
-            推算「{playerLabel}」手上有：
+            推算「{playerLabel}」手牌：
           </div>
           <div className="flex flex-wrap gap-1 justify-center mb-1.5">
             {SUITS.map(s => (
@@ -154,10 +159,14 @@ export default function OpponentCards({ player, playerLabel, count = 0, marks = 
               className={`flex-1 py-1 rounded text-[10px] font-bold border ${certainty === 'maybe' ? 'bg-amber-600 border-amber-400 text-white' : 'bg-slate-800 border-slate-600 text-slate-400'}`}>
               可能有（黄虚线）
             </button>
+            <button onClick={() => setCertainty('absent')}
+              className={`flex-1 py-1 rounded text-[10px] font-bold border ${certainty === 'absent' ? 'bg-rose-700 border-rose-400 text-white' : 'bg-slate-800 border-slate-600 text-slate-400'}`}>
+              没有（红框）
+            </button>
           </div>
           <button onClick={submit}
             className="w-full py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">
-            标记这张牌
+            {certainty === 'absent' ? '标记没有这张牌' : '标记这张牌'}
           </button>
         </div>
       )}

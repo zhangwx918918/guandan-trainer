@@ -136,6 +136,17 @@ describe('OpponentCards', () => {
     expect(screen.getByText('3')).toBeTruthy()
   })
 
+  it('标记「没有」不占用牌背张数，仍显示红色无标记', () => {
+    const marks = [
+      { id: 'm1', suit: 'H', rank: 3, label: '红桃3', certainty: 'sure' },
+      { id: 'm2', suit: 'S', rank: 15, label: '黑桃2', certainty: 'absent' },
+    ]
+    const { container } = render(<OpponentCards player="RightBot" count={20} marks={marks} />)
+    // 有 1 张确定有从牌背扣除（19 张），没有标记不占牌背位置
+    expect(container.querySelectorAll('.opp-card-back').length).toBe(19)
+    expect(screen.getByText('无')).toBeTruthy()
+  })
+
   it('已完牌时提示「已完牌」', () => {
     render(<OpponentCards player="PartnerBot" count={0} marks={[]} />)
     expect(screen.getByText('已完牌')).toBeTruthy()

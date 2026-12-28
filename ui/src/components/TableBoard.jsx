@@ -96,7 +96,7 @@ export function TableBoard(props) {
             )}
             {/* 剩余牌数标签 - 移到头像正上方（高级全盲模式隐藏） */}
             {!hideCounts && (
-            <div className={`absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] sm:text-sm px-2 py-0.5 rounded-full border font-bold shadow-lg whitespace-nowrap z-40 ${
+            <div className={`absolute top-full mt-1 left-1/2 -translate-x-1/2 text-[10px] sm:text-sm px-2 py-0.5 rounded-full border font-bold shadow-lg whitespace-nowrap z-40 ${
               displayBotCounts.LeftBot <= 6 
                 ? 'text-red-200 bg-red-900/80 border-red-400/50 animate-pulse' 
                 : 'text-blue-200 bg-blue-900/80 border-blue-400/50'
@@ -227,7 +227,7 @@ export function TableBoard(props) {
             )}
             {/* 剩余牌数标签 - 移到头像正上方（高级全盲模式隐藏） */}
             {!hideCounts && (
-            <div className={`absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] sm:text-sm px-2 py-0.5 rounded-full border font-bold shadow-lg whitespace-nowrap z-40 ${
+            <div className={`absolute top-full mt-1 left-1/2 -translate-x-1/2 text-[10px] sm:text-sm px-2 py-0.5 rounded-full border font-bold shadow-lg whitespace-nowrap z-40 ${
               displayBotCounts.RightBot <= 6 
                 ? 'text-red-200 bg-red-900/80 border-red-400/50 animate-pulse' 
                 : 'text-blue-200 bg-blue-900/80 border-blue-400/50'
