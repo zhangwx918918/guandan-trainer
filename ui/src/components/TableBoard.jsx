@@ -31,6 +31,7 @@ export function TableBoard(props) {
     tributeSummary,
     tributeInfo,
     showTribute,
+    onDismissTribute,
     totalScores,
     turnStartTime,
     PLAYER_DISPLAY_NAMES,
@@ -175,8 +176,15 @@ export function TableBoard(props) {
         {showTribute && tributeInfo && (
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[80] pointer-events-none w-[92%] max-w-[620px]">
             <div className="bg-slate-950/95 border-2 border-amber-400 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-5 sm:py-3 shadow-[0_0_30px_rgba(251,191,36,0.35)]">
-              <div className="text-center text-xs sm:text-sm font-bold text-amber-300 mb-1 sm:mb-2">
-                进贡 / 还贡展示
+              <div className="flex items-center justify-center gap-2 mb-1 sm:mb-2">
+                <div className="text-xs sm:text-sm font-bold text-amber-300">进贡 / 还贡展示</div>
+                <button
+                  type="button"
+                  onClick={onDismissTribute}
+                  className="pointer-events-auto px-2 py-0.5 rounded-md bg-slate-700 hover:bg-slate-600 text-[10px] sm:text-xs text-slate-200"
+                >
+                  知道了
+                </button>
               </div>
               <div className="flex flex-wrap justify-center items-end gap-2 sm:gap-4">
                 {(tributeInfo.tributes || []).map((t, i) => (
