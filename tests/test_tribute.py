@@ -62,11 +62,11 @@ def test_anti_tribute_with_two_big_jokers():
     assert info["first_player"] == "User"
 
 
-def test_one_four_still_tributes_last_to_first():
+def test_one_four_inner_tribute_last_to_first():
     hands = _hand_single()
     prev = {"rank_order": ["User", "RightBot", "LeftBot", "PartnerBot"]}
     info = resolve_tribute(hands, prev)
-    # 头游 User + 末游 PartnerBot 同队（一四游）：按新规则仍由末游 PartnerBot 向头游 User 进贡
+    # 头游 User + 末游 PartnerBot 同队（一四游）：内贡，由末游 PartnerBot 向头游 User 进贡
     assert info["mode"] == "single"
     assert info["tributes"][0]["from"] == "PartnerBot"
     assert info["tributes"][0]["to"] == "User"
