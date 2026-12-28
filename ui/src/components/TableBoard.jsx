@@ -4,6 +4,7 @@ import React from 'react'
 import PlayedCardBubble, { describeCards } from './PlayedCardBubble'
 import ReplayHandStrip from './ReplayHandStrip'
 import OpponentCards from './OpponentCards'
+import Card from './Card'
 
 export function TableBoard(props) {
   const {
@@ -28,6 +29,8 @@ export function TableBoard(props) {
     rightHasMoves,
     statusText,
     tributeSummary,
+    tributeInfo,
+    showTribute,
     totalScores,
     turnStartTime,
     PLAYER_DISPLAY_NAMES,
@@ -167,6 +170,42 @@ export function TableBoard(props) {
              </>
            )}
         </div>
+
+        {/* --- 进贡/还贡：把牌放到桌面中央，所有人可见 --- */}
+        {showTribute && tributeInfo && (
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[80] pointer-events-none w-[92%] max-w-[620px]">
+            <div className="bg-slate-950/95 border-2 border-amber-400 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-5 sm:py-3 shadow-[0_0_30px_rgba(251,191,36,0.35)]">
+              <div className="text-center text-xs sm:text-sm font-bold text-amber-300 mb-1 sm:mb-2">
+                进贡 / 还贡展示
+              </div>
+              <div className="flex flex-wrap justify-center items-end gap-2 sm:gap-4">
+                {(tributeInfo.tributes || []).map((t, i) => (
+                  <div key={`tr-${i}`} className="flex flex-col items-center gap-0.5">
+                    <div className="text-[10px] sm:text-xs text-slate-300 whitespace-nowrap">
+                      {PLAYER_DISPLAY_NAMES?.[t.from] || t.from} → {PLAYER_DISPLAY_NAMES?.[t.to] || t.to}
+                    </div>
+                    <Card id={t.card} scale={0.5} />
+                    <div className="text-[10px] sm:text-xs text-amber-200 whitespace-nowrap">进贡 {t.label}</div>
+                  </div>
+                ))}
+                {(tributeInfo.returns || []).map((r, i) => (
+                  <div key={`rt-${i}`} className="flex flex-col items-center gap-0.5">
+                    <div className="text-[10px] sm:text-xs text-slate-300 whitespace-nowrap">
+                      {PLAYER_DISPLAY_NAMES?.[r.from] || r.from} → {PLAYER_DISPLAY_NAMES?.[r.to] || r.to}
+                    </div>
+                    <Card id={r.card} scale={0.5} />
+                    <div className="text-[10px] sm:text-xs text-sky-200 whitespace-nowrap">还贡 {r.label}</div>
+                  </div>
+                ))}
+              </div>
+              {tributeInfo.summary && (
+                <div className="mt-1 sm:mt-2 text-[10px] sm:text-xs text-slate-300 text-center leading-snug">
+                  {tributeInfo.summary}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* --- 右家 (Right) --- */}
         {/* 同左家：transform 祖先处设置 z-index，避免出牌位 z 被 transform 困住 */}

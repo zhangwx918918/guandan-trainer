@@ -74,6 +74,8 @@ function App() {
   const [fullOpenReviewLoading, setFullOpenReviewLoading] = useState(false);
   const [fullOpenReviewError, setFullOpenReviewError] = useState('');
   const [replayListOpen, setReplayListOpen] = useState(false);
+  const [tributeVisible, setTributeVisible] = useState(false); // 开局进贡/还贡卡片展示
+  const tributeTimerRef = useRef(null);
   const [memberQuotaToast, setMemberQuotaToast] = useState(false); // 会员达 20 局的软提醒
   const [authModalMode, setAuthModalMode] = useState("login"); // 注册/登录 tab 初始模式
   // ---- AI 教练（复盘）----
@@ -1531,6 +1533,17 @@ function App() {
         level_state: data.level_state || prev.level_state,
         level_rank: data.level_rank ?? prev.level_rank
       }));
+      // 开局进贡/还贡：把实际牌放到桌面中央展示 9 秒，所有人可见。
+      if (tributeTimerRef.current) {
+        clearTimeout(tributeTimerRef.current);
+        tributeTimerRef.current = null;
+      }
+      if (data.tribute && (data.tribute.summary || (data.tribute.tributes || []).length || (data.tribute.returns || []).length)) {
+        setTributeVisible(true);
+        tributeTimerRef.current = setTimeout(() => setTributeVisible(false), 9000);
+      } else {
+        setTributeVisible(false);
+      }
       setGameResult(null);
   setGameResultVisible(false);
   resultShownForGameRef.current = null;
@@ -2695,6 +2708,8 @@ function App() {
     rightHasMoves,
     statusText,
     tributeSummary,
+    tributeInfo: gameState.tribute || null,
+    showTribute: tributeVisible,
     fingerPlayer,
     totalScores,
     turnStartTime,
