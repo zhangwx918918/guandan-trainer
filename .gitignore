@@ -15,6 +15,7 @@ ui/dist/
 # Runtime data
 history/
 game_history.json
+game_history.pbn
 coach_advice.json
 errorPlay/
 *.log

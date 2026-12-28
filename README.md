@@ -13,7 +13,7 @@
 - **自对弈进化闭环**：`benchmarks/selfplay_evolve.py` 读取 `backend/local_policy_params.json`，生成战术/搜索参数变异，候选与当前冠军对弈，独立种子验证通过才写回；失败自动保留原参数。参数最终由 `backend/local_strategy_v3.py` 应用到 `strong` 档。
 - **教学面板**：右侧实时教学区，支持独立收起/展开、独立缩放，拖动中间分隔条调整宽度；默认在 ≥600px 宽度展开，记牌推算把“红配”和“级牌 X”分开统计，并实时显示三家剩牌、牌力评分、教练推荐与教学日志。
 - **实时教练**：轮到 User 时优先用 Polaris max（本地、带 `level_rank`）算推荐牌，再用模板生成简短理由；Polaris 不可用时回退 COACH 大模型，再回退启发式。COACH 模型仍用于赛后复盘。
-- **历史复盘**：每局结束写入 `history/{ts}_{game_id}.json`（含 `initial_hands`、`history`、`level_rank`、`level_state`、`result`）；开始页/复盘栏「📂 历史复盘」调用 `/api/replays` 列出已存盘牌局，点击即可用 `/api/replays/{game_id}` 调出逐手复盘。
+- **历史复盘**：每局结束写入 `history/{ts}_{game_id}.json`（含 `initial_hands`、`history`、`level_rank`、`level_state`、`result`）和同名的 PBN 风格 `.pbn` 文件；开始页/复盘栏「📂 历史复盘」调用 `/api/replays` 列出已存盘牌局，点击即可用 `/api/replays/{game_id}` 调出逐手复盘，或点「⬇ PBN」下载。
 - **角色个性（可配置档案）**：`backend/personality_profiles.json` 配置主风格与能力维度（control 控场 / calculation 计算 / big_picture 大局观 / cooperation 配合）。右家“冲 + 控场”，左家“稳 + 计算”，对家“配合 + 大局观”；只修正合法出牌，不产生非法动作。
 - **角色等级（跨引擎路由）**：模型设置里脚本机器人可选「初级 / 中级 / 高级」；初级 = CodexBot strong，中级 = Guandan Master v4 strong（默认），高级 = Polaris max。每个角色可分别选择并持久化；`level_rank` 会传入高级/中级引擎。
 - **对家/左右家牌背**：三家的真实剩余张数用牌背显示，可点牌背标记“确定/可能有”的牌，方便记牌；对家牌背在窄窗口下仍保持在可视区。

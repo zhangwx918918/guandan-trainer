@@ -2937,6 +2937,15 @@ function App() {
                 >
                   📂 历史复盘
                 </button>
+                {replayData?.game_id && (
+                  <a
+                    href={`/api/replays/${encodeURIComponent(replayData.game_id)}/pbn`}
+                    className="px-4 sm:px-4 py-2 sm:py-1 rounded-lg sm:rounded-full bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm sm:text-base font-semibold transition-colors"
+                    download
+                  >
+                    ⬇ PBN
+                  </a>
+                )}
                 {aiCoachEnabled && (
                   <button
                     onClick={_openCoach}

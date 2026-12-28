@@ -77,6 +77,13 @@ export default function ReplayListModal({ open, onClose, onSelect }) {
                 >
                   复盘
                 </button>
+                <a
+                  href={`/api/replays/${encodeURIComponent(it.game_id)}/pbn`}
+                  className="px-3 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-bold"
+                  download
+                >
+                  ⬇ PBN
+                </a>
               </div>
             ))}
           </div>

@@ -53,6 +53,9 @@ def _cleanup_history_dir() -> None:
                 if too_old or over_cap:
                     try:
                         p.unlink()
+                        pbn = p.with_suffix(".pbn")
+                        if pbn.exists():
+                            pbn.unlink()
                         removed += 1
                     except OSError:
                         pass
@@ -764,6 +767,16 @@ class GuandanGame:
                 replay_file = HISTORY_DIR / f"{ts}_{self.game_id}.json"
                 with open(replay_file, "w", encoding="utf-8") as f:
                     json.dump(data, f, indent=2, ensure_ascii=False)
+                # PBN 风格文本存盘（含初始手牌、逐手出牌、结果、级牌）
+                try:
+                    from backend.pbn_export import to_pbn
+                    pbn_text = to_pbn({**data, "saved_at": time.time()})
+                    with open(replay_file.with_suffix(".pbn"), "w", encoding="utf-8") as f:
+                        f.write(pbn_text)
+                    with open(LATEST_REPLAY_FILE.with_suffix(".pbn"), "w", encoding="utf-8") as f:
+                        f.write(pbn_text)
+                except Exception as e:
+                    log.warning(f"[Replay] PBN 导出失败: {e}")
                 log.info(f"[Replay] 复盘数据已保存至 {replay_file}")
 
                 # 3.5 写完后按数量/年龄上限清理旧复盘文件

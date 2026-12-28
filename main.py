@@ -1,7 +1,7 @@
 # main.py
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse, Response
 from pydantic import BaseModel
 from typing import List, Optional
 import json
@@ -787,6 +787,20 @@ async def list_replays(request: Request):
         found[gid] = _replay_list_meta(path, data)
     replays = sorted(found.values(), key=lambda x: x["saved_at"], reverse=True)
     return {"replays": replays[:50], "total": len(replays)}
+
+
+@app.get("/api/replays/{game_id}/pbn")
+async def get_saved_replay_pbn(game_id: str, request: Request):
+    """下载已存盘牌局的 PBN 风格文本文件。"""
+    _enforce_rate_limit(request, "saved_replay", limit=30, window_seconds=60)
+    data = _load_replay_data(game_id)
+    from backend.pbn_export import to_pbn
+    text = to_pbn(data)
+    return Response(
+        content=text,
+        media_type="text/plain; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{game_id}.pbn"'},
+    )
 
 
 @app.get("/api/replays/{game_id}")
