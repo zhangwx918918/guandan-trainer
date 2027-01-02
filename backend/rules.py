@@ -281,6 +281,28 @@ class PatternRecognizer:
                     CardType.CONSECUTIVE_TRIPLETS, start+1, final_cards, f"钢板 {start}-{start+1}"
                 ))
 
+        # 2 作为最小牌时，允许 222333 钢板（级牌为 2 时 2 是级牌，不算普通最小牌）
+        if level_rank not in (Rank.R2, Rank.R3):
+            target_ranks = [Rank.R2, Rank.R3]
+            needed_wilds = 0
+            combo_natural = []
+            for tr in target_ranks:
+                count = len(rank_map[tr])
+                if count >= 3:
+                    combo_natural.extend(rank_map[tr][:3])
+                else:
+                    combo_natural.extend(rank_map[tr])
+                    needed_wilds += (3 - count)
+            if needed_wilds <= wild_count:
+                used_wilds = wild_cards[:needed_wilds]
+                final_cards = combo_natural + used_wilds
+                moves.append(PatternRecognizer._make_move(
+                    CardType.CONSECUTIVE_TRIPLETS,
+                    rank_power(Rank.R3, level_rank),
+                    final_cards,
+                    "钢板 2-3"
+                ))
+
         # --- C4. 识别三张 (不带牌) ---
         for r in unique_ranks:
             if r >= Rank.R_SMALL: continue

@@ -345,6 +345,10 @@ body {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+/* 框选拖动期间禁用 hover 位移，避免卡片位置抖动导致框选几何变化 */
+.hand-desktop-row.box-selecting [data-key] {
+  transform: none !important;
+}
 .hand-scroll-wrap::-webkit-scrollbar {
   display: none;
 }

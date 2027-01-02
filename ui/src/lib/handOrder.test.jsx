@@ -1,6 +1,6 @@
 // handOrder.js 纯函数单测
 import { describe, it, expect } from 'vitest'
-import { reconcileHandOrder, moveCardsToEdge, cardsWithKeys, computeRowSplit, rowSlotToFlatIndex } from './handOrder'
+import { reconcileHandOrder, moveCardsToEdge, cardsWithKeys, computeRowSplit, rowSlotToFlatIndex, sortHandByRankDesc, sortHandPreservingEdges } from './handOrder'
 
 describe('reconcileHandOrder', () => {
   it('无用户排列时返回服务器顺序', () => {
@@ -59,6 +59,25 @@ describe('moveCardsToEdge（理牌）', () => {
 
   it('空选择不改变顺序', () => {
     expect(moveCardsToEdge(hand, hand, [], 'left')).toEqual(hand)
+  })
+})
+
+describe('sortHandByRankDesc（自动理牌）', () => {
+  it('自动理牌保留已理到左/右的牌组', () => {
+    const hand = ['C3-0', 'D15-0', 'J21-0', 'S14-0', 'C8-0', 'H8-0', 'D4-0']
+    const left = ['C3-0']
+    const right = ['D4-0']
+    const out = sortHandPreservingEdges(hand, hand, left, right)
+    expect(out[0]).toBe('C3-0')
+    expect(out[out.length - 1]).toBe('D4-0')
+    expect(out.slice(1, -1)).toEqual(['J21-0', 'S14-0', 'H8-0', 'C8-0', 'D15-0'])
+  })
+
+  it('按 大王 小王 A K ... 2 排列，同点数集中', () => {
+    const hand = ['D15-0', 'C8-0', 'J21-0', 'S14-0', 'H8-0', 'D3-1', 'J20-1', 'C3-0']
+    expect(sortHandByRankDesc(hand)).toEqual([
+      'J21-0', 'J20-1', 'S14-0', 'H8-0', 'C8-0', 'D3-1', 'C3-0', 'D15-0',
+    ])
   })
 })
 

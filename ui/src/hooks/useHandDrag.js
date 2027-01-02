@@ -25,6 +25,7 @@ export function useHandDrag({
   onReorder,          // (from, to) 扁平索引
   onToggleCard,       // (id)
   onDragStateChange,  // (bool) 可选
+  requireAlt = false, // 桌面端：普通拖动让给框选，按住 Alt 才拖拽排序
 }) {
   const [dragState, setDragState] = useState(null) // { key, dx, dy }
   const [dropIndex, setDropIndex] = useState(null)
@@ -35,8 +36,8 @@ export function useHandDrag({
   // dropIndex 在 window 监听器里更新，up 时需读最新值 → 用 ref 镜像
   const dropIndexRef = useRef(null)
 
-  const latest = useRef({ layout, cards, selected, canDrag, suppressTapToggle, onReorder, onToggleCard, onDragStateChange })
-  latest.current = { layout, cards, selected, canDrag, suppressTapToggle, onReorder, onToggleCard, onDragStateChange }
+  const latest = useRef({ layout, cards, selected, canDrag, suppressTapToggle, onReorder, onToggleCard, onDragStateChange, requireAlt })
+  latest.current = { layout, cards, selected, canDrag, suppressTapToggle, onReorder, onToggleCard, onDragStateChange, requireAlt }
 
   const removeWindowListeners = useCallback(() => {
     const wl = windowListenersRef.current
@@ -178,6 +179,10 @@ export function useHandDrag({
 
   const onPointerDown = useCallback((e) => {
     if (!latest.current.canDrag) return
+    const req = typeof latest.current.requireAlt === 'function'
+      ? latest.current.requireAlt(e)
+      : latest.current.requireAlt
+    if (req && !e.altKey) return
     const items = cardsWithKeys(latest.current.cards)
     if (items.length < 1) return
     const hit = hitTest(e.clientX, e.clientY)

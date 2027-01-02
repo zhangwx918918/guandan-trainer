@@ -18,6 +18,41 @@ export function reconcileHandOrder(userOrder, serverHand) {
   return [...kept, ...added];
 }
 
+// 自动理牌：按牌面从大到小排列（大王、小王、A、K ... 2），同点数集中。
+const DESC_ORDER = {
+  21: 0, 20: 1, 14: 2, 13: 3, 12: 4, 11: 5, 10: 6,
+  9: 7, 8: 8, 7: 9, 6: 10, 5: 11, 4: 12, 3: 13, 15: 14,
+}
+const SUIT_ORDER = { H: 0, D: 1, S: 2, C: 3, J: 4 }
+
+export function sortHandByRankDesc(hand) {
+  if (!Array.isArray(hand)) return []
+  const rankOf = (id) => {
+    const raw = String(id || '').split('-')[0]
+    return parseInt(raw.slice(1), 10) || 0
+  }
+  const suitOf = (id) => String(id || '')[0]
+  return [...hand].sort((a, b) => {
+    const ra = rankOf(a), rb = rankOf(b)
+    const oa = DESC_ORDER[ra] ?? 99, ob = DESC_ORDER[rb] ?? 99
+    if (oa !== ob) return oa - ob
+    const sa = SUIT_ORDER[suitOf(a)] ?? 9, sb = SUIT_ORDER[suitOf(b)] ?? 9
+    if (sa !== sb) return sa - sb
+    return String(a).localeCompare(String(b))
+  })
+}
+
+// 自动理牌：保留已经理到最左/最右的牌组，只把中间未整理的牌按点数重排。
+export function sortHandPreservingEdges(order, serverHand, leftIds = [], rightIds = []) {
+  const current = reconcileHandOrder(order, serverHand);
+  const leftSet = new Set((leftIds || []).filter(id => current.includes(id)));
+  const rightSet = new Set((rightIds || []).filter(id => current.includes(id) && !leftSet.has(id)));
+  const left = current.filter(id => leftSet.has(id));
+  const right = current.filter(id => rightSet.has(id));
+  const middle = sortHandByRankDesc(current.filter(id => !leftSet.has(id) && !rightSet.has(id)));
+  return [...left, ...middle, ...right];
+}
+
 // 把选中的牌作为一个整体移到最左边或最右边（理牌：同花顺/炸弹放边上）。
 // 保留选中牌在原顺序里的相对顺序，其余牌保持相对顺序。
 export function moveCardsToEdge(order, serverHand, cardIds, edge = 'left') {

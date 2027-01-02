@@ -19,6 +19,7 @@ import ModelSettingsModal from './components/ModelSettingsModal';
 import FullOpenReviewModal from './components/FullOpenReviewModal';
 import ReplayCoachBanner from './components/ReplayCoachBanner';
 import ReplayListModal from './components/ReplayListModal';
+import ReturnTributeModal from './components/ReturnTributeModal';
 import HandCards from './components/HandCards';
 import CoachPanel from './components/CoachPanel';
 import OpponentCards from './components/OpponentCards';
@@ -28,9 +29,10 @@ import { ScorePanel } from './components/ScorePanel';
 import { PLAYER_DISPLAY_NAMES, PLAYER_TEXT_LABELS } from './lib/playerNames';
 import { SOUND_BASE, PLAY_SFX, BOMB_SFX, WIN_SFX, GAME_OVER_SFX, ERROR_SFX, ERROR_VOICE_BASE, SHOW_RESULT_AFTER_FLUSH_MS, MIN_RESULT_AFTER_LAST_RENDER_MS, FINISH_SETTLE_MS, createEmptyRoundMoves, PLAYER_LABELS, DEFAULT_TOTAL_SCORES, ANON_ID_KEY, LOCAL_SCORE_KEY, getAnonId, loadLocalScores, saveLocalScores, mergeScores, replaySkipTarget, buildCircleDisplay, applyReplayScrub } from './lib/gameInit';
 import { MEMBER_LIMIT } from './lib/quota';
-import { reconcileHandOrder, moveCardsToEdge } from './lib/handOrder';
+import { reconcileHandOrder, moveCardsToEdge, sortHandByRankDesc, sortHandPreservingEdges } from './lib/handOrder';
 import { resolveVoicePlan } from './lib/voiceAnnouncements';
 import { fetchFeatureFlags } from './lib/config';
+import { buildTributeAutoMarks, removePlayedMarks } from './lib/tributeMarks';
 
 const API_BASE = "";
 // [本地陪练版 2026-12-09] 出牌/过牌都停 2 秒，留出看清牌面的时间。
@@ -75,6 +77,11 @@ function App() {
   const [fullOpenReviewError, setFullOpenReviewError] = useState('');
   const [replayListOpen, setReplayListOpen] = useState(false);
   const [tributeVisible, setTributeVisible] = useState(false); // 开局进贡/还贡卡片展示
+  const [activeSave, setActiveSave] = useState(null); // 开始页：可继续的存盘
+  const [resumeLoading, setResumeLoading] = useState(false);
+  const [handEdges, setHandEdges] = useState({ left: [], right: [] }); // 手动理到最左/最右的牌组
+  const [returnTributeLoading, setReturnTributeLoading] = useState(false);
+  const [returnTributeError, setReturnTributeError] = useState('');
   const [memberQuotaToast, setMemberQuotaToast] = useState(false); // 会员达 20 局的软提醒
   const [authModalMode, setAuthModalMode] = useState("login"); // 注册/登录 tab 初始模式
   // ---- AI 教练（复盘）----
@@ -155,13 +162,20 @@ function App() {
   // 纯学员自己的推算记录，不进引擎、不影响出牌。
   const MARK_KEY_PREFIX = 'guandan_marks_';
   const [opponentMarks, setOpponentMarks] = useState({});
+  const opponentMarksRef = useRef({});
   useEffect(() => {
-    if (!gameId) { setOpponentMarks({}); return; }
+    opponentMarksRef.current = opponentMarks;
+  }, [opponentMarks]);
+  useEffect(() => {
+    if (!gameId) { setOpponentMarks({}); opponentMarksRef.current = {}; return; }
     try {
-      setOpponentMarks(JSON.parse(localStorage.getItem(MARK_KEY_PREFIX + gameId) || '{}') || {});
-    } catch { setOpponentMarks({}); }
+      const parsed = JSON.parse(localStorage.getItem(MARK_KEY_PREFIX + gameId) || '{}') || {};
+      setOpponentMarks(parsed);
+      opponentMarksRef.current = parsed;
+    } catch { setOpponentMarks({}); opponentMarksRef.current = {}; }
   }, [gameId]);
   const saveOpponentMarks = useCallback((next) => {
+    opponentMarksRef.current = next;
     setOpponentMarks(next);
     if (gameId) {
       try { localStorage.setItem(MARK_KEY_PREFIX + gameId, JSON.stringify(next)); } catch { /* ignore */ }
@@ -174,6 +188,17 @@ function App() {
   const removeOpponentMark = useCallback((player, id) => {
     saveOpponentMarks({ ...opponentMarks, [player]: (opponentMarks[player] || []).filter(m => m.id !== id) });
   }, [opponentMarks, saveOpponentMarks]);
+  const applyTributeAutoMarks = useCallback((tribute, gid) => {
+    if (!tribute || !gid) return;
+    let existing = {};
+    try { existing = JSON.parse(localStorage.getItem(MARK_KEY_PREFIX + gid) || '{}') || {}; } catch { existing = {}; }
+    const { marks, added } = buildTributeAutoMarks(tribute, gid, existing);
+    if (added > 0) {
+      opponentMarksRef.current = marks;
+      setOpponentMarks(marks);
+      try { localStorage.setItem(MARK_KEY_PREFIX + gid, JSON.stringify(marks)); } catch { /* ignore */ }
+    }
+  }, []);
   // ---- 功能开关（拉取自 /api/config，默认全关；拉取失败按关闭降级）----
   const [featureFlags, setFeatureFlags] = useState({ member_login_enabled: false, ai_coach_enabled: false });
   const memberLoginEnabled = featureFlags.member_login_enabled === true;
@@ -184,6 +209,16 @@ function App() {
   // memberLoginEnabled 同理走 ref：fetchGameState 的长回调里读最新开关值
   const memberLoginEnabledRef = useRef(memberLoginEnabled);
   useEffect(() => { memberLoginEnabledRef.current = memberLoginEnabled; }, [memberLoginEnabled]);
+
+  useEffect(() => {
+    if (gameId) return;
+    let cancelled = false;
+    fetch('/api/active')
+      .then(r => r.json())
+      .then(d => { if (!cancelled) setActiveSave(d && d.available ? d : null); })
+      .catch(() => { if (!cancelled) setActiveSave(null); });
+    return () => { cancelled = true; };
+  }, [gameId]);
 
   useEffect(() => {
     // 用户自己打出第一手牌后收起进贡展示；在此之前一直留在桌上可看。
@@ -300,7 +335,8 @@ function App() {
               validGameIdRef.current = restoredId;
               gameTokenRef.current = restoredToken;
               setMyHand(data.my_hand || []);
-              setHandOrder(data.my_hand || []);
+              setHandOrder(sortHandByRankDesc(data.my_hand || []));
+              setHandEdges({ left: [], right: [] });
 
               // 恢复最近3轮的出牌显示（从 history_len 往前取）
               const historyLen = data.history_len || 0;
@@ -356,6 +392,11 @@ function App() {
       setAiStuck(false);
       return;
     }
+    if ((gameState.tribute?.pending_returns || []).some(p => p.from === 'User')) {
+      // 等待玩家还贡不是 AI 卡死
+      setAiStuck(false);
+      return;
+    }
     let timer = null;
     // 新评估起点：每次 effect 重跑（换局/换回合）都重置卡死计时
     lastStuckSeqRef.current = null;
@@ -382,7 +423,7 @@ function App() {
       setAiStuck(false);
     }
     return () => { if (timer) clearInterval(timer); };
-  }, [gameState.turn, gameState.state, isActionPending, gameId]);
+  }, [gameState.turn, gameState.state, isActionPending, gameId, gameState.tribute]);
 
   const handleAiAvatarClick = useCallback(async (clickedPlayer) => {
     // 只有轮到该玩家 且 思考时间超过 3 秒才生效
@@ -858,6 +899,15 @@ function App() {
   // v3.2：拖拽组排 —— 从 from 移到 to（扁平索引），to 为插入位置
   const handleReorder = useCallback((from, to) => {
     if (isReplayOpen) return;
+    const movedId = handOrder[from];
+    if (movedId) {
+      setHandEdges(prev => {
+        const strip = (groups) => groups
+          .map(g => g.filter(id => id !== movedId))
+          .filter(g => g.length > 0);
+        return { left: strip(prev.left), right: strip(prev.right) };
+      });
+    }
     setHandOrder(prev => {
       if (!Array.isArray(prev) || from < 0 || from >= prev.length || to < 0 || to > prev.length) return prev;
       if (to === from || to === from + 1) return prev; // 无操作
@@ -866,12 +916,22 @@ function App() {
       next.splice(to, 0, moved);
       return next;
     });
-  }, [isReplayOpen]);
+  }, [isReplayOpen, handOrder]);
 
   // 理牌：把当前选中的牌作为一个整体移到手牌最左边/最右边。
   const moveSelectedToEdge = useCallback((edge) => {
     if (isReplayOpen || selected.length === 0) return;
-    setHandOrder(prev => moveCardsToEdge(prev, myHand, selected, edge));
+    const picked = [...selected];
+    setHandOrder(prev => moveCardsToEdge(prev, myHand, picked, edge));
+    setHandEdges(prev => {
+      const strip = (groups) => groups
+        .map(g => g.filter(id => !picked.includes(id)))
+        .filter(g => g.length > 0);
+      const left = strip(prev.left);
+      const right = strip(prev.right);
+      if (edge === 'left') return { left: [[...picked], ...left], right };
+      return { left, right: [...right, [...picked]] };
+    });
   }, [isReplayOpen, selected, myHand]);
 
   const clearAiTimer = useCallback(() => {
@@ -904,6 +964,19 @@ function App() {
       ts: Date.now()
     };
 
+    // 对手打出牌后，自动取消该家对应牌的标记（如标记的大王打出了）。
+    if (player && player !== 'User' && move.cards.length > 0) {
+      const gid = validGameIdRef.current || gameId;
+      const { marks, removed } = removePlayedMarks(opponentMarksRef.current || {}, player, move.cards);
+      if (removed > 0) {
+        opponentMarksRef.current = marks;
+        setOpponentMarks(marks);
+        if (gid) {
+          try { localStorage.setItem(MARK_KEY_PREFIX + gid, JSON.stringify(marks)); } catch { /* ignore */ }
+        }
+      }
+    }
+
     // 桌面按圈/按家显示：完整事件含 PASS，供 buildCircleDisplay 判断圈边界和 PASS。
     setRoundEvents(prev => [...prev, move]);
 
@@ -918,7 +991,7 @@ function App() {
     if (player === 'User') {
       lastAiDisplayTimeRef.current = Date.now();
     }
-  }, [setRoundMoves, setRoundEvents]);
+  }, [setRoundMoves, setRoundEvents, gameId]);
 
   // 处理语音队列播放
   const processVoiceQueue = useCallback(() => {
@@ -1458,6 +1531,81 @@ function App() {
   }, [clearAiTimer, setRoundMoves, setAiProcessing, setActiveAiPlayer]);
 
   // 开始游戏
+  const submitReturnTribute = useCallback(async (cardId) => {
+    const gid = validGameIdRef.current || gameId;
+    if (!gid) return;
+    setReturnTributeLoading(true);
+    setReturnTributeError('');
+    try {
+      const res = await fetch('/api/return_tribute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ game_id: gid, card_id: cardId, token: gameTokenRef.current || '' }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || d.error) throw new Error(d.detail || d.error || `HTTP ${res.status}`);
+      if (d.tribute) setGameState(prev => ({ ...prev, tribute: d.tribute, turn: d.turn || prev.turn }));
+      if (d.my_hand) setMyHand(d.my_hand);
+      setTributeVisible(true);
+      // 还贡完成后把还贡牌自动标到收牌方手牌
+      applyTributeAutoMarks(d.tribute, gid);
+      // 还贡完成后保留桌上的进贡/还贡展示，用户点「知道了」或出第一手再收起。
+    } catch (err) {
+      setReturnTributeError(err?.message || '还贡失败');
+    } finally {
+      setReturnTributeLoading(false);
+    }
+  }, [gameId, setGameState, setMyHand, applyTributeAutoMarks]);
+
+  const resumeActiveGame = async () => {
+    setResumeLoading(true);
+    try {
+      const res = await fetch('/api/resume', { method: 'POST' });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(d.detail || `HTTP ${res.status}`);
+      disconnectGameStream();
+      validGameIdRef.current = d.game_id;
+      gameTokenRef.current = d.token || '';
+      if (d.token) sessionStorage.setItem('restoreGameToken', d.token);
+      lastProcessedHistoryIdRef.current = Math.max(0, (d.history_len || 0) - 12);
+      serverSeqRef.current = d.seq || 0;
+      setGameId(d.game_id);
+      setMyHand(d.my_hand || []);
+      setHandOrder(sortHandByRankDesc(d.my_hand || []));
+      setHandEdges({ left: [], right: [] });
+      setGameState({
+        state: d.state || 'playing',
+        turn: d.current_turn,
+        last_move: 'None',
+        last_player: '',
+        bot_cards: { RightBot: 27, PartnerBot: 27, LeftBot: 27 },
+        tribute: d.tribute || null,
+        level_state: d.level_state || null,
+        level_rank: d.level_rank,
+      });
+      hasReceivedHandRef.current = true;
+      setActiveSave(null);
+      setStatusMsg('已恢复存盘牌局');
+      if (d.tribute && (d.tribute.summary || (d.tribute.tributes || []).length || (d.tribute.returns || []).length)) {
+        setTributeVisible(true);
+      }
+      applyTributeAutoMarks(d.tribute, d.game_id);
+      if (d.current_turn && d.current_turn !== 'User') {
+        setTimeout(() => {
+          fetch('/api/ai_retry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ game_id: d.game_id, force: true, token: d.token || '' }),
+          }).catch(() => {});
+        }, 500);
+      }
+    } catch (err) {
+      setStatusMsg(`恢复存盘失败：${err?.message || '未知错误'}`);
+    } finally {
+      setResumeLoading(false);
+    }
+  };
+
   const startGame = async () => {
     try {
       setStatusMsg("正在洗牌...");
@@ -1528,7 +1676,8 @@ function App() {
       setGameId(data.game_id);
       localScoreAppliedForGameRef.current.delete(data.game_id);
       setMyHand(data.my_hand);
-      setHandOrder(data.my_hand); // v3.2：新局硬重置用户排列
+      setHandOrder(sortHandByRankDesc(data.my_hand)); // 新局按点数从大到小自动理牌
+      setHandEdges({ left: [], right: [] });
       // 重置游戏状态，必须将电脑手牌数重置为非0（27张），防止在第一次轮询前触发“手牌为0即获胜”的误判
       setGameState(prev => ({ 
         ...prev, 
@@ -1545,9 +1694,12 @@ function App() {
       } else {
         setTributeVisible(false);
       }
+      // 进贡/抗贡自动标记：进贡牌标到收贡方，抗贡大王标到持有人
+      applyTributeAutoMarks(data.tribute, data.game_id);
       setGameResult(null);
   setGameResultVisible(false);
   resultShownForGameRef.current = null;
+      setActiveSave(null);
       resetMoveTracking();
       closeReplay();
       setLastCompletedGameId(null);
@@ -1672,14 +1824,21 @@ function App() {
              turn: data.turn,
              last_move: data.last_move,
              last_player: data.last_player,
-             bot_cards: data.bot_cards_count
+             bot_cards: data.bot_cards_count,
+             // 进贡/还贡与级牌状态必须保留：只刷新手牌/回合时不能把它们冲掉
+             tribute: data.tribute !== undefined ? data.tribute : prev.tribute,
+             level_state: data.level_state !== undefined ? data.level_state : prev.level_state,
+             level_rank: data.level_rank !== undefined ? data.level_rank : prev.level_rank
            };
            const isSame = prev.state === next.state && 
                         prev.turn === next.turn && 
                         prev.last_move === next.last_move &&
                         prev.last_player === next.last_player &&
-                        JSON.stringify(prev.bot_cards) === JSON.stringify(next.bot_cards);
-           return isSame ? prev : next;
+                        JSON.stringify(prev.bot_cards) === JSON.stringify(next.bot_cards) &&
+                        JSON.stringify(prev.tribute) === JSON.stringify(next.tribute) &&
+                        JSON.stringify(prev.level_state) === JSON.stringify(next.level_state) &&
+                        prev.level_rank === next.level_rank;
+           return isSame ? prev : { ...prev, ...next };
         });
         
         const serverUserId = Number.isFinite(data?.user_id) ? data.user_id : null;
@@ -2467,6 +2626,10 @@ function App() {
   const turnStatusMessage = useMemo(() => {
     if (isReplayOpen) return "";
 
+    if ((gameState.tribute?.pending_returns || []).some(p => p.from === 'User')) {
+      return "请先选择还贡牌";
+    }
+
     const priorityStatuses = ["⚠️", "❌"];
     if (priorityStatuses.some(prefix => statusMsg.startsWith(prefix))) {
       return statusMsg;
@@ -2495,7 +2658,7 @@ function App() {
     }
 
     return statusMsg;
-  }, [isReplayOpen, statusMsg, gameState.state, gameState.turn, aiProcessing, activeAiPlayer]);
+  }, [isReplayOpen, statusMsg, gameState.state, gameState.turn, gameState.tribute, aiProcessing, activeAiPlayer]);
 
   const statusText = turnStatusMessage || statusMsg;
   const tributeSummary = !isReplayOpen ? (gameState.tribute?.summary || "") : "";
@@ -2687,6 +2850,8 @@ function App() {
     if (gameState.turn !== 'User' || gameState.state !== 'playing' || isReplayOpen) return [];
     return (liveAdvice && liveAdvice.card_ids) || [];
   }, [liveAdvice, gameState.turn, gameState.state, isReplayOpen, coachLevel]);
+
+  const pendingUserReturn = (gameState.tribute?.pending_returns || []).find(p => p.from === 'User') || null;
 
   const tableProps = {
     activeAiPlayer,
@@ -2990,9 +3155,17 @@ function App() {
             </div>
           ) : (
             (!gameId ? (
-              <div className="flex items-center gap-3 sm:gap-4 sm:translate-y-6">
-                <button onClick={startGame} className="px-8 sm:px-12 py-3 rounded-full text-base sm:text-lg font-bold btn-primary transform transition-all duration-150 active:scale-95 hover:scale-105">
-                  开始游戏
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 sm:translate-y-6">
+                <button
+                  onClick={resumeActiveGame}
+                  disabled={!activeSave || resumeLoading}
+                  className="px-6 sm:px-9 py-3 rounded-full text-base sm:text-lg font-bold btn-primary transform transition-all duration-150 active:scale-95 hover:scale-105 disabled:opacity-45 disabled:cursor-not-allowed"
+                  title={activeSave ? `存盘：${activeSave.game_id || ''}` : '没有退出时存盘'}
+                >
+                  {resumeLoading ? '读取存盘中…' : '▶ 继续存盘'}
+                </button>
+                <button onClick={startGame} className="px-8 sm:px-10 py-3 rounded-full text-base sm:text-lg font-bold btn-ghost border border-amber-500/60 text-amber-200 transform transition-all duration-150 active:scale-95 hover:scale-105">
+                  🔄 重新开始
                 </button>
                 <button
                   onClick={() => setRulesOpen(true)}
@@ -3056,6 +3229,14 @@ function App() {
                 </button>
                 <span className="hidden sm:inline self-center text-xs font-semibold text-slate-400">理牌</span>
                 <button
+                  onClick={() => setHandOrder(sortHandPreservingEdges(handOrder, myHand, (handEdges.left || []).flat(), (handEdges.right || []).flat()))}
+                  disabled={isActionPending || myHand.length === 0}
+                  title="自动理牌：按点数从大到小排列（大王、小王、A、K…2）"
+                  className={`px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-bold btn-ghost text-xs sm:text-sm transform transition-all duration-150 ${isActionPending || myHand.length === 0 ? 'opacity-55 cursor-not-allowed' : 'active:scale-90 hover:scale-105'}`}
+                >
+                  🃏 自动理牌
+                </button>
+                <button
                   onClick={() => moveSelectedToEdge('left')}
                   disabled={isActionPending || selected.length === 0}
                   title="理牌：把选中的牌放到最左边（例如同花顺）"
@@ -3095,6 +3276,13 @@ function App() {
             isReplayOpen={isReplayOpen}
             onToggleCard={toggleCard}
             onReorder={handleReorder}
+            edgeGroups={handEdges}
+            onBoxToggle={(ids, deselect) => setSelected(prev => {
+              const next = new Set(prev);
+              if (deselect) ids.forEach(id => next.delete(id));
+              else ids.forEach(id => next.add(id));
+              return [...next];
+            })}
             cardHitRefs={cardHitRefsRef}
             registerCardHit={setCardHitRef}
           />
@@ -3207,6 +3395,15 @@ function App() {
         resultShownForGameRef={resultShownForGameRef}
         setSelected={setSelected}
         startNextGame={startGame}
+      />
+
+      <ReturnTributeModal
+        pending={pendingUserReturn}
+        tributeInfo={gameState.tribute}
+        levelRank={gameState.level_rank}
+        onConfirm={submitReturnTribute}
+        loading={returnTributeLoading}
+        error={returnTributeError}
       />
 
       {/* v3 会员注册/登录弹窗（毛玻璃，放在 ResultModal 之后确保 z-index 最高） */}

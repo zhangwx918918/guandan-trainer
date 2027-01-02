@@ -1,9 +1,11 @@
 // 3.1 拆分：从 App.jsx 抽出的玩家手牌区（HandCards）
 // 纯展示 + 本地命中检测 + 拖拽组排；所有数据/回调由父级以 props 传入，不持有 App 状态。
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Card from './Card'
 import { cardsWithKeys, computeRowSplit } from '../lib/handOrder'
 import { useHandDrag } from '../hooks/useHandDrag'
+import { useBoxSelect } from '../hooks/useBoxSelect'
 
 // 移动端两行卡片按可用高度缩放：
 // 底部区域（flex-1）位于固定高的上家 + 牌桌之下，其「顶部到视口底边」的高度
@@ -23,6 +25,8 @@ const HandCards = ({
   canDrag = true,
   onToggleCard,
   onReorder,
+  onBoxToggle,
+  edgeGroups,    // { left: [cardId], right: [cardId] } 手动理到两边的牌组
   cardHitRefs,   // ref 指向 Map: lookupKey -> DOM 节点
   registerCardHit, // (lookupKey, node) => void
 }) => {
@@ -137,6 +141,12 @@ const HandCards = ({
     onReorder,
     onToggleCard,
   });
+  const isSingleSelectedDragStart = (e) => {
+    const key = e.target?.closest?.('[data-key]')?.getAttribute('data-key');
+    if (!key) return false;
+    const hit = keyed.find(item => item.key === key);
+    return !!(hit && selected.length === 1 && selected[0] === hit.id);
+  };
   const desktopDrag = useHandDrag({
     layout: 'one',
     cards,
@@ -145,11 +155,62 @@ const HandCards = ({
     refPrefix: 'd:',
     canDrag,
     suppressTapToggle: true, // 桌面 tap 由 Card onClick 处理，避免双重触发
+    // 选中单张牌后直接拖它 = 拖回/排序；其他情况（未选、框选多张）= 框选
+    requireAlt: (e) => !isSingleSelectedDragStart(e),
     onReorder,
     onToggleCard,
   });
+  const boxSelect = useBoxSelect({
+    cards,
+    selected,
+    cardHitRefs,
+    refPrefix: 'd:',
+    onBoxToggle,
+  });
 
   const rowsArr = [keyed.slice(0, half), keyed.slice(half)];
+  // 桌面端按截图排法：每个点数一竖列，同点数牌纵向叠放，各列横向并排。
+  const COLUMN_SCALE = 0.72;
+  const COLUMN_CARD_W = 80 * COLUMN_SCALE;
+  const COLUMN_CARD_H = 112 * COLUMN_SCALE;
+  const COLUMN_GAP = 2;
+  const COLUMN_STEP = 30;
+  const rankGroups = [];
+  const leftGroupOf = new Map();
+  const rightGroupOf = new Map();
+  (edgeGroups?.left || []).forEach((ids, gi) => (ids || []).forEach(id => leftGroupOf.set(id, gi)));
+  (edgeGroups?.right || []).forEach((ids, gi) => (ids || []).forEach(id => rightGroupOf.set(id, gi)));
+  const leftGroups = [];
+  const rightGroups = [];
+  const rankOfId = (id) => parseInt(String(id || '').split('-')[0].slice(1), 10) || 0;
+  const pushEdgeColumns = (items) => {
+    if (!items || !items.length) return;
+    const firstRank = rankOfId(items[0].id);
+    const sameRank = items.every(it => rankOfId(it.id) === firstRank);
+    const maxPerColumn = sameRank ? 8 : 5; // 炸弹最多 8 张一列，顺子最多 5 张一列
+    for (let start = 0; start < items.length; start += maxPerColumn) {
+      rankGroups.push({ rank: null, items: [...items.slice(start, start + maxPerColumn)].reverse() });
+    }
+  };
+  for (const item of keyed) {
+    const li = leftGroupOf.get(item.id);
+    if (li !== undefined) {
+      (leftGroups[li] = leftGroups[li] || []).push(item);
+      continue;
+    }
+    const ri = rightGroupOf.get(item.id);
+    if (ri !== undefined) (rightGroups[ri] = rightGroups[ri] || []).push(item);
+  }
+  // 手动理到两边的每一组分别竖成一列（例如两个同花顺并排，而不是叠成十张一列）
+  leftGroups.forEach(items => pushEdgeColumns(items));
+  for (const item of keyed) {
+    if (leftGroupOf.has(item.id) || rightGroupOf.has(item.id)) continue;
+    const rank = rankOfId(item.id);
+    const last = rankGroups[rankGroups.length - 1];
+    if (last && last.rank === rank && last.items.length < 8) last.items.push(item);
+    else rankGroups.push({ rank, items: [item] });
+  }
+  rightGroups.forEach(items => pushEdgeColumns(items));
 
   const rowZ = (rowIndex, index) => {
     const item = rowsArr[rowIndex]?.[index];
@@ -240,34 +301,57 @@ const HandCards = ({
       </div>
 
       {/* 中大屏：堆叠 + hover 展开；手牌过宽时只在手牌区内部横向滚动，不把整页/牌桌撑出右边界 */}
-      <div ref={handScrollRef} className="hand-scroll-wrap w-full max-w-full overflow-x-auto">
+      <div ref={handScrollRef} className="hand-scroll-wrap w-full max-w-full overflow-x-auto pt-28 pb-2">
       <div
-        className={`hidden sm:flex items-end justify-center h-28 hand-desktop-row pl-8 min-w-max mx-auto ${desktopDrag.dragState ? 'dragging' : ''}`}
+        className={`hidden sm:flex items-end justify-center h-28 hand-desktop-row pl-8 min-w-max mx-auto ${desktopDrag.dragState ? 'dragging' : ''} ${boxSelect.active ? 'box-selecting' : ''}`}
         data-layout="desktop"
         {...desktopDrag.handlers}
+        onPointerDown={(e) => {
+          desktopDrag.handlers.onPointerDown(e);
+          if (!isSingleSelectedDragStart(e)) boxSelect.onPointerDown(e);
+        }}
       >
-        {keyed.map((item, index) => {
-          const isSelected = selected.includes(item.id);
-          const isDragging = desktopDrag.dragState?.key === item.key;
-          return (
-            <div
-              key={item.key}
-              data-key={item.key}
-              className={`relative ${isDragging ? 'z-50' : 'z-0'} ${
-                desktopDrag.dragState
-                  ? ''
-                  : '-ml-12 hover:-ml-2 hover:mr-8 transition-all duration-200 ease-out origin-bottom hover:-translate-y-4 cursor-pointer hover:z-50'
-              }`}
-            >
-              <div
-                className="origin-bottom scale-100"
-                ref={(node) => registerCardHit(`d:${item.key}`, node)}
-              >
-                <Card id={item.id} selected={isSelected} hinted={hintIds.includes(item.id)} onClick={onToggleCard} cornerScale={1.3} />
-              </div>
-            </div>
-          );
-        })}
+        {rankGroups.map((group, gi) => (
+          <div
+            key={`grp-${gi}-${group.items[0].key}`}
+            className="relative shrink-0"
+            style={{
+              width: COLUMN_CARD_W,
+              height: COLUMN_CARD_H + (group.items.length - 1) * COLUMN_STEP,
+              marginLeft: gi ? COLUMN_GAP : 0,
+            }}
+          >
+            {group.items.map((item, i) => {
+              const isSelected = selected.includes(item.id);
+              const isDragging = desktopDrag.dragState?.key === item.key;
+              return (
+                <div
+                  key={item.key}
+                  data-key={item.key}
+                  className={`absolute left-0 ${isDragging ? 'z-50' : isSelected ? 'z-40' : ''} ${
+                    desktopDrag.dragState
+                      ? ''
+                      : 'hover:-translate-y-4 transition-all duration-200 ease-out origin-bottom cursor-pointer hover:z-50'
+                  }`}
+                  style={{
+                    bottom: i * COLUMN_STEP,
+                    width: COLUMN_CARD_W,
+                    height: COLUMN_CARD_H,
+                    zIndex: isDragging ? 50 : isSelected ? 40 : group.items.length - i,
+                  }}
+                >
+                  <div
+                    className="origin-top-left"
+                    style={{ width: 80, height: 112, transform: `scale(${COLUMN_SCALE})` }}
+                    ref={(node) => registerCardHit(`d:${item.key}`, node)}
+                  >
+                    <Card id={item.id} selected={isSelected} hinted={hintIds.includes(item.id)} onClick={onToggleCard} cornerScale={1.3} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
         {desktopDrag.dropBar && (
           <div
             data-dropbar
@@ -322,6 +406,19 @@ const HandCards = ({
             aria-label="手牌向右滚动"
           >▶</button>
         </div>
+      )}
+      {boxSelect.box && createPortal(
+        <div
+          className="fixed pointer-events-none border-2 border-sky-400 bg-sky-400/15 rounded-sm"
+          style={{
+            left: boxSelect.box.left,
+            top: boxSelect.box.top,
+            width: boxSelect.box.width,
+            height: boxSelect.box.height,
+            zIndex: 10030,
+          }}
+        />,
+        document.body
       )}
     </div>
   );

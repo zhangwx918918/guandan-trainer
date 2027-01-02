@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { PLAYER_DISPLAY_NAMES } from '../lib/playerNames'
 
 const pname = (p) => PLAYER_DISPLAY_NAMES[p] || p
-const LEVEL_LABELS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A']
+const LEVEL_LABELS = ['3','4','5','6','7','8','9','10','J','Q','K','A']
 const levelLabel = (r) => {
-  if (Number(r) === 15) return '2'
+  if (Number(r) === 15 || Number(r) === 2) return '2'
   const i = Number(r) - 3
   return LEVEL_LABELS[i] || String(r)
 }

@@ -98,8 +98,14 @@ class GuandanGame:
         self._max_stored_request_ids = 20         # 最多保留最近20个请求ID
 
     def _bump_seq(self):
-        """递增状态序列号"""
+        """递增状态序列号，并通知存盘回调（进行中牌局写 active_game.json）。"""
         self.seq += 1
+        cb = getattr(self, "_on_change", None)
+        if cb is not None:
+            try:
+                cb(self)
+            except Exception:
+                pass
         return self.seq
 
     def is_duplicate_request(self, request_id: str) -> bool:
@@ -123,7 +129,8 @@ class GuandanGame:
             if hasattr(self, key):
                 delattr(self, key)
 
-    def start_game(self, previous_result: Optional[dict] = None, previous_level_state: Optional[dict] = None):
+    def start_game(self, previous_result: Optional[dict] = None, previous_level_state: Optional[dict] = None,
+                   defer_user_return: bool = False):
         # Reset game state
         clear_ai_contexts(self.game_id) # 每局开始清空本局 AI 上下文缓存（按局隔离，不影响其他并发局）
         self.finished_players = []
@@ -181,7 +188,8 @@ class GuandanGame:
         start_player_idx = self._find_starter_idx()
         # 4b. 进贡/还贡/抗贡（仅当有上一局结果）
         if previous_result:
-            self.tribute_info = resolve_tribute(self.hands, previous_result, level_rank=self.level_rank)
+            self.tribute_info = resolve_tribute(self.hands, previous_result, level_rank=self.level_rank,
+                                                defer_user_return=defer_user_return)
             fp = (self.tribute_info or {}).get("first_player")
             if fp in self.players:
                 start_player_idx = self.players.index(fp)
@@ -303,6 +311,9 @@ class GuandanGame:
         检查当前玩家是否是 Bot，如果是，自动执行出牌
         并递归调用直到轮到 User 或 游戏结束
         """
+        if self.has_pending_user_return():
+            log.info("[System] 等待 User 选择还贡牌，暂不触发 AI")
+            return
         if self._ai_processing:
             log.warning("[System] AI 正在处理中，跳过重复触发")
             return
@@ -542,6 +553,10 @@ class GuandanGame:
                 if k.startswith("_force_retry_"):
                     setattr(self, k, 0)
             log.info(f"[System] {self.game_id} AI 处理锁已释放")
+
+    def has_pending_user_return(self) -> bool:
+        """User 收到进贡后，是否还在等待玩家自己选择还贡牌。"""
+        return any(p.get("from") == "User" for p in (self.tribute_info or {}).get("pending_returns") or [])
 
     def get_legal_moves_for_current_player(self):
         """获取当前玩家的可行操作"""
@@ -849,6 +864,9 @@ class GuandanGame:
         检查当前玩家是否是 Bot，如果是，自动执行出牌
         并递归调用直到轮到 User 或 游戏结束
         """
+        if self.has_pending_user_return():
+            log.info("[System] 等待 User 选择还贡牌，暂不触发 AI")
+            return
         if self._ai_processing:
             log.warning("[System] AI 正在处理中，跳过重复触发")
             return

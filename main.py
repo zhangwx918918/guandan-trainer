@@ -113,6 +113,7 @@ BASE_DIR = Path(__file__).resolve().parent
 HISTORY_DIR = BASE_DIR / "history"
 LEGACY_HISTORY_DIR = BASE_DIR.parent / "history"
 LATEST_REPLAY_FILE = BASE_DIR / "game_history.json"
+ACTIVE_SAVE_FILE = BASE_DIR / "active_game.json"
 
 class PlayRequest(BaseModel):
     game_id: str
@@ -120,6 +121,12 @@ class PlayRequest(BaseModel):
     card_ids: Optional[List[str]] = None
     request_id: Optional[str] = None  # 客户端生成的幂等请求ID
     token: Optional[str] = None       # 对局访问 token（开局时下发）
+
+
+class ReturnTributeRequest(BaseModel):
+    game_id: str
+    card_id: str
+    token: Optional[str] = None
 
 
 class ScoreSyncRequest(BaseModel):
@@ -214,6 +221,46 @@ async def _get_game_or_404(game_id: str):
         raise HTTPException(404, "Game not found")
     await _touch_game(game_id)
     return game
+
+
+def _save_active_game(game) -> None:
+    """把进行中的牌局写入 active_game.json；结束/空局则删除存盘。"""
+    try:
+        if getattr(game, "state", None) != "playing":
+            try:
+                ACTIVE_SAVE_FILE.unlink()
+            except FileNotFoundError:
+                pass
+            return
+        meta = store.get_meta(game.game_id) or {}
+        payload = {
+            "saved_at": time.time(),
+            "game": game.to_dict(),
+            "meta": {"owner_token": meta.get("owner_token", "")},
+        }
+        tmp = ACTIVE_SAVE_FILE.with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False)
+        os.replace(tmp, ACTIVE_SAVE_FILE)
+    except Exception as e:  # noqa: BLE001
+        log.warning(f"[ActiveSave] 保存失败: {e}")
+
+
+def _load_active_save():
+    try:
+        if not ACTIVE_SAVE_FILE.exists():
+            return None
+        with open(ACTIVE_SAVE_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if (data.get("game") or {}).get("state") != "playing":
+            return None
+        return data
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _attach_persistence(game) -> None:
+    game._on_change = lambda g: _save_active_game(g)
 
 
 def _get_user_id_from_request(request: Request) -> Optional[int]:
@@ -347,7 +394,8 @@ async def start_game(request: Request):
 
     game_id = _create_game_id()
     game = GuandanGame(game_id)
-    info = game.start_game(previous_result=previous_result, previous_level_state=previous_level_state)
+    info = game.start_game(previous_result=previous_result, previous_level_state=previous_level_state,
+                           defer_user_return=True)
     await asyncio.to_thread(store.add, game_id, game)
 
     # v2.5 权限隔离：为对局生成专属访问 token，绑定到 meta；
@@ -368,15 +416,71 @@ async def start_game(request: Request):
                 meta["user_id"] = uid
 
     await asyncio.to_thread(store.set_meta, game_id, meta)
+    _attach_persistence(game)
+    _save_active_game(game)
     await _touch_game(game_id)
 
-    # 如果首发不是用户，触发 AI
-    if info['turn'] != "User":
+    # 如果首发不是用户，触发 AI（User 待还贡时先等玩家选牌）
+    if info['turn'] != "User" and not game.has_pending_user_return():
         asyncio.create_task(game.trigger_ai_turn_async())
 
     return {"game_id": game_id, "my_hand": info['hand'], "current_turn": info['turn'], "token": token,
             "tribute": info.get("tribute"), "level_state": info.get("level_state"),
             "level_rank": info.get("level_rank")}
+
+
+@app.get("/api/active")
+async def get_active_game():
+    """开始页：查询是否有退出时存盘的进行中牌局。"""
+    data = _load_active_save()
+    if not data:
+        return {"available": False}
+    game = data.get("game") or {}
+    return {
+        "available": True,
+        "game_id": game.get("game_id"),
+        "saved_at": data.get("saved_at"),
+        "turn": game.get("players", [])[int(game.get("current_turn_index", 0)) % 4] if game.get("players") else "User",
+        "level_rank": game.get("level_rank"),
+        "history_len": len(game.get("history") or []),
+    }
+
+
+@app.post("/api/resume")
+async def resume_active_game():
+    """继续退出时存盘的进行中牌局。"""
+    data = _load_active_save()
+    if not data:
+        raise HTTPException(404, "没有可继续的存盘")
+    saved_game = data.get("game") or {}
+    gid = saved_game.get("game_id")
+    if not gid:
+        raise HTTPException(404, "存盘损坏")
+    game = await asyncio.to_thread(store.get, gid)
+    if game is None:
+        game = GuandanGame.from_dict(saved_game)
+        await asyncio.to_thread(store.add, gid, game)
+        token = (data.get("meta") or {}).get("owner_token") or ""
+        await asyncio.to_thread(store.set_meta, gid, {"owner_token": token})
+        _attach_persistence(game)
+    else:
+        if getattr(game, "state", None) != "playing":
+            raise HTTPException(404, "存盘牌局已结束")
+        token = (await asyncio.to_thread(store.get_meta, gid)).get("owner_token") or ""
+    await _touch_game(gid)
+    return {
+        "game_id": gid,
+        "token": token,
+        "my_hand": [c.id for c in game.hands.get("User", [])],
+        "current_turn": game.players[game.current_turn_index],
+        "tribute": game.tribute_info,
+        "level_state": game.level_state,
+        "level_rank": int(game.level_rank),
+        "state": game.state,
+        "history_len": len(game.history),
+        "seq": game.seq,
+    }
+
 
 @app.get("/api/{game_id}/state")
 async def get_state(game_id: str, request: Request):
@@ -970,6 +1074,9 @@ async def user_play(req: PlayRequest):
     await _require_game_access(req.game_id, req.token)
     game = await _get_game_or_404(req.game_id)
 
+    if game.has_pending_user_return():
+        return {"error": "请先选择还贡牌"}
+
     # 0. 幂等性检查：如果 request_id 已处理过，直接返回当前状态
     if req.request_id and game.is_duplicate_request(req.request_id):
         log.info(f"[Idempotent] 重复请求 {req.request_id}，返回当前状态 seq={game.seq}")
@@ -1039,6 +1146,54 @@ async def user_play(req: PlayRequest):
             "last_move": game.last_move['desc'] if game.last_move else "None"
         }
     }
+
+@app.post("/api/return_tribute")
+async def return_tribute(req: ReturnTributeRequest):
+    """User 收到进贡后，由玩家自己选择还贡牌。"""
+    from backend.tribute import build_tribute_summary, card_label
+    await _require_game_access(req.game_id, req.token)
+    game = await _get_game_or_404(req.game_id)
+    info = game.tribute_info or {}
+    pending = [p for p in (info.get("pending_returns") or []) if p.get("from") == "User"]
+    if not pending:
+        raise HTTPException(400, "当前没有待还贡")
+    p = pending[0]
+    if req.card_id not in (p.get("candidates") or []):
+        raise HTTPException(400, "这张牌不能用于还贡")
+    card = next((c for c in game.hands.get("User", []) if c.id == req.card_id), None)
+    if card is None:
+        raise HTTPException(400, "手牌中没有这张牌")
+    giver = p.get("to")
+    if giver not in game.hands:
+        raise HTTPException(400, "还贡对象无效")
+    game.hands["User"] = [c for c in game.hands["User"] if c.id != card.id]
+    game.hands[giver].append(card)
+    game.hands[giver].sort(key=lambda c: int(c.rank))
+    info.setdefault("returns", []).append({
+        "from": "User",
+        "to": giver,
+        "card": card.id,
+        "label": card_label(card),
+        "rank": int(card.rank),
+    })
+    info["pending_returns"] = [x for x in (info.get("pending_returns") or []) if x is not p]
+    info["summary"] = build_tribute_summary(info)
+    game.tribute_info = info
+    for player in ("User", giver):
+        game.initial_hands[player] = [c.id for c in game.hands.get(player, [])]
+    game._update_analysis_snapshot()
+    game._bump_seq()
+    game_event_bus.publish(req.game_id)
+    if game.state == "playing" and game.players[game.current_turn_index] != "User":
+        asyncio.create_task(game.trigger_ai_turn_async())
+    return {
+        "status": "ok",
+        "tribute": info,
+        "my_hand": [c.id for c in game.hands.get("User", [])],
+        "turn": game.players[game.current_turn_index],
+        "seq": game.seq,
+    }
+
 
 @app.post("/api/ai_retry")
 async def ai_retry(req: dict, request: Request):

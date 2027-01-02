@@ -241,14 +241,14 @@ describe('HandCards 拖拽组排', () => {
     expect(props.onReorder).not.toHaveBeenCalled()
   })
 
-  it('桌面单行：拖拽组排', () => {
+  it('桌面单行：Alt+拖拽组排', () => {
     const { container, props } = renderWithDrag()
     const desktop = container.querySelector('[data-layout="desktop"]')
     const wrap = desktop.querySelector('[data-key]')
-    // a(0) 拖到 d(3) 之后 → slot4
-    fireEvent.pointerDown(wrap, { pointerId: 2, clientX: 25, clientY: 40, bubbles: true })
-    fireEvent.pointerMove(wrap, { pointerId: 2, clientX: 250, clientY: 40, bubbles: true })
-    fireEvent.pointerUp(wrap, { pointerId: 2, clientX: 250, clientY: 40, bubbles: true })
+    // a(0) 拖到 d(3) 之后 → slot4（普通拖动用于框选，Alt 才排序）
+    fireEvent.pointerDown(wrap, { pointerId: 2, clientX: 25, clientY: 40, altKey: true, bubbles: true })
+    fireEvent.pointerMove(wrap, { pointerId: 2, clientX: 250, clientY: 40, altKey: true, bubbles: true })
+    fireEvent.pointerUp(wrap, { pointerId: 2, clientX: 250, clientY: 40, altKey: true, bubbles: true })
     expect(props.onReorder).toHaveBeenCalledWith(0, 4)
   })
 

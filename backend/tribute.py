@@ -50,20 +50,43 @@ def choose_tribute_card(cards: list[Card], level_rank: int = LEVEL_RANK) -> Card
     return max(eligible, key=lambda c: (rank_power(c.rank, lvl), int(c.rank), c.id))
 
 
+def return_candidates(
+    cards: list[Card],
+    level_rank: int = LEVEL_RANK,
+    exclude_ids: set[str] | None = None,
+) -> list[Card]:
+    """还贡候选：手牌全部显示，由玩家自己选择；不再只限 3~10。"""
+    exclude_ids = exclude_ids or set()
+    pool = [c for c in cards if c.id not in exclude_ids]
+    return sorted(pool, key=lambda c: (int(c.rank), c.id))
+
+
 def choose_return_card(
     cards: list[Card],
     level_rank: int = LEVEL_RANK,
     exclude_ids: set[str] | None = None,
 ) -> Card | None:
-    """还贡：优先 <=10 且非逢人配；没有则退而求其次选最小牌。"""
-    exclude_ids = exclude_ids or set()
-    pool = [c for c in cards if c.id not in exclude_ids]
-    if not pool:
-        return None
-    eligible = [c for c in pool if int(c.rank) <= 10 and not is_wild(c, level_rank)]
-    if not eligible:
-        eligible = [c for c in pool if not is_wild(c, level_rank)] or pool
-    return min(eligible, key=lambda c: (int(c.rank), c.id))
+    """自动还贡：选最小可选牌。"""
+    cands = return_candidates(cards, level_rank, exclude_ids)
+    return cands[0] if cands else None
+
+
+def build_tribute_summary(info: dict[str, Any]) -> str:
+    parts = []
+    for t in info.get("tributes") or []:
+        parts.append(f"{t['from']}→{t['to']} 进贡 {t['label']}")
+    for r in info.get("returns") or []:
+        parts.append(f"{r['from']}→{r['to']} 还贡 {r['label']}")
+    for p in info.get("pending_returns") or []:
+        parts.append(f"等待 {p['from']} 选择还贡牌")
+    first_player = info.get("first_player")
+    if info.get("mode") == "double":
+        parts.append(f"双下进贡；{first_player} 先出")
+    elif info.get("one_four"):
+        parts.append(f"内贡（一四游）：末游向头游进贡；{first_player} 先出")
+    elif info.get("mode") == "single":
+        parts.append(f"单下进贡；{first_player} 先出")
+    return "；".join(parts)
 
 
 def is_anti_tribute(giver_cards: list[Card]) -> bool:
@@ -76,9 +99,11 @@ def _empty_info(first_player: str | None = None, reason: str = "") -> dict[str, 
         "anti": False,
         "tributes": [],
         "returns": [],
+        "pending_returns": [],
         "first_player": first_player,
         "summary": reason,
         "level_rank": LEVEL_RANK,
+        "one_four": False,
     }
 
 
@@ -86,8 +111,13 @@ def resolve_tribute(
     hands: dict[str, list[Card]],
     previous_result: dict | None,
     level_rank: int = LEVEL_RANK,
+    defer_user_return: bool = False,
 ) -> dict[str, Any]:
-    """在发牌后、出牌前执行进贡/还贡，原地修改 hands 并返回信息。"""
+    """在发牌后、出牌前执行进贡/还贡，原地修改 hands 并返回信息。
+
+    defer_user_return=True 时，User 作为收贡者的还贡不自动选，
+    返回 pending_returns 供前端让玩家自己选牌。
+    """
     if not previous_result:
         return _empty_info(None, "")
 
@@ -114,14 +144,23 @@ def resolve_tribute(
         receivers = [first]
 
     if is_anti_tribute([c for p in givers for c in hands.get(p, [])]):
+        holders = []
+        for giver in givers:
+            count = sum(1 for c in hands.get(giver, []) if int(c.rank) == int(Rank.R_BIG))
+            if count:
+                holders.append({"player": giver, "count": count})
+        holder_text = "、".join(f"{h['player']} 持有 {h['count']} 张大王" for h in holders)
         return {
             "mode": mode,
             "anti": True,
+            "big_joker_holders": holders,
             "tributes": [],
             "returns": [],
+            "pending_returns": [],
             "first_player": first,
-            "summary": f"抗贡：进贡方合计持有两张大王，本局不进贡；上游（头游）{first} 先出。",
+            "summary": f"抗贡：{holder_text}（合计 {sum(h['count'] for h in holders)} 张大王），本局不进贡；上游（头游）{first} 先出。",
             "level_rank": level_rank,
+            "one_four": one_four,
         }
 
     entries: list[dict[str, Any]] = []
@@ -142,6 +181,7 @@ def resolve_tribute(
 
     tributes_out: list[dict[str, Any]] = []
     returns_out: list[dict[str, Any]] = []
+    pending_returns: list[dict[str, Any]] = []
     first_player = first
 
     for receiver, entry in pairs:
@@ -162,21 +202,49 @@ def resolve_tribute(
             "rank": int(card.rank),
         })
 
-        ret = choose_return_card(hands[receiver], level_rank, exclude_ids={card.id})
-        if ret is not None:
-            try:
-                hands[receiver].remove(ret)
-            except ValueError:
-                pass
-            hands[giver].append(ret)
-            hands[giver].sort(key=lambda c: int(c.rank))
-            returns_out.append({
-                "from": receiver,
-                "to": giver,
-                "card": ret.id,
-                "label": card_label(ret),
-                "rank": int(ret.rank),
-            })
+        if defer_user_return and receiver == "User":
+            # 还贡时显示玩家全部手牌（不再只限 3~10），由玩家自己选。
+            cands = return_candidates(hands[receiver], level_rank)
+            if cands:
+                pending_returns.append({
+                    "from": receiver,
+                    "to": giver,
+                    "tribute_card": card.id,
+                    "candidates": [c.id for c in cands],
+                })
+            else:
+                # 无牌可还时仍按自动兜底处理，避免卡死
+                ret = choose_return_card(hands[receiver], level_rank, exclude_ids={card.id})
+                if ret is not None:
+                    try:
+                        hands[receiver].remove(ret)
+                    except ValueError:
+                        pass
+                    hands[giver].append(ret)
+                    hands[giver].sort(key=lambda c: int(c.rank))
+                    returns_out.append({
+                        "from": receiver,
+                        "to": giver,
+                        "card": ret.id,
+                        "label": card_label(ret),
+                        "rank": int(ret.rank),
+                    })
+        else:
+            ret = choose_return_card(hands[receiver], level_rank, exclude_ids={card.id})
+            if ret is not None:
+                try:
+                    hands[receiver].remove(ret)
+                except ValueError:
+                    pass
+                hands[giver].append(ret)
+                hands[giver].sort(key=lambda c: int(c.rank))
+                returns_out.append({
+                    "from": receiver,
+                    "to": giver,
+                    "card": ret.id,
+                    "label": card_label(ret),
+                    "rank": int(ret.rank),
+                })
         # 双下时给头游进贡者先出；单下时末游先出
         if receiver == first:
             first_player = giver
@@ -184,24 +252,15 @@ def resolve_tribute(
     hands[first] = sorted(hands.get(first, []), key=lambda c: int(c.rank))
     hands[first_player] = sorted(hands.get(first_player, []), key=lambda c: int(c.rank))
 
-    parts = []
-    for t in tributes_out:
-        parts.append(f"{t['from']}→{t['to']} 进贡 {t['label']}")
-    for r in returns_out:
-        parts.append(f"{r['from']}→{r['to']} 还贡 {r['label']}")
-    if mode == "double":
-        parts.append(f"双下进贡；{first_player} 先出")
-    elif one_four:
-        parts.append(f"内贡（一四游）：末游向头游进贡；{first_player} 先出")
-    else:
-        parts.append(f"单下进贡；{first_player} 先出")
-
-    return {
+    info = {
         "mode": mode,
         "anti": False,
         "tributes": tributes_out,
         "returns": returns_out,
+        "pending_returns": pending_returns,
         "first_player": first_player,
-        "summary": "；".join(parts),
         "level_rank": level_rank,
+        "one_four": one_four,
     }
+    info["summary"] = build_tribute_summary(info)
+    return info

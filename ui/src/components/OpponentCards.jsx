@@ -5,6 +5,7 @@
 //
 //  数据由 App 以 props 传入（按 game_id 存 localStorage），本组件只做展示与回调。
 import React, { useState } from 'react'
+import { createPortal } from 'react-dom'
 
 export const SUITS = [
   { key: 'H', char: '♥', label: '红桃', red: true },
@@ -67,6 +68,7 @@ function MarkedCard({ mark, onRemove }) {
 
 export default function OpponentCards({ player, playerLabel, count = 0, marks = [], onAddMark, onRemoveMark, disabled = false }) {
   const [editorOpen, setEditorOpen] = useState(false)
+  const [editorPos, setEditorPos] = useState({ top: 0, left: 0 })
   const [suit, setSuit] = useState('H')
   const [rank, setRank] = useState(3)
   const [certainty, setCertainty] = useState('sure')
@@ -119,7 +121,14 @@ export default function OpponentCards({ player, playerLabel, count = 0, marks = 
       {!disabled && (
         <button
           type="button"
-          onClick={() => setEditorOpen(v => !v)}
+          onClick={(e) => {
+            if (editorOpen) { setEditorOpen(false); return; }
+            const rect = e.currentTarget.getBoundingClientRect();
+            const left = Math.min(Math.max(rect.left + rect.width / 2, 124), window.innerWidth - 124);
+            const top = Math.min(rect.bottom + 8, Math.max(8, window.innerHeight - 230));
+            setEditorPos({ top, left });
+            setEditorOpen(true);
+          }}
           className="mt-0.5 px-1.5 py-[1px] rounded-md bg-slate-800/90 border border-slate-600 text-[9px] sm:text-[10px] text-slate-300 hover:bg-slate-700 hover:text-emerald-300 font-semibold whitespace-nowrap"
           title="推算这家手上有什么/没有什么牌，标记下来"
         >
@@ -127,9 +136,11 @@ export default function OpponentCards({ player, playerLabel, count = 0, marks = 
         </button>
       )}
 
-      {/* 内联标记编辑器 */}
-      {editorOpen && !disabled && (
-        <div className="absolute top-[105%] left-1/2 -translate-x-1/2 z-[90] w-[228px] bg-slate-900 border border-emerald-600/60 rounded-xl shadow-2xl p-2 text-slate-200"
+      {/* 标记编辑器：portal 到 body，避免被积分/牌桌 stacking context 遮住 */}
+      {editorOpen && !disabled && createPortal(
+        <div
+          className="fixed w-[228px] bg-slate-900 border border-emerald-600/60 rounded-xl shadow-2xl p-2 text-slate-200"
+          style={{ top: editorPos.top, left: editorPos.left, transform: 'translateX(-50%)', zIndex: 10020 }}
           onClick={e => e.stopPropagation()}>
           <div className="text-[11px] font-bold text-emerald-300 mb-1.5 text-center">
             推算「{playerLabel}」手牌：
@@ -168,7 +179,8 @@ export default function OpponentCards({ player, playerLabel, count = 0, marks = 
             className="w-full py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">
             {certainty === 'absent' ? '标记没有这张牌' : '标记这张牌'}
           </button>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )

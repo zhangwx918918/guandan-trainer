@@ -16,6 +16,7 @@ ui/dist/
 history/
 game_history.json
 game_history.pbn
+active_game.json
 coach_advice.json
 errorPlay/
 *.log
